@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\signature{Dr.\ Subrahmanyam Tanala\\Assistant Professor, Department of Electrical and Electronics Engineering\\Anil Neerukonda Institute of Technology and Sciences (ANITS), Visakhapatnam 531162, India\\subrahmanyam.eee@anits.edu.in \quad ORCID 0009-0003-7760-0522}
+\address{}
+\date{\today}
+\begin{document}
+\begin{letter}{The Editor-in-Chief\\Journal of Energy Storage}
+\opening{Dear Editor,}
+
+I submit the manuscript \emph{``Leakage-free benchmarking of physics--machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells''} for consideration as a research article in the \emph{Journal of Energy Storage}.
+
+Machine-learning estimators of state of charge (SoC) are increasingly proposed for battery management systems, yet many are evaluated in ways that a battery management system cannot rely on: on constant-current data where elapsed time or drawn charge leaks the label, on train/test splits that share driving segments, and without the sensor faults that every vehicle meets. The manuscript addresses these issues directly and builds on a recent feature-based SoC study in this journal.
+
+The main contributions are:
+\begin{itemize}
+  \item a leakage test showing that time and ampere-hour features add nothing under nominal sensors but fail under a 0.1\,A current offset (6.3--6.5\,\% against 1.7--2.6\,\% RMSE);
+  \item evidence on two public cells of different chemistry (Panasonic 18650PF, NCA; LG HG2, NMC) that name-based cycle splits share 70--76\,\% of their training segments with the test cycles, and that a regressor degrades from 1.2--1.4\,\% to 2.9--3.4\,\% without them;
+  \item a physics-anchored fusion (equivalent-circuit EKF with a current-offset state and a learned pseudo-measurement) that keeps 0.9--1.7\,\% RMSE under initial errors, current offsets and noise without overlap, and a label-free innovation monitor that flags an extrapolated circuit model on both cells;
+  \item an inflation-gated switch, with its threshold chosen on training data only, that cuts the error at unseen temperatures from 3.4--5.1 to 1.9--2.6\,\%, with its costs and limits stated.
+\end{itemize}
+All results use nested selection, three seeds for the main protocols and recording-level paired tests; negative and cell-dependent findings are reported alongside the positive ones. The code and derived tables are openly available (GitHub; Zenodo, doi:10.5281/zenodo.25017374), and the battery data are public.
+
+The work is original, has not been published elsewhere and is not under consideration by another journal. The author declares no competing interests, and the work received no specific funding. Generative AI assistance in code development, analysis and drafting is declared in the manuscript. A list of suggested reviewers with no conflict of interest is attached.
+
+I would be grateful for your consideration.
+
+\closing{Yours sincerely,}
+
+\newpage
+\noindent\textbf{Suggested reviewers}\\[4pt]
+None of the following has collaborated with the author. Affiliations were checked against their institutional pages in December 2026; please confirm current e-mail addresses on those pages before entering them.
+\begin{enumerate}
+  \item \textbf{Prof.\ Gregory L.\ Plett}, Department of Electrical and Computer Engineering, University of Colorado Colorado Springs, USA. Expertise: Kalman-filter SoC estimation and battery management systems.
+  \item \textbf{Prof.\ David A.\ Howey}, Department of Engineering Science, University of Oxford, UK (david.howey@eng.ox.ac.uk). Expertise: battery modelling, diagnostics and fault detection.
+  \item \textbf{Prof.\ Rui Xiong}, School of Mechanical Engineering, Beijing Institute of Technology, China (rxiong@bit.edu.cn). Expertise: SoC estimation, equivalent-circuit and data-driven battery management.
+  \item \textbf{Prof.\ Marcello Canova}, Department of Mechanical and Aerospace Engineering and Center for Automotive Research, The Ohio State University, USA. Expertise: battery models for control and estimation.
+  \item \textbf{Dr.\ Riccardo M.\,G.\ Ferrari}, Delft Center for Systems and Control, Delft University of Technology, The Netherlands. Expertise: model-based fault detection, including battery sensor faults.
+\end{enumerate}
+\end{letter}
+\end{document}
