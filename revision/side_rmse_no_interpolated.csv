@@ -1,0 +1,12 @@
+group,LOCO,LOCO,LOTO,LOTO,TRISE,TRISE
+scenario,S0 nominal,S3 combined + noise,S0 nominal,S3 combined + noise,S0 nominal,S3 combined + noise
+estimator,,,,,,
+CC+ML KF (conformal),0.82,1.85,1.86,2.72,4.63,5.86
+CP-MHE,0.9,1.52,4.08,5.06,4.59,5.5
+Coulomb counting,0.05,12.43,0.04,14.21,0.04,16.19
+ECM-EKF,1.1,2.81,5.67,5.94,4.49,4.63
+ECM-EKF + bias state,1.46,1.45,4.76,6.25,4.18,4.4
+"Hybrid EKF, adaptive conformal",0.85,1.45,3.8,4.41,4.53,5.45
+"Hybrid EKF, conformal weight",0.9,1.52,4.05,5.0,4.58,5.5
+"Hybrid EKF, constant weight",1.05,1.23,4.53,5.47,4.45,5.27
+ML only,1.25,1.95,2.59,2.8,4.95,6.07

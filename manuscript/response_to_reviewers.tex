@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,amssymb,bm}
+\usepackage[T1]{fontenc}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Response to the internal pre-submission review}\\[4pt]
+Manuscript: ``When to trust a learned state of charge: a leakage-free benchmark of conformally weighted physics fusion under temperature shift, ageing and sensor faults'' (target: \emph{Journal of Energy Storage})
+\end{center}
+
+\noindent We thank the reviewer for a thorough report. Every comment was acted on. All experiments were rerun with the corrected data handling, nested selection, tuned baselines and three seeds, and every number in the revised manuscript comes from the new runs. Comments are paraphrased in short form; section, table and figure numbers refer to the revised manuscript.
+
+\paragraph{A correction found during the revision.} Resampling the logging gaps onto a true 1\,Hz grid (comment 6) exposed a fault in our filters. With SoC clamped at 1 during the long rests at full charge, the current-offset state drifted to between $-0.6$ and $-0.9$\,A and degraded the hybrids at $-10$\,\textdegree C. We relaxed the internal bound to 1.05 and decorrelated the states whenever the bound is active (Section 3.5, ``State bound''). All runs made before this fix were discarded and recomputed.
+
+\begin{longtable}{@{}P{0.25\textwidth}P{0.47\textwidth}P{0.22\textwidth}@{}}
+\toprule
+Comment & Response & Change and location \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Major issues}}\\
+\midrule
+1. Title and abstract claim more than the results deliver; conformal weighting gives small, inconsistent gains. &
+Agreed. The paper is reframed as a benchmark with a design rule. The new results confirm the reviewer's concern and we state it plainly: inside the calibrated range a conformal weight is no better than a tuned constant weight (constant better under S2/S3, $p=0.036$ and $0.004$). Weighting matters at unseen temperatures, where the conformal weight beats the constant weight on 42 of 45 recordings. &
+New title, abstract, highlights, contributions (Sec.~1), Discussion 5.1--5.2, Conclusion. \\
+2. No statistics; inconsistent strides. &
+Every regressor-dependent result now uses three seeds. RMSEs are reported with seed s.d., 95\,\% cluster-bootstrap CIs over recordings (2000 resamples) and Wilcoxon signed-rank tests on per-recording RMSE. One training stride (every 4th sample) is used everywhere, so ``all 31 features'' is a single value ($1.23\pm0.15$\,\%). We used 3 seeds, not 5, because of compute limits; this is stated in the limitations. &
+Sec.~2.4, 3.6 (Metrics); Tables 2--5; Figs.~3, 4; Limitations. \\
+3. Model selection leaks into Protocols B and C. &
+Feature ranking and the choice of regressor and subset are now nested inside each of the seven folds. The MLP on 31 features was chosen in six folds, and the MLP on 8 features in the Protocol-C fold. &
+Sec.~2.4, 3.3, 4.1. \\
+4. Conformal method not suited to correlated data under shift; missing adaptive alternative; $\kappa$ is a heuristic. &
+The conformal calibration split is now by recording rather than by sample. We added a label-free, innovation-based adaptive weighting of both measurement channels, with parameters fixed a priori. At unseen temperatures it improves on the conformal weight on 36--37 of 45 recordings ($p\le2\times10^{-4}$). Its inflation factors identify the faulty channel without labels: the voltage channel at unseen temperatures, the learned channel on the aged cell. We discuss why adaptive conformal inference, which needs the true SoC online, cannot run inside a BMS. $\kappa$ is now described as a tuned heuristic. We did not test Mondrian calibration or AR(1) whitening; both are named as future work. &
+Sec.~3.5 (adaptive weighting), 4.5, 5.2. \\
+5. Baselines not tuned fairly; ECM from drive data; no RNN; no UKF. &
+(i) Both voltage-only EKFs are now tuned on the same grid and objective as the hybrids. This made them much stronger: ECM-EKF 0.94\,\% in S0 on unseen cycles. (ii) An ECM of the same form fitted on the HPPC tests was added. On the test cycles it is worse (3.1--3.7\,\%; voltage error 68 against 57\,mV), so the drive-cycle ECM is the stronger baseline. The pulse file has only short rests, and a C/20 OCV test exists only at 25\,\textdegree C. (iii) A GRU on $V,I,T$ was added ($2.18\pm0.20$\,\% nominal). We state that more heavily tuned recurrent networks have reported about 1\,\% RMSE on this data set. (iv) No UKF was run; this is listed as a limitation. &
+Sec.~3.5 (Tuning, Comparison estimators), 4.4, Table 4, Limitations. \\
+6. Logging gaps treated as 1\,s steps. &
+All recordings are now on a true 1\,Hz grid; the 1/60\,Hz rest samples are filled by linear interpolation (84\,526 of 453\,678 samples). This exposed the clamp fault described above, which was fixed. &
+Sec.~2.1, 3.5 (State bound). \\
+7. Narrow fault model. &
+A one-factor sweep was added on Protocol A: current offset $\pm0.05$--$0.5$\,A (both signs), initial error $-10$ to $-40$\,pp, and voltage offset $\pm10$/$\pm20$\,mV. Positive initial errors are impossible because every test starts at full charge. The sweep shows that the offset-state EKF is best at $\pm0.5$\,A, that voltage-only EKFs diverged on one recording for a $-10$\,pp start, and that no estimator is ahead for voltage offsets. Gain errors were not tested. &
+Sec.~2.5, 4.4, Fig.~6. \\
+8. NASA leakage claim not shown. &
+Softened. The text now says leakage is ``expected'' under constant current, and states explicitly that we did not repeat the experiment on the NASA cells. &
+Sec.~1, 2.3, 5.3. \\
+9. Worst-case errors ignored. &
+P95 and maximum errors are now reported. A dedicated paragraph shows maximum errors of 41.6--51.6\,pp for every ECM-based estimator at the extrapolating $-20$\,\textdegree C fold. &
+Table 3, Sec.~4.5 (Worst-case errors). \\
+10. Aged-cell reference SoC. &
+We computed the end-of-campaign 1C capacity from the data set (2.41\,Ah) and rescored Protocol C against labels normalised by it. The ranking changes: with these labels the MLP alone is most accurate. We therefore draw no estimator ranking from Protocol C beyond the coverage failure and the channel identification. &
+Table 6, Sec.~4.5, Limitations. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Minor issues}}\\
+\midrule
+M1. Notation clash. & The conformal half-width is now $\eta_k$ and the process-noise covariance $\bm{\Sigma}_w$; $Q_n$ is capacity only. & Sec.~3.4--3.5. \\
+M2. Trise warming. & Corrected to about 17\,K (10\,\textdegree C start) to 36\,K ($-20$\,\textdegree C start). & Sec.~2.1. \\
+M3. Title too long. & Shortened and reframed (22 words). & Title. \\
+M4. Abstract too long. & Reduced to 196 words. & Abstract. \\
+M5. Reference style. & Switched to numbered references in order of citation (\texttt{unsrtnat}). & References. \\
+M6. Fig.~2a code labels. & Readable feature names, coloured by domain. & Fig.~2. \\
+M7. Fig.~3b title from one seed. & Ablation now uses three seeds, with each seed shown. & Fig.~3. \\
+M8. Fig.~7c two points per line. & Temperature figure redrawn with categorical axes; Protocol C values also given in Table 5. & Fig.~8, Table 5. \\
+M9. Table 3 bolding. & Bold now marks the lowest RMSE, with a note that differences within a CI are not significant. & Table 3. \\
+M10. Eq.~(1) reference accuracy. & Added: the counter has finite accuracy and reference noise is not modelled. & Sec.~2.2. \\
+M11. Timing vs embedded cost. & Added an operation and memory count per step (Table 7). Desktop timings are kept only for relative cost. & Sec.~4.6, Table 7. \\
+M12. Placeholders. & Funding, repository link/DOI and CRediT confirmation remain for the author to complete; they are marked in the text. & End matter. \\
+M13. ACI citation. & Adaptive conformal inference is discussed in words but not implemented. We cite the innovation-based adaptive estimation literature (Mehra 1970; Mohamed \& Schwarz 1999), which is what we implemented. & Sec.~3.5, 5.2. \\
+\bottomrule
+\end{longtable}
+\end{document}

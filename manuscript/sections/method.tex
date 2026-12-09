@@ -1,0 +1,191 @@
+\section{Data and evaluation protocol}\label{sec:data}
+
+\subsection{Dataset}
+The main experiments use the public Panasonic NCR18650PF data set of Kollmeyer~\cite{Kollmeyer2018data}. A new 2.9\,Ah cell (NCA cathode) was tested in a thermal chamber at ambient temperatures of 25, 10, 0, $-10$ and $-20$\,\textdegree C. At each temperature, nine drive cycles were applied after a full charge: four random mixes (Cycles~1--4), US06, HWFET, UDDS, LA92 and a synthetic ``NN'' cycle built from parts of US06 and LA92. The power profiles were scaled from an electric pick-up truck pack to one cell. Regenerative braking is present only at 25 and 10\,\textdegree C. Discharge stops at 2.5\,V (25 and 10\,\textdegree C) or after 80, 70 and 60\,\% depth of discharge of the rated capacity (0, $-10$ and $-20$\,\textdegree C).
+
+The logger stored voltage, current, ampere-hours and case temperature at 10\,Hz during drive cycles. Several split files at $-20$, $-10$, 0 and 10\,\textdegree C begin with a 1--2\,h rest that the tester logged only about once per minute. We averaged the signals into 1\,s bins and filled the empty bins of these rests by linear interpolation in time, so every recording lies on a true 1\,Hz grid. Moving windows, the ECM dynamics and the integration of a current offset therefore run in real seconds. This gives 45 drive-cycle recordings and 453\,678 samples, of which 84\,526 (18.6\,\%) are interpolated rest samples.
+
+A second set of nine recordings (``Trise'') was measured after the standard tests. It repeats Cycles~1--4 and US06 with the chamber starting at $-20$\,\textdegree C, and Cycles~1--4 starting at 10\,\textdegree C. During each cycle the cell warms by about 17\,K (10\,\textdegree C start) to 36\,K ($-20$\,\textdegree C start). Over the full test campaign the 1C capacity of the cell fell from 2.8 to 2.3\,Ah~\cite{Kollmeyer2018data}. The Trise recordings are therefore both temperature-varying and aged, and we use them only as an out-of-distribution test.
+
+\paragraph{Second cell (LG HG2).} To test whether the findings carry over to another cell and cathode, the whole benchmark was repeated on the public LG 18650HG2 data set, recorded by the same experimenter at McMaster University~\cite{Kollmeyer2020lg}, after the method had been fixed on the Panasonic data. A new 3.0\,Ah cell (NMC cathode) was tested at ambient temperatures of 40, 25, 10, 0, $-10$ and $-20$\,\textdegree C, in that order, on a tester whose voltage and current accuracy is 0.1\,\% of full scale. At each temperature, after a full charge, the cell ran UDDS, HWFET, LA92 and US06 and eight random mixes of them (Mixed~1--8), with a compact-EV power profile scaled to one cell. Each profile was repeated until 95\,\% of the 1C capacity at that temperature had been discharged, and regenerative current was limited below 10\,\textdegree C. We used the original cycler CSV files and processed them as the Panasonic files (1\,s bins, linear interpolation of empty bins), with $Q_n=3.0$\,Ah in Eq.~\eqref{eq:socref}. Seven of the 70 drive-cycle files were excluded before any model was fitted: LA92 at 10\,\textdegree C (no valid temperature channel), HWFET at 25\,\textdegree C (601\,s long, no discharge) and Mixed~4--8 at 40\,\textdegree C (13--24\,min long, ending above 93\,\% SoC, with a case temperature near 24\,\textdegree C instead of 40\,\textdegree C). The remaining 63 recordings hold 434\,409 samples, of which 0.1\,\% are interpolated.
+
+\subsection{Reference SoC and sign convention}
+Current $I_k$ is positive on charge. Each test starts at full charge, so the reference SoC is the laboratory Coulomb count
+\begin{equation}
+  s_k = 1 + \frac{\mathrm{Ah}_k}{Q_n}, \qquad Q_n = 2.9\ \mathrm{Ah},
+  \label{eq:socref}
+\end{equation}
+where $\mathrm{Ah}_k$ is the tester's charge counter, reset at the start of each test. We use the rated capacity because the data set defines its low-temperature stopping rules as fractions of 2.9\,Ah. The counter has a finite accuracy of its own, and noise in the reference is not modelled. For the aged cell, Section~\ref{sec:res-shift} also reports results against labels normalised by its measured capacity.
+
+\subsection{Why the evaluation must be leakage-free}
+Equation~\eqref{eq:socref} shows that the label is an exact linear function of the charge drawn since the start of the test. A feature that holds accumulated ampere-hours therefore contains the label exactly. A feature that holds elapsed time contains it almost exactly under constant-current discharge, such as the 2\,A discharges of the NASA PCoE cells~\cite{Saha2007nasa} used in Ref.~\cite{Parmar2027}. We did not repeat the experiments on those cells; the leakage effect is measured here on dynamic cycles. Such leakage is a known source of over-optimistic results in machine-learning studies~\cite{Kapoor2023}. In this work no feature uses time or charge since the start of a test, and Section~\ref{sec:leak} measures what happens when they are added.
+
+\subsection{Protocols}
+Three train/test splits are used. In every split, all model fitting, feature ranking, model selection, conformal calibration and estimator tuning use the training recordings only.
+\begin{itemize}
+  \item \textbf{Protocol A, leave-cycle-type-out (LOCO).} Training: Cycles~1--4 and NN at all five temperatures (25 recordings). Test: US06, HWFET, UDDS and LA92 at all temperatures (20 recordings). We call these \emph{unseen cycle recordings}: the recordings are new, but they share driving segments with the training mixes. A stricter variant, Protocol A$^\ast$, removes every shared segment from training (Section~\ref{sec:res-fusion}). This follows the split that Vidal et al.\ used for this data set~\cite{Vidal2022}. Because Cycles~1--4 are random mixes of the standard cycles, the training set shares driving segments with the test cycles; Section~\ref{sec:res-fusion} quantifies this.
+  \item \textbf{Protocol B, leave-one-temperature-out (LOTO).} Five folds; each holds out all nine recordings at one ambient temperature. The extreme folds ($-20$ and 25\,\textdegree C) require extrapolation.
+  \item \textbf{Protocol C, temperature drift and ageing (Trise).} Training: all 45 standard recordings. Test: the nine Trise recordings.
+\end{itemize}
+The feature ranking (Section~\ref{sec:sel}), the regressor selection (Section~\ref{sec:regsel}), the model fits, the conformal calibration and the tuning of every estimator are all repeated inside each of the seven folds (one LOCO, five LOTO, one Trise), on that fold's training recordings only. Every regressor-dependent result is repeated with three random seeds.
+
+On the LG HG2 cell the pipeline was frozen as chosen on the Panasonic data: an MLP on all 31 features, the same filter structure, tuning grids, adaptive-weighting constants and scenarios. Nothing was reselected for the second cell, but every fit, calibration and tuning step was repeated on the training recordings of each LG fold. Three protocols mirror A, A$^\ast$ and B. \textbf{LG-A} trains on Mixed~1--8 (41 recordings) and tests on the four standard cycles (22 recordings). \textbf{LG-A$^\ast$} removes from the LG-A regressor training, out-of-fold residuals and conformal calibration every sample that repeats a test-cycle segment, with the criterion of Protocol A$^\ast$. \textbf{LG-B} holds out one temperature at a time (six folds). The LG data contain no aged or temperature-drifting test, so Protocol C has no counterpart. Every LG result uses three seeds.
+
+\subsection{Sensor disturbance scenarios}
+Each test recording is run under four scenarios: S0, nominal; S1, an initial SoC error of $-20$ percentage points (pp); S2, a constant current-sensor offset $b=+0.1$\,A (0.5\,\% of a 20\,A full scale); S3, S1 and S2 together with white noise of 5\,mV on voltage and 50\,mA on current (fixed seed per recording). The corrupted signals feed every estimator, including the feature extractor of the regressor. In addition, a one-factor sweep on Protocol A (seed 0) applies a current offset of $\pm0.05$, $\pm0.1$, $\pm0.2$ or $\pm0.5$\,A, an initial error of $-10$ to $-40$\,pp, or a voltage offset of $\pm10$ or $\pm20$\,mV. Positive initial errors are not possible because every test starts at full charge.
+
+\section{Method}\label{sec:method}
+
+Fig.~\ref{fig:framework} summarises the framework. Causal multi-domain features are extracted at 1\,Hz (Section~\ref{sec:feat}). A consensus ranking orders them (Section~\ref{sec:sel}), and a regressor and feature subset are chosen by training-only cross-validation (Section~\ref{sec:regsel}). A normalised conformal predictor attaches an input-dependent interval to the regressor output (Section~\ref{sec:conf}). That output then enters a physics-based estimator as a pseudo-measurement, weighted by the interval (Section~\ref{sec:fusion}).
+
+\input{sections/fig_framework}
+
+\begin{table}[t]
+\caption{Nomenclature. SoC values and errors are given in percent of capacity; differences of SoC errors are given in percentage points (pp).}
+\label{tab:nomen}
+\centering\footnotesize
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$s_k$ & state of charge at step $k$ (reference: Eq.~\eqref{eq:socref}) \\
+$I_k$, $I^{\mathrm{meas}}_k$ & true and measured current (A), positive on charge; $I^{\mathrm{meas}}_k=I_k+b_k$ \\
+$b_k$ & additive current-sensor offset (A), a filter state \\
+$V_k$, $T_k$ & terminal voltage (V), case temperature (\textdegree C) \\
+$v_{1,k}$ & RC polarisation voltage (V) \\
+$Q_n$ & rated capacity, 2.9\,Ah \\
+$R_0$, $R_1$, $\tau$ & ohmic resistance, polarisation resistance ($\Omega$), RC time constant (s) \\
+$\hat s^{\mathrm{ML}}_k$, $\eta_k$ & regressor SoC and its conformal half-width \\
+$\sigma_k=\kappa\eta_k$ & standard deviation assigned to the pseudo-measurement \\
+$r_V$ & voltage measurement variance (V$^2$) \\
+$\boldsymbol{\Sigma}_w=\mathrm{diag}(q_s,q_v,q_b)$ & process-noise covariance of $[s,v_1,b]$ \\
+$\lambda$, $a_{\max}$ & forgetting factor and cap of the adaptive variance inflation \\
+$a_{V,k}$, $a_{\mathrm{ML},k}$ & variance inflation factors of the two measurement channels \\
+$\rho$ & correlation of regressor error and ECM voltage residual \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Causal multi-domain features}\label{sec:feat}
+Only past and present samples of $V_k$, $I_k$ and the case temperature $T_k$ are used. The pool has 31 features in three domains (Table~\ref{tab:features}).
+
+\textit{Time domain (18).} $V_k$, $I_k$, $T_k$; causal moving means of $V$ and $I$ over 10, 60 and 300\,s, $\bar x^{(w)}_k = \frac{1}{w}\sum_{j=k-w+1}^{k} x_j$ (shorter at the start of a record); moving standard deviations of $V$ and $I$ over 30 and 120\,s; 60\,s mean power; one-step differences $\Delta V_k$, $\Delta I_k$; the 60\,s temperature rise; and the 300\,s minimum of $V$.
+
+\textit{Physics domain (6).} A first-order ECM in ARX form,
+\begin{equation}
+  V_k = a\,V_{k-1} + b_0 I_k + b_1 I_{k-1} + c,
+  \label{eq:arx}
+\end{equation}
+is identified online by recursive least squares with forgetting factor $\lambda=0.999$, with the pole held in $[0.5, 0.9995]$. The estimator starts from $\theta_0=[0.95,\,0.02,\,-0.019,\,0.05V_0]$ and covariance $10^3\mathbf{I}_4$ at the first sample of every recording. These are generic values: a pole of 0.95 ($\tau\approx20$\,s), $R_0\approx20$\,m$\Omega$ and an OCV equal to the first voltage. The large covariance lets the data override them within a few tens of seconds; no other constraint is imposed, so the derived resistances can be transiently negative while the estimator converges. These values enter only as regressor inputs and are never used as ECM parameters in the filters. From $\theta_k=[a,b_0,b_1,c]$ we compute the ohmic resistance $\hat R_0=b_0$, the polarisation resistance $\hat R_1=(b_1+a b_0)/(1-a)$, the time constant $\hat\tau=-\Delta t/\ln a$ and the open-circuit voltage estimate $\widehat{\mathrm{OCV}}=c/(1-a)$. Two derived voltages complete the group: the IR-compensated voltage $v^{\mathrm{ir}}_k=V_k-\hat R_{0,k}I_k$ and the polarisation $V_k-\widehat{\mathrm{OCV}}_k$.
+
+\textit{Frequency domain (7).} For the last 64\,s of $V$ and of $I$ (Hann window, mean removed) we compute the log band power below 0.05\,Hz, in 0.05--0.2\,Hz and above 0.2\,Hz (six features). The seventh is the dynamic impedance magnitude $|Z|_{\mathrm{mid}}=(P_V/P_I)^{1/2}$ in the 0.05--0.2\,Hz band.
+
+\begin{table}[t]
+\caption{The 31 causal features. Symbols in typewriter font are the labels used in Fig.~\ref{fig:selection}.}
+\label{tab:features}
+\centering\footnotesize
+\begin{tabular}{@{}lp{0.47\textwidth}l@{}}
+\toprule
+Domain & Features & Labels \\
+\midrule
+Time (18) & $V$, $I$, $T$ & \texttt{V}, \texttt{I}, \texttt{T} \\
+ & means of $V$, $I$ over 10, 60, 300\,s & \texttt{V\_m10} \dots\ \texttt{I\_m300} \\
+ & std.\ of $V$, $I$ over 30, 120\,s & \texttt{V\_s30} \dots\ \texttt{I\_s120} \\
+ & 60\,s mean power; $\Delta V$; $\Delta I$ & \texttt{P\_m60}, \texttt{dV}, \texttt{dI} \\
+ & 60\,s temperature rise; 300\,s minimum of $V$ & \texttt{dT60}, \texttt{V\_min300} \\
+Physics (6) & online-RLS $\hat R_0$, $\hat R_1$, $\hat\tau$, $\widehat{\mathrm{OCV}}$ & \texttt{ecm\_R0}, \texttt{ecm\_R1}, \\
+ & & \texttt{ecm\_tau}, \texttt{ecm\_ocv} \\
+ & $V-\hat R_0 I$; $V-\widehat{\mathrm{OCV}}$ & \texttt{v\_ir}, \texttt{v\_pol} \\
+Frequency (7) & log band power of $V$, $I$ ($<$0.05, 0.05--0.2, $>$0.2\,Hz) & \texttt{V\_pw\_lo} \dots\ \texttt{I\_pw\_hi} \\
+ & $|Z|$ in 0.05--0.2\,Hz & \texttt{Zmid} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consensus feature ranking}\label{sec:sel}
+Five rankers score the 31 features on the training recordings, using every fifth sample: absolute Spearman correlation, mutual information (k-nearest-neighbour estimator~\cite{Kraskov2004}), random-forest impurity importance~\cite{Breiman2001}, absolute LASSO coefficients on standardised inputs~\cite{Tibshirani1996}, and the permutation importance of a gradient-boosted model on held-out recordings. Each ranker orders the features, and the consensus rank is the mean of the five ranks (a Borda count). The consensus order defines nested candidate subsets: the top 8, the top 15 and all 31 features. The ranking is recomputed inside every fold.
+
+\subsection{Regressor selection}\label{sec:regsel}
+Two regressor families are candidates. The first is a least-squares gradient-boosted tree ensemble~\cite{Friedman2001} (histogram implementation; 400 iterations, learning rate 0.05, 31 leaves, minimum leaf size 40, $\ell_2$ penalty 1). This is the model family of the LSBoost regressor in Ref.~\cite{Parmar2027}. The second is a multilayer perceptron (MLP) with hidden layers of 64, 64 and 32 ReLU units on standardised inputs. It is trained with Adam (learning rate $10^{-3}$, $\ell_2$ penalty $10^{-4}$, mini-batches of 200, at most 60 epochs, early stopping when the loss on a random 10\,\% validation split fails to improve by $10^{-4}$ for 10 epochs). This is the scikit-learn \texttt{MLPRegressor}, version 1.9.1, under Python 3.13 with NumPy 2.5.3, SciPy 1.18.1 and Numba 0.68.1. Inputs are standardised with the mean and variance of the fold's training samples. Each family is crossed with the three nested subsets. The pair with the lowest group-wise CV RMSE on the fold's training recordings is kept: the groups are the training profiles in Protocols A and C and the training temperatures in Protocol B (every eighth sample, one seed). Final models are trained on every fourth sample, because consecutive 1\,Hz samples are strongly correlated.
+
+\subsection{Normalised conformal interval}\label{sec:conf}
+Let $\hat s^{\mathrm{ML}}_k=\mu(\mathbf{x}_k)$ denote the output of the selected regressor. Split conformal prediction gives intervals with finite-sample marginal coverage when calibration and test points are exchangeable~\cite{Lei2018,Angelopoulos2023}. SoC errors are heteroscedastic: they are larger at low temperature and at the ends of the SoC range. We therefore use a normalised score.
+
+Out-of-fold residuals $e_k=\hat s^{\mathrm{ML,oof}}_k-s_k$ are obtained on the training recordings by leaving one group out (the profile in Protocols A and C, the temperature in B). The training recordings are then split into two halves. On the first half, a gradient-boosted difficulty model $\sigma(\mathbf{x})$ is fitted to $\ln(|e|+10^{-3})$. The halves are formed from the sorted recording identifiers (even positions for the difficulty model, odd positions for the quantile), using every third sample, so no recording contributes to both. On the second half we compute the scores $r_k=|e_k|/\sigma(\mathbf{x}_k)$ and their $\lceil (n+1)(1-\alpha)\rceil/n$ empirical quantile $q$, with $\alpha=0.1$. The interval is
+\begin{equation}
+  \hat s^{\mathrm{ML}}_k \pm \eta_k,\qquad \eta_k = q\,\sigma(\mathbf{x}_k).
+  \label{eq:interval}
+\end{equation}
+Consecutive 1\,Hz samples, and samples from different drive cycles, temperatures or ageing states, are not exchangeable. The 90\,\% level is therefore a target, not a guarantee. Moreover, the final regressor is trained on all training recordings, whereas the residuals come from out-of-fold models, so this construction is a calibrated heuristic rather than split-conformal prediction in the strict sense. Section~\ref{sec:cov} reports the coverage actually achieved and compares it with a proper split construction.
+
+\subsection{Physics-anchored fusion}\label{sec:fusion}
+
+\paragraph{Equivalent circuit.} For each ambient temperature in the training set, a 1RC model
+\begin{equation}
+  V_k = \mathrm{OCV}(s_k) + R_0 I_k + v_{1,k},\qquad v_{1,k+1}=e^{-\Delta t/\tau}v_{1,k}+R_1\big(1-e^{-\Delta t/\tau}\big)I_k,
+  \label{eq:ecm}
+\end{equation}
+is fitted by linear least squares on the training recordings. The OCV is a cubic B-spline in $s$ (11 coefficients), and $\tau$ is chosen from $\{10,20,40,80,160,320\}$\,s. The parameters are tabulated against the mean cell temperature of each set. At run time they are interpolated linearly in the measured cell temperature, and clamped at the ends of the table.
+
+\paragraph{State, dynamics and measurements.} The state is $\mathbf{x}_k=[s_k, v_{1,k}, b_k]^\top$, where $b_k$ is an additive current-sensor offset ($I^{\mathrm{meas}}_k=I_k+b_k$) (Table~\ref{tab:nomen}). The sensor reports the true current plus the offset, so a positive $b$ makes the measured current read high. During discharge ($I<0$) it under-reports the charge drawn, and uncorrected Coulomb counting then overestimates SoC. The filters subtract the estimated offset from the measured current wherever it is used:
+\begin{align}
+  s_{k+1} &= s_k + \frac{\Delta t}{3600\,Q_n}\big(I^{\mathrm{meas}}_k-b_k\big) + w_{s,k},\\
+  v_{1,k+1} &= a_k v_{1,k} + R_{1,k}(1-a_k)\big(I^{\mathrm{meas}}_k-b_k\big) + w_{v,k},\\
+  b_{k+1} &= b_k + w_{b,k},
+\end{align}
+with $a_k=e^{-\Delta t/\tau_k}$. There are two measurements. The first is the terminal voltage,
+\begin{equation}
+  y^{V}_k = \mathrm{OCV}_k(s_k) + R_{0,k}\big(I^{\mathrm{meas}}_k-b_k\big) + v_{1,k} + \nu^V_k,\qquad \nu^V_k\sim(0,r_V).
+\end{equation}
+The second is the regressor output, used as a pseudo-measurement of SoC:
+\begin{equation}
+  y^{\mathrm{ML}}_k = \hat s^{\mathrm{ML}}_k = s_k + \nu^{\mathrm{ML}}_k,\qquad \mathrm{std}(\nu^{\mathrm{ML}}_k)=\sigma_k=\kappa\,\eta_k .
+  \label{eq:pseudo}
+\end{equation}
+The conformal half-width $\eta_k$ sets how far the learned anchor is trusted at each instant. The scalar $\kappa$ is a tuned heuristic, not a derived quantity. A conformal half-width is a quantile bound with no distributional form, so it is not a standard deviation. Only if the regressor error were Gaussian and its samples independent would a 90\,\% half-width correspond to $1.645$ standard deviations ($\kappa\approx0.61$). Neither condition holds: the error is heavy-tailed, and it is strongly correlated in time. The pseudo-measurement weight is therefore $\kappa$ times a quantity that ranks the instants by difficulty, with $\kappa$ tuned on training data. In detail, $\kappa$ absorbs two effects. One is the conversion from a 90\,\% half-width to a standard deviation. The other is the strong serial correlation of the regressor error, which makes successive pseudo-measurements far from independent. $r_V$ is the squared RMS fit error of the ECM, interpolated at the mean cell temperature of the recording, with a floor of 5\,mV.
+
+\paragraph{Conformal-weighted moving horizon estimator (CP-MHE).} At step $k$, over the window $j=k_0,\dots,k$ with $k_0=\max(0,k-N)$, CP-MHE solves
+\begin{equation}
+  \min_{\mathbf{x}_{k_0:k}}\;
+  \|\mathbf{x}_{k_0}-\bar{\mathbf{x}}_{k_0}\|^2_{\bar P^{-1}_{k_0}}
+  +\sum_{j=k_0}^{k-1}\|\mathbf{x}_{j+1}-f(\mathbf{x}_j,I^{\mathrm{meas}}_j)\|^2_{\boldsymbol{\Sigma}_w^{-1}}
+  +\sum_{j=k_0}^{k}\frac{\big(y^V_j-h(\mathbf{x}_j)\big)^2}{r_V}
+  +\sum_{j=k_0}^{k}\rho_\delta\!\left(\frac{y^{\mathrm{ML}}_j-s_j}{\sigma_j}\right)
+  \label{eq:mhe}
+\end{equation}
+subject to $0\le s_j\le 1.05$, where $\boldsymbol{\Sigma}_w=\mathrm{diag}(q_s,q_v,q_b)$ is the process-noise covariance, $h(\cdot)$ is the voltage model of the measurement equation above, and $\rho_\delta$ is the Huber loss~\cite{Huber1964} with threshold $\delta=2$. A pseudo-measurement that falls far outside its own conformal band therefore loses weight. The problem is solved by exactly two Gauss--Newton iterations per step (no convergence tolerance), each a dense solve of the normal equations for the $3(N+1)$ window states, warm-started from the previous solution shifted by one step, with the new tail state predicted by the model. Huber weights are updated by iteratively reweighted least squares, and the SoC bound is enforced by projection. The internal bound of 1.05 leaves the filter room to absorb a small OCV-model error at full charge (Section~\ref{sec:fusion}, last paragraph); the reported SoC is clipped to $[0,1]$. The arrival prior $(\bar{\mathbf{x}}_{k_0},\bar P_{k_0})$ comes from an extended Kalman filter that runs $N$ steps behind the window with the same Huber weights (a filtering arrival cost~\cite{Rao2003}), so no measurement is counted twice. We use $N=20$\,s.
+
+\paragraph{Label-free adaptive weighting.} The conformal half-width is calibrated on the training distribution, so it cannot widen when the cell leaves that distribution (Section~\ref{sec:cov}). We therefore also test a variant that adapts both measurement variances online from the filter's own innovations, in the spirit of innovation-based adaptive estimation~\cite{Mehra1970,Mohamed1999}. For each measurement channel $c\in\{V,\mathrm{ML}\}$ with nominal variance $R_{c,k}$ ($r_V$ or $\sigma_k^2$), the filter tracks
+\begin{equation}
+  \rho_{c,k} = (1-\lambda)\,\rho_{c,k-1} + \lambda\,\frac{e_{c,k}^2 - \mathbf{H}_{c,k}\mathbf{P}^-_{k}\mathbf{H}_{c,k}^{\top}}{R_{c,k}},
+  \qquad a_{c,k}=\min\!\big(\max(\rho_{c,k},1),\,a_{\max}\big),
+  \label{eq:adapt}
+\end{equation}
+where $e_{c,k}$ is the innovation and $\mathbf{P}^-_k$ the prior covariance. It then uses $a_{c,k-1}R_{c,k}$ in place of $R_{c,k}$, starting from $\rho_{c,0}=a_{c,0}=1$ at the first sample, with the same state and covariance initialisation as the other filters. A channel whose residuals persistently exceed its stated variance is thus down-weighted relative to the other. Examples are an ECM that is wrong at an unseen temperature, or a regressor that is biased on an aged cell. No reference SoC is needed. We fixed $\lambda=1/600$ (a 10-min memory) and $a_{\max}=100$ before seeing any test result and did not tune them.
+
+\paragraph{Inflation-gated switch.} Detection is only useful if it changes the estimate. Because the inflation factor stays finite and the ECM keeps some weight, the adaptive hybrid can still follow an extrapolated ECM (Section~\ref{sec:res-shift}). We therefore also test the simplest estimator that acts on the detection: it outputs the adaptive hybrid while $a_{V,k}\le\theta$, and CC + learned SoC (estimator (v) below) while $a_{V,k}>\theta$. Both run in parallel, so the switch costs one comparison per step. The threshold $\theta\in\{1.5,2,3,4,6,8,\infty\}$ is chosen per fold on the training recordings only, by a nested leave-one-temperature-out loop: for each training temperature, the ECM table is rebuilt without it, the adaptive hybrid and the CC filter are run on the training recordings at that temperature with out-of-fold regressor outputs under the two tuning scenarios, and $\theta$ minimises the pooled RMSE of the switched output. Interior temperatures thus give interpolated tables and the extreme ones extrapolated tables, as at test time. The switch uses only $a_{V,k}$ and needs no reference SoC at run time.
+
+\paragraph{Comparison estimators.} The same model gives the comparison estimators:
+(i) Coulomb counting (CC)~\cite{Ng2009};
+(ii) ECM-EKF on $[s,v_1]$ with the voltage measurement only~\cite{Plett2004};
+(iii) ECM-EKF with the offset state and the voltage measurement only~\cite{Zhao2017};
+(iv) the regressor alone;
+(v) a linear Kalman filter that fuses CC with the conformal-weighted pseudo-measurement and an offset state, with no voltage model;
+(vi) the hybrid EKF of the full model with a \emph{constant} pseudo-measurement weight $\sigma_k=\kappa\,\mathrm{RMSE}_{\mathrm{oof}}$;
+(vii) the hybrid EKF with the conformal weight of Eq.~\eqref{eq:pseudo};
+(viii) estimator (vii) with the adaptive weighting of Eq.~\eqref{eq:adapt}; and
+(ix) CP-MHE, the moving-horizon counterpart of (vii). Two further baselines are run on Protocol A only: the two voltage-only EKFs with an ECM of the same form fitted on the five-pulse HPPC tests of the data set (pulses and the rests around them, SoC from the Ah counter), tuned in the same way; and a one-layer gated recurrent unit (GRU) network with 32 units on standardised $V$, $I$ and $T$, in the spirit of the recurrent estimators trained on this data set~\cite{Chemali2018}. The GRU is trained with Adam on random 600\,s windows of the training recordings (25 epochs of 1\,500 windows, 60\,s burn-in excluded from the loss, three seeds) and run causally from the first sample of each test recording.
+All filters use $q_v=10^{-6}$ and $P_0=\mathrm{diag}(0.04,10^{-4},0.01)$.
+
+\paragraph{State bound.} SoC is kept in $[0,1.05]$ inside every filter, and whenever the bound is active the cross-covariances between SoC and the other states are set to zero; the reported estimate is clipped to $[0,1]$. A hard internal bound at 1 caused a failure that the revised data handling exposed. During the 1--2\,h rests at full charge, the relaxed terminal voltage lies slightly above the OCV curve identified from drive data. With SoC pinned at the bound, the filter explained this persistent residual through the current-offset state, which drifted to between $-0.6$ and $-0.9$\,A within the rest and then corrupted the whole discharge. The relaxed bound and the decorrelation remove this path.
+
+\paragraph{Tuning.} All tuning uses the fold's \emph{training} recordings and out-of-fold regressor outputs. The objective is the mean of two pooled RMSEs, one under nominal sensors and one under S1 and S2 combined. Each estimator gets its own grid with this objective:
+\begin{itemize}
+  \item the hybrids (vi) and (vii): $\kappa\in\{0.5,1,2,4,8,16,32,64\}$ and $q_b\in\{0,10^{-12}\}$, with $q_s=10^{-10}$;
+  \item the voltage-only EKF (ii): a scale on $r_V$ in $\{0.25,1,4\}$ and $q_s\in\{10^{-10},10^{-8}\}$;
+  \item the EKF with offset state (iii): the same, crossed with $q_b\in\{10^{-12},10^{-10},10^{-8}\}$.
+\end{itemize}
+Estimators (v), (viii), (ix) and the switch reuse the values found for (vii). The switch was run for the first seed in every fold; all other estimators in those reruns reproduced the earlier results exactly (largest difference 0.0\,pp, supplementary \texttt{rev5\_reproduction\_check.csv}). CP-MHE was run for the first seed only, because its results matched (vii) in the first version of this study.
+
+\subsection{Metrics}
+We report RMSE, MAE, the 95th percentile and the maximum of the absolute error, in percentage points of SoC. Unless stated otherwise, RMSE is \emph{sample-weighted}: it is pooled over all samples of a test set. All estimates are clipped to $[0,1]$ before scoring. Each figure is the mean over three seeds. A 95\,\% confidence interval comes from a cluster bootstrap over test recordings (2000 resamples of whole recordings, with per-recording squared errors averaged over seeds). Paired comparisons between two estimators use the Wilcoxon signed-rank test on per-recording RMSE: 20 recordings in Protocol A, 45 in Protocol B and 9 in Protocol C. Interval quality is reported as empirical coverage and mean half-width. Computation time per sample was measured for the Python implementation (NumPy and Numba) on a shared two-core cloud machine. Those timings indicate relative cost only and are not embedded-target figures. A sample-weighted RMSE weights each recording by its duration. We therefore also report a \emph{recording-weighted} RMSE (the mean of per-recording RMSEs) and the RMSE over measured discharge samples only, which excludes rests, regenerative braking and the interpolated samples. The Wilcoxon $p$-values are not adjusted for multiple comparisons. We ran about 30 paired tests per protocol, so we treat $p<0.01$ as evidence and larger values as indicative, and we report Holm-adjusted values in the supplementary tables. For the second cell (Section~\ref{sec:res-lg}) the text gives Holm-adjusted values directly; each family is one protocol (LG-A, LG-A$^\ast$ or LG-B) and holds seven estimator pairs in each of the four scenarios, 28 tests in all. Both the Wilcoxon tests and the bootstrap treat recordings as exchangeable units. Recordings at one temperature come from one cell tested in sequence, so they are not fully independent, and the $p$-values and intervals should be read with that in mind.

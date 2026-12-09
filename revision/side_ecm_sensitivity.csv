@@ -1,0 +1,9 @@
+scenario,estimator,OCV +10 mV,OCV -10 mV,R0 x0.8,R0 x1.2,R1 x0.8,R1 x1.2,nominal
+S0 nominal,ECM-EKF,0.99,1.28,1.15,1.12,1.05,1.05,0.94
+S0 nominal,ECM-EKF + bias state,1.35,1.57,1.62,1.35,1.47,1.28,1.24
+S0 nominal,"Hybrid EKF, adaptive conformal",0.74,0.73,0.83,0.68,0.8,0.69,0.72
+S0 nominal,"Hybrid EKF, conformal weight",0.78,0.77,0.91,0.71,0.85,0.72,0.77
+S3 combined + noise,ECM-EKF,1.85,2.99,2.15,2.73,2.2,2.64,2.39
+S3 combined + noise,ECM-EKF + bias state,1.35,1.57,1.61,1.35,1.47,1.28,1.24
+S3 combined + noise,"Hybrid EKF, adaptive conformal",1.29,1.2,1.36,1.13,1.33,1.16,1.24
+S3 combined + noise,"Hybrid EKF, conformal weight",1.34,1.26,1.44,1.19,1.39,1.22,1.29

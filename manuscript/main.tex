@@ -1,0 +1,75 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Leakage-free benchmark of physics--ML fusion for battery SoC estimation}
+\shortauthors{S. Tanala}
+
+\title[mode=title]{Leakage-free benchmarking of physics--machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells}
+
+\author[1]{Subrahmanyam Tanala}[orcid=0009-0003-7760-0522]
+\cormark[1]
+\ead{subrahmanyam.eee@anits.edu.in}
+\credit{Conceptualization, Methodology, Software, Formal analysis, Validation, Visualization, Writing -- original draft, Writing -- review \& editing}
+
+\affiliation[1]{organization={Department of Electrical and Electronics Engineering, Anil Neerukonda Institute of Technology and Sciences (ANITS)},
+  city={Visakhapatnam},
+  postcode={531162},
+  state={Andhra Pradesh},
+  country={India}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Feature-based machine-learning estimators of battery state of charge (SoC) are often tested on data where features encoding elapsed time or drawn charge leak the label, and rarely state their reliability or use a battery model. We benchmark these issues on public drive-cycle data from a Panasonic 18650PF (NCA) cell, fresh and aged, and repeat the benchmark with the pipeline frozen on an LG HG2 (NMC) cell, with nested selection, three seeds and recording-level statistics. Leaky features gave no nominal gain (1.21 against 1.22\,\% RMSE) but 6.3--6.5\,\% under a $\pm0.1$\,A current offset. A multilayer perceptron on 31 causal features reached 1.23\,\% on unseen cycle recordings, but 70--76\,\% of its training data repeat test-cycle segments; without them it degraded to 2.85--3.38\,\%. Fusing it with an equivalent circuit model and a current-offset state then held 0.9--1.7\,\% under initial errors, offsets and noise. With the same model fit, the fusion beat an offset-state EKF on the Panasonic cell but tied with it on the LG cell. Group-held-out conformal intervals met their 90\,\% target only near the calibration data. On both cells, label-free innovation monitoring flagged an extrapolated circuit model at unseen temperatures, and switching on that flag to a voltage-free estimator cut the error from 3.4--5.1 to 1.9--2.6\,\%, at a cost of up to 0.5\,pp inside the calibrated range. Monitoring did not reliably detect a biased regressor on the aged cell. The results give a tested rule for when to trust each source.
+\end{abstract}
+
+\begin{highlights}
+\item Leakage-free SoC benchmark on two cells of different chemistry, with sensor faults
+\item Time and Ah features add nothing nominally but fail under a 0.1\,A current offset
+\item Consensus feature pruning hurt every learner; nested selection kept all 31 features
+\item Without shared driving segments, fusion keeps 0.9--1.7\,\%; the regressor alone 2.9--3.4\,\%
+\item Switching on an innovation-based flag cuts unseen-temperature error to 1.9--2.6\,\%
+\end{highlights}
+
+\begin{keywords}
+State of charge \sep Lithium-ion battery \sep Data leakage \sep Adaptive Kalman filter \sep Sensor fault \sep Uncertainty calibration
+\end{keywords}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Subrahmanyam Tanala:} Conceptualization, Methodology, Software, Formal analysis, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The battery data are publicly available from Mendeley Data~\cite{Kollmeyer2018data,Kollmeyer2020lg}. The code that produces every number, table and figure in this paper, together with the derived result tables, is available at \url{https://github.com/subrahmanyamtanala-rgb/soc-fusion-benchmark} and archived on Zenodo (release v1.0.0, \href{https://doi.org/10.5281/zenodo.XXXXXXX}{doi:10.5281/zenodo.XXXXXXX}).
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author used Claude (Anthropic) to assist with code development, data analysis and drafting of the text. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,9 @@
+estimator,S0 nominal,S1 init. error -20%,S2 current offset +0.1 A,S3 combined + noise
+CC+ML KF (conformal),2.55,2.55,2.2,2.31
+Coulomb counting,0.06,19.86,5.89,15.77
+ECM-EKF,34.44,34.22,34.81,34.71
+ECM-EKF + bias state,34.85,35.26,34.87,35.26
+"Hybrid EKF, adaptive conformal",35.32,35.34,35.29,35.37
+"Hybrid EKF, conformal weight",33.83,33.83,33.85,34.69
+"Hybrid EKF, constant weight",34.95,34.95,34.93,34.93
+ML only,3.32,3.32,3.13,3.25

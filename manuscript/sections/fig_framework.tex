@@ -1,0 +1,28 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  blk/.style={draw, execute at begin node={\setlength{\baselineskip}{9pt}\hyphenpenalty=10000\exhyphenpenalty=10000}, rounded corners=2pt, align=center, minimum height=11mm, inner sep=3pt, fill=#1},
+  blk/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\scriptsize, align=center}
+]
+\node[blk=gray!10, text width=21mm] (sens) {BMS sensors\\$V_k,\ I^{\mathrm{meas}}_k,\ T_k$\\(1\,Hz)};
+\node[blk=blue!6, text width=44mm, right=5mm of sens] (feat) {Causal multi-domain features (31)\\time $\cdot$ ECM physics (online RLS) $\cdot$ frequency\\\textit{no elapsed time, no $\int I\,dt$}};
+\node[blk=blue!6, text width=31mm, right=5mm of feat] (sel) {Consensus selection\\5 rankers, Borda\\$k$ by leave-profile-out CV};
+\node[blk=blue!6, text width=31mm, right=5mm of sel] (reg) {Gradient-boosted\\regressor $\hat s^{\mathrm{ML}}_k$\\+ normalised conformal\\half-width $\eta_k$};
+\node[blk=orange!12, text width=82mm, below=12mm of sel, xshift=6mm] (est) {Physics-anchored estimator (hybrid EKF / CP-MHE)\\state $[s,\ v_1,\ b]$ \quad ECM voltage model $h(\cdot)$\\pseudo-measurement $y^{\mathrm{ML}}_k=\hat s^{\mathrm{ML}}_k$, \ $\sigma_k=\kappa \eta_k$, Huber};
+\node[blk=gray!10, text width=30mm, right=6mm of est] (out) {$\hat s_k$, $\hat b_k$\\(SoC, current offset)};
+\node[blk=gray!6, text width=60mm, below=7mm of est] (ecm) {ECM table\\OCV$(s)$, $R_0$, $R_1$, $\tau$\\vs.\ cell temperature};
+\draw[arr] (sens) -- (feat);
+\draw[arr] (feat) -- (sel);
+\draw[arr] (sel) -- (reg);
+\draw[arr] (reg.south) -- ++(0,-4mm) -| node[lab, pos=0.75, right]{$\hat s^{\mathrm{ML}}_k,\ \eta_k$} ([xshift=30mm]est.north);
+\draw[arr] (sens.south) |- node[lab, pos=0.7, above]{$V_k,\ I^{\mathrm{meas}}_k,\ T_k$} (est.west);
+\draw[arr] (ecm.north) -- (est.south);
+\draw[arr] (est) -- (out);
+\end{tikzpicture}}
+\caption{Proposed framework. Blue: learning path, trained offline on training recordings only. Orange: online physics-anchored estimator, in which the conformal half-width $\eta_k$ sets the weight of the learned SoC against the ECM voltage model and the current-offset state $b$.}
+\label{fig:framework}
+\end{figure*}

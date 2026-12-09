@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Response to the third technical validation report}\\[4pt]
+Manuscript: ``Reliability-aware physics--machine learning fusion for lithium-ion battery state-of-charge estimation under temperature shift, ageing and sensor faults'', \emph{Journal of Energy Storage}
+\end{center}
+
+\noindent We thank the reviewer. Comments are paraphrased in short form. Sections, tables and figures refer to the revised manuscript. Every new number comes from \texttt{run\_rev3.py}, \texttt{side\_conformal.py}, \texttt{side\_review3.py}, \texttt{side\_rnn.py} and \texttt{aggregate\_rev3.py} in the package. Rerunning all folds for the region metrics reproduced the earlier tuning choices and sample-weighted RMSEs exactly.
+
+\paragraph{Main change in the evidence.} The stricter split requested in Major Issue~2 changed the picture in the fusion's favour. Without training samples that share driving segments with the test cycles (Protocol A$^\ast$, three seeds), the MLP alone degrades from 1.21 to 2.85\,\%. The adaptive hybrid keeps 1.02\,\% (S0) and 1.38\,\% (S3), and it beats both single channels on most recordings. In Protocol A$^\ast$ the conformal weight also beats the constant weight under nominal sensors, which it did not do in Protocol A.
+
+\begin{longtable}{@{}P{0.22\textwidth}P{0.53\textwidth}P{0.19\textwidth}@{}}
+\toprule
+Comment & Response & Change and location \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Major issues}}\\ \midrule
+1. Conformal validity: OOF residuals vs final model; recording-level coverage; coverage under faults. &
+Agreed. The method now states that the OOF construction is a calibrated heuristic, not split-conformal prediction in the strict sense. We added a proper split construction: the predictor is trained only on proper-training groups, and the calibration set is an independent group-held-out set, with the difficulty model and quantile fitted on disjoint halves of it. It reaches 91.9\,\% on unseen cycle recordings (median 90.7\,\% per recording), but its predictor is weaker (1.80 vs 1.21\,\%) and it fails under temperature shift (59\,\%). Pooled coverage, recording-level median, share of recordings below 80\,\% and half-width are reported for both constructions under S0 and S3. All constructions lose coverage under sensor faults. The small effective calibration sample and the serial dependence are discussed. CV+ was not run. &
+Sec.~3.4, 4.3 (Validity of the calibration), Table~4; \texttt{side\_conformal\_*.csv}. \\
+2. Train--test cycle overlap; stricter split; recompute headline metrics. &
+Protocol A is now called ``unseen cycle recordings'' throughout and defined as sharing driving segments with training. Protocol A$^\ast$ removes every training sample that shares a 120\,s current segment with a test cycle (69.9\,\% of samples). It reruns the whole pipeline (regressor, OOF, conformal calibration, ECM fit and tuning) over three seeds and reports all estimators, discharge-only RMSE and paired tests with Holm correction. Results are given in the box above. The abstract and highlights now report the Protocol-A$^\ast$ numbers. &
+Sec.~2.4, 4.4 (Protocol A$^\ast$), Table~7; abstract; highlights. \\
+3. Reference SoC under ageing. &
+The Discussion now separates rated-capacity SoC (the output of every estimator here), remaining-capacity SoC and SoH. It states that the Protocol-C conclusions are conditional on the rated-capacity definition. It notes that 2.41\,Ah is a rate-dependent lower bound with unquantified uncertainty, and it outlines how a filter would update $Q$ (a slow fourth state, or a separate recursive estimate between OCV readings). Why the ranking changes is explained: the EKFs integrate against 2.9\,Ah, and the MLP has no Coulomb-counting core. The latter explanation is labelled untested. &
+Sec.~5.3. \\
+4. Interpolated rests; discharge-only over three seeds; measured rest; regen; recording-weighted; definition of pooled RMSE. &
+All seven folds were rerun for all three seeds with region-resolved errors. The table of the previous version (seed 0) is replaced by a three-seed table of discharge-only and recording-weighted RMSE for all protocols. Measured-rest and regen RMSE are reported in the text and the supplementary tables. The Metrics section defines sample-weighted (duration-weighted) and recording-weighted RMSE. No ranking changes. &
+Sec.~3.6, 4.4, Table~6; \texttt{rev3\_region\_rmse.csv}, \texttt{rev3\_recording\_weighted\_rmse.csv}. \\
+5. Correlated errors: explanation, consequences, $\kappa$ does not remove it, robust covariance, sensitivity. &
+Added a sweep with $\rho$ fixed at $-0.6\dots0.6$. It is flat on unseen cycle recordings and the aged cell, and at unseen temperatures RMSE rises from 3.60 to 3.98\,\% as $\rho$ goes from $-0.6$ to $+0.6$. We explain why (a positive $\rho$ shifts trust to the extrapolated ECM). We state that tuning $\kappa$ rescales but does not remove correlation, and we name online cross-covariance estimation as future work. &
+Sec.~4.4 (Correlated measurement errors); \texttt{side\_rho\_sweep.csv}. \\
+6. Inconsistency detection vs fault diagnosis. &
+Adopted the term \emph{channel inconsistency detection}. A new paragraph distinguishes anomaly detection from fault isolation, lists causes that raise the same innovations, discusses down-weighting a valid channel in transients (shown with a 60\,s memory) and absorbed bias (shown on the aged cell), and names the need for an independent capacity/SoH check. Further sensor faults were added (below). &
+Sec.~5.1. \\
+7. External validation. &
+Not possible here: the Mendeley data host is blocked from our environment, and no mirror with the raw LG HG2 files was found. The abstract and conclusion now call the results single-cell, and the limitation is stated first. &
+Abstract, Sec.~5.6, 6. \\
+8. Baselines: LSTM, UKF, tuned GRU, published hybrid, robust observer. &
+Added a two-layer LSTM and a larger GRU (64 units, 900\,s windows including recording starts, 40 epochs; one seed each, for compute reasons). Results: LSTM 1.56\,\% (S0) and 1.97\,\% (S3); GRU 1.76 and 2.76\,\%. Both are positioned as indicative. No UKF, published hybrid or other robust observer was run; this is stated. &
+Sec.~4.4, Table~8, Sec.~5.6. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Mathematical and algorithmic points}}\\ \midrule
+A. Offset observability. & Added a practical identifiability analysis from the filter's posterior. The offset s.d.\ falls from 0.1\,A to about 1.4\,mA during long rests and to 0.7--4.2\,mA by the end of each recording. The posterior is overconfident during rests (Fig.~5c), so we state that the offset is identifiable in practice only after a few hundred seconds of load, and we name a simple remedy that we did not test. & Sec.~4.4; \texttt{side\_offset\_identifiability.csv}. \\
+B. ECM parameter checks and sensitivity. & Added perturbations of $R_0$, $R_1$ ($\times$0.8/1.2) and OCV ($\pm$10\,mV). The voltage-only EKF moves 1.85--2.99\,\% vs 2.39\,\% (S3), and the hybrids 1.13--1.44\,\%. Per-temperature ECM parameters and fit errors are tabulated (\texttt{ecm\_parameters.csv}). RLS parameters are unconstrained apart from the pole and are used only as features; this is stated. & Sec.~3.1, 4.4. \\
+C. MHE convergence. & With 2, 5 and 10 Gauss--Newton iterations, CP-MHE gives the same pooled RMSE (1.29\,\%). The largest pointwise difference from the 10-iteration solution is 1.13\,pp with 2 iterations and 0.09\,pp with 5. & Sec.~4.6; \texttt{side\_mhe\_convergence.csv}. \\
+Adaptive filter initialisation; MLP training details. & Added: $\rho_{c,0}=a_{c,0}=1$. For the MLP: scikit-learn 1.9.1, standardisation, mini-batch 200, early stopping (patience 10, tolerance $10^{-4}$), and software versions. & Sec.~3.3, 3.5. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Figures and minor issues}}\\ \midrule
+Novelty statement. & The introduction now separates what is methodologically new (two pieces) from the experimental contribution. & Sec.~1. \\
+Multiple comparisons. & Holm-adjusted $p$-values are reported, and $p<0.01$ is treated as evidence. & Sec.~3.6; \texttt{rev3\_wilcoxon\_holm.csv}. \\
+Shown vs conjectured. & New subsection. & Sec.~5.5. \\
+Fig.~2 ranking stability across folds. & Per-fold rankings are provided (\texttt{ranking\_*.csv}); the figure is unchanged. & Supplement. \\
+Fig.~5 second recording; Fig.~3 CIs. & Not done. Fig.~3 shows each seed. & -- \\
+Funding, repository, DOI. & Not done: these need the author's accounts. The package and README contain all code, configurations, seeds and versions. & End matter. \\
+\bottomrule
+\end{longtable}
+\end{document}

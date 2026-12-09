@@ -1,0 +1,12 @@
+{
+  "title": "soc-fusion-benchmark: leakage-free benchmark of physics-machine learning fusion for Li-ion SoC estimation (v1.0.0)",
+  "upload_type": "software",
+  "description": "Code and derived result tables for the article 'Leakage-free benchmarking of physics-machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells' (submitted to Journal of Energy Storage). Uses the public Panasonic 18650PF (doi:10.17632/wykht8y7tg.1) and LG 18650HG2 (doi:10.17632/b5mj79w5w9.2) data sets, which are not redistributed here.",
+  "creators": [{"name": "Tanala, Subrahmanyam", "orcid": "0009-0003-7760-0522", "affiliation": "Anil Neerukonda Institute of Technology and Sciences (ANITS)"}],
+  "license": "MIT",
+  "keywords": ["state of charge", "lithium-ion battery", "data leakage", "Kalman filter", "sensor fault", "uncertainty calibration"],
+  "related_identifiers": [
+    {"identifier": "10.17632/wykht8y7tg.1", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.17632/b5mj79w5w9.2", "relation": "references", "scheme": "doi"}
+  ]
+}

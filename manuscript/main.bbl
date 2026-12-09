@@ -1,0 +1,281 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hannan et~al.(2017)Hannan, Lipu, Hussain, and Mohamed]{Hannan2017}
+M.A. Hannan, M.S.H. Lipu, A.~Hussain, and A.~Mohamed.
+\newblock {A review of lithium-ion battery state of charge estimation and
+  management system in electric vehicle applications: Challenges and
+  recommendations}.
+\newblock \emph{Renewable and Sustainable Energy Reviews}, 78:\penalty0
+  834--854, 2017.
+\newblock \doi{10.1016/j.rser.2017.05.001}.
+
+\bibitem[Xiong et~al.(2018)Xiong, Cao, Yu, He, and Sun]{Xiong2018}
+Rui Xiong, Jiayi Cao, Quanqing Yu, Hongwen He, and Fengchun Sun.
+\newblock {Critical Review on the Battery State of Charge Estimation Methods
+  for Electric Vehicles}.
+\newblock \emph{IEEE Access}, 6:\penalty0 1832--1843, 2018.
+\newblock \doi{10.1109/access.2017.2780258}.
+
+\bibitem[Ng et~al.(2009)Ng, Moo, Chen, and Hsieh]{Ng2009}
+Kong~Soon Ng, Chin-Sien Moo, Yi-Ping Chen, and Yao-Ching Hsieh.
+\newblock {Enhanced coulomb counting method for estimating state-of-charge and
+  state-of-health of lithium-ion batteries}.
+\newblock \emph{Applied Energy}, 86\penalty0 (9):\penalty0 1506--1511, 2009.
+\newblock \doi{10.1016/j.apenergy.2008.11.021}.
+
+\bibitem[Plett(2004{\natexlab{a}})]{Plett2004}
+Gregory~L. Plett.
+\newblock {Extended Kalman filtering for battery management systems of
+  LiPB-based HEV battery packs}.
+\newblock \emph{Journal of Power Sources}, 134\penalty0 (2):\penalty0 252--261,
+  2004{\natexlab{a}}.
+\newblock \doi{10.1016/j.jpowsour.2004.02.031}.
+
+\bibitem[Plett(2004{\natexlab{b}})]{Plett2004b}
+Gregory~L. Plett.
+\newblock {Extended Kalman filtering for battery management systems of
+  LiPB-based HEV battery packs}.
+\newblock \emph{Journal of Power Sources}, 134\penalty0 (2):\penalty0 277--292,
+  2004{\natexlab{b}}.
+\newblock \doi{10.1016/j.jpowsour.2004.02.033}.
+
+\bibitem[Hu et~al.(2012)Hu, Li, and Peng]{Hu2012}
+Xiaosong Hu, Shengbo Li, and Huei Peng.
+\newblock {A comparative study of equivalent circuit models for Li-ion
+  batteries}.
+\newblock \emph{Journal of Power Sources}, 198:\penalty0 359--367, 2012.
+\newblock \doi{10.1016/j.jpowsour.2011.10.013}.
+
+\bibitem[Rao et~al.(2003)Rao, Rawlings, and Mayne]{Rao2003}
+C.V. Rao, J.B. Rawlings, and D.Q. Mayne.
+\newblock {Constrained state estimation for nonlinear discrete-time systems:
+  stability and moving horizon approximations}.
+\newblock \emph{IEEE Transactions on Automatic Control}, 48\penalty0
+  (2):\penalty0 246--258, 2003.
+\newblock \doi{10.1109/tac.2002.808470}.
+
+\bibitem[Hu et~al.(2018)Hu, Cao, and Egardt]{Hu2018}
+Xiaosong Hu, Dongpu Cao, and Bo~Egardt.
+\newblock {Condition Monitoring in Advanced Battery Management Systems: Moving
+  Horizon Estimation Using a Reduced Electrochemical Model}.
+\newblock \emph{IEEE/ASME Transactions on Mechatronics}, 23\penalty0
+  (1):\penalty0 167--178, 2018.
+\newblock \doi{10.1109/tmech.2017.2675920}.
+
+\bibitem[Shen et~al.(2021)Shen, Wang, Zhao, Ma, and He]{Shen2021}
+Jiani Shen, Qiankun Wang, Guangjin Zhao, Zifeng Ma, and Yijun He.
+\newblock {A joint moving horizon strategy for state-of-charge estimation of
+  lithium-ion batteries under combined measurement uncertainty}.
+\newblock \emph{Journal of Energy Storage}, 44:\penalty0 103316, 2021.
+\newblock \doi{10.1016/j.est.2021.103316}.
+
+\bibitem[Zhang et~al.(2021)Zhang, Xue, and Fan]{Zhang2021}
+Ziqi Zhang, Binqiang Xue, and Jianming Fan.
+\newblock {Noise Adaptive Moving Horizon Estimation for State-of-Charge
+  Estimation of Li-Ion Battery}.
+\newblock \emph{IEEE Access}, 9:\penalty0 5250--5259, 2021.
+\newblock \doi{10.1109/access.2020.3047971}.
+
+\bibitem[Desai et~al.(2023)Desai, Oliva, Ferrari, and Carnevale]{Desai2023}
+Tushar Desai, Federico Oliva, Riccardo~M.G. Ferrari, and Daniele Carnevale.
+\newblock {Real-time Battery State of Charge and parameters estimation through
+  Multi-Rate Moving Horizon Estimator}.
+\newblock \emph{IFAC-PapersOnLine}, 56\penalty0 (2):\penalty0 6124--6129, 2023.
+\newblock \doi{10.1016/j.ifacol.2023.10.709}.
+
+\bibitem[Desai et~al.(2026)Desai, Oliva, Carnevale, and Ferrari]{Desai2026}
+Tushar Desai, Federico Oliva, Daniele Carnevale, and Riccardo M.~G. Ferrari.
+\newblock {Adaptive Multirate Moving Horizon Estimator for Real-Time Battery
+  State and Parameter Estimation}.
+\newblock \emph{IEEE Transactions on Control Systems Technology}, 34\penalty0
+  (2):\penalty0 1067--1073, 2026.
+\newblock \doi{10.1109/tcst.2026.3650897}.
+
+\bibitem[Vidal et~al.(2020)Vidal, Malysz, Kollmeyer, and Emadi]{Vidal2020}
+Carlos Vidal, Pawel Malysz, Phillip Kollmeyer, and Ali Emadi.
+\newblock {Machine Learning Applied to Electrified Vehicle Battery State of
+  Charge and State of Health Estimation: State-of-the-Art}.
+\newblock \emph{IEEE Access}, 8:\penalty0 52796--52814, 2020.
+\newblock \doi{10.1109/access.2020.2980961}.
+
+\bibitem[Hossain~Lipu et~al.(2020)Hossain~Lipu, Hannan, Hussain, Ayob, Saad,
+  Karim, and How]{HossainLipu2020}
+M.S. Hossain~Lipu, M.A. Hannan, Aini Hussain, Afida Ayob, Mohamad~H.M. Saad,
+  Tahia~F. Karim, and Dickson~N.T. How.
+\newblock {Data-driven state of charge estimation of lithium-ion batteries:
+  Algorithms, implementation factors, limitations and future trends}.
+\newblock \emph{Journal of Cleaner Production}, 277:\penalty0 124110, 2020.
+\newblock \doi{10.1016/j.jclepro.2020.124110}.
+
+\bibitem[How et~al.(2019)How, Hannan, Hossain~Lipu, and Ker]{How2019}
+Dickson N.~T. How, M.~A. Hannan, M.~S. Hossain~Lipu, and Pin~Jern Ker.
+\newblock {State of Charge Estimation for Lithium-Ion Batteries Using
+  Model-Based and Data-Driven Methods: A Review}.
+\newblock \emph{IEEE Access}, 7:\penalty0 136116--136136, 2019.
+\newblock \doi{10.1109/access.2019.2942213}.
+
+\bibitem[Chemali et~al.(2018)Chemali, Kollmeyer, Preindl, Ahmed, and
+  Emadi]{Chemali2018}
+Ephrem Chemali, Phillip~J. Kollmeyer, Matthias Preindl, Ryan Ahmed, and Ali
+  Emadi.
+\newblock {Long Short-Term Memory Networks for Accurate State-of-Charge
+  Estimation of Li-ion Batteries}.
+\newblock \emph{IEEE Transactions on Industrial Electronics}, 65\penalty0
+  (8):\penalty0 6730--6739, 2018.
+\newblock \doi{10.1109/tie.2017.2787586}.
+
+\bibitem[Vidal et~al.(2022)Vidal, Malysz, Naguib, Emadi, and
+  Kollmeyer]{Vidal2022}
+Carlos Vidal, Pawel Malysz, Mina Naguib, Ali Emadi, and Phillip~J. Kollmeyer.
+\newblock {Estimating battery state of charge using recurrent and non-recurrent
+  neural networks}.
+\newblock \emph{Journal of Energy Storage}, 47:\penalty0 103660, 2022.
+\newblock \doi{10.1016/j.est.2021.103660}.
+
+\bibitem[Ofoegbu(2025)]{Ofoegbu2025}
+Edward~Ositadinma Ofoegbu.
+\newblock {State of charge (SOC) estimation in electric vehicle (EV) battery
+  management systems using ensemble methods and neural networks}.
+\newblock \emph{Journal of Energy Storage}, 114:\penalty0 115833, 2025.
+\newblock \doi{10.1016/j.est.2025.115833}.
+
+\bibitem[Parmar and Sakravdia(2027)]{Parmar2027}
+Ranvijay Parmar and Dev~Karan Sakravdia.
+\newblock {Enhancing lithium-ion battery state-of-charge estimation through
+  multi-domain feature engineering and selection}.
+\newblock \emph{Journal of Energy Storage}, 187:\penalty0 126222, 2027.
+\newblock \doi{10.1016/j.est.2026.126222}.
+
+\bibitem[Tian et~al.(2021)Tian, Xiong, Shen, and Lu]{Tian2021}
+Jinpeng Tian, Rui Xiong, Weixiang Shen, and Jiahuan Lu.
+\newblock {State-of-charge estimation of LiFePO4 batteries in electric
+  vehicles: A deep-learning enabled approach}.
+\newblock \emph{Applied Energy}, 291:\penalty0 116812, 2021.
+\newblock \doi{10.1016/j.apenergy.2021.116812}.
+
+\bibitem[Desai et~al.(2025)Desai, Gallo, and Ferrari]{Desai2025}
+Tushar Desai, Alexander~J. Gallo, and Riccardo~M.G. Ferrari.
+\newblock {Multi timescale battery modeling: Integrating physics insights to
+  data-driven model}.
+\newblock \emph{Applied Energy}, 393:\penalty0 126040, 2025.
+\newblock \doi{10.1016/j.apenergy.2025.126040}.
+
+\bibitem[Lei et~al.(2018)Lei, G’Sell, Rinaldo, Tibshirani, and
+  Wasserman]{Lei2018}
+Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan~J. Tibshirani, and Larry
+  Wasserman.
+\newblock {Distribution-Free Predictive Inference for Regression}.
+\newblock \emph{Journal of the American Statistical Association}, 113\penalty0
+  (523):\penalty0 1094--1111, 2018.
+\newblock \doi{10.1080/01621459.2017.1307116}.
+
+\bibitem[Barber et~al.(2021)Barber, Candès, Ramdas, and
+  Tibshirani]{Barber2021}
+Rina~Foygel Barber, Emmanuel~J. Candès, Aaditya Ramdas, and Ryan~J.
+  Tibshirani.
+\newblock {Predictive inference with the jackknife+}.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (1):\penalty0 486--507,
+  2021.
+\newblock \doi{10.1214/20-aos1965}.
+
+\bibitem[Angelopoulos and Bates(2023)]{Angelopoulos2023}
+Anastasios~N. Angelopoulos and Stephen Bates.
+\newblock {Conformal Prediction: A Gentle Introduction}.
+\newblock \emph{Foundations and Trends® in Machine Learning}, 16\penalty0
+  (4):\penalty0 494--591, 2023.
+\newblock \doi{10.1561/2200000101}.
+
+\bibitem[da~Silva et~al.(2025)da~Silva, Ozkan, El~Idrissi, and
+  Canova]{daSilva2025conformal}
+Samuel~Filgueira da~Silva, Mehmet~Fatih Ozkan, Faissal El~Idrissi, and Marcello
+  Canova.
+\newblock {Augmented Physics-Based Li-ion Battery Model via Adaptive Ensemble
+  Sparse Learning and Conformal Prediction}.
+\newblock arXiv preprint arXiv:2507.00353, 2025.
+
+\bibitem[Zhao et~al.(2017)Zhao, Duncan, and Howey]{Zhao2017}
+Shi Zhao, Stephen~R. Duncan, and David~A. Howey.
+\newblock {Observability Analysis and State Estimation of Lithium-Ion Batteries
+  in the Presence of Sensor Biases}.
+\newblock \emph{IEEE Transactions on Control Systems Technology}, 25\penalty0
+  (1):\penalty0 326--333, 2017.
+\newblock \doi{10.1109/tcst.2016.2542115}.
+
+\bibitem[He et~al.(2019)He, Feng, Hu, Wei, and Yan]{He2019}
+Jiangtao He, Daiwei Feng, Chuan Hu, Zhongbao Wei, and Fengjun Yan.
+\newblock {Two‐layer online state‐of‐charge estimation of lithium‐ion
+  battery with current sensor bias correction}.
+\newblock \emph{International Journal of Energy Research}, 43\penalty0
+  (8):\penalty0 3837--3852, 2019.
+\newblock \doi{10.1002/er.4557}.
+
+\bibitem[Kollmeyer(2018)]{Kollmeyer2018data}
+Phillip Kollmeyer.
+\newblock {Panasonic 18650PF Li-ion Battery Data}.
+\newblock Mendeley Data, V1, 2018.
+
+\bibitem[Saha and Goebel(2007)]{Saha2007nasa}
+B.~Saha and K.~Goebel.
+\newblock {Battery Data Set}.
+\newblock NASA Ames Prognostics Data Repository, NASA Ames Research Center,
+  Moffett Field, CA, 2007.
+
+\bibitem[Kapoor and Narayanan(2023)]{Kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Kraskov et~al.(2004)Kraskov, Stögbauer, and Grassberger]{Kraskov2004}
+Alexander Kraskov, Harald Stögbauer, and Peter Grassberger.
+\newblock {Estimating mutual information}.
+\newblock \emph{Physical Review E}, 69\penalty0 (6):\penalty0 066138, 2004.
+\newblock \doi{10.1103/physreve.69.066138}.
+
+\bibitem[Breiman(2001)]{Breiman2001}
+Leo Breiman.
+\newblock {Random Forests}.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+\newblock \doi{10.1023/a:1010933404324}.
+
+\bibitem[Tibshirani(1996)]{Tibshirani1996}
+Robert Tibshirani.
+\newblock {Regression Shrinkage and Selection Via the Lasso}.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 58\penalty0 (1):\penalty0 267--288, 1996.
+\newblock \doi{10.1111/j.2517-6161.1996.tb02080.x}.
+
+\bibitem[Friedman(2001)]{Friedman2001}
+Jerome~H. Friedman.
+\newblock {Greedy function approximation: A gradient boosting machine.}
+\newblock \emph{The Annals of Statistics}, 29\penalty0 (5):\penalty0
+  1189--1232, 2001.
+\newblock \doi{10.1214/aos/1013203451}.
+
+\bibitem[Huber(1964)]{Huber1964}
+Peter~J. Huber.
+\newblock {Robust Estimation of a Location Parameter}.
+\newblock \emph{The Annals of Mathematical Statistics}, 35\penalty0
+  (1):\penalty0 73--101, 1964.
+\newblock \doi{10.1214/aoms/1177703732}.
+
+\bibitem[Mehra(1970)]{Mehra1970}
+R.~Mehra.
+\newblock {On the identification of variances and adaptive Kalman filtering}.
+\newblock \emph{IEEE Transactions on Automatic Control}, 15\penalty0
+  (2):\penalty0 175--184, 1970.
+\newblock \doi{10.1109/tac.1970.1099422}.
+
+\bibitem[Mohamed and Schwarz(1999)]{Mohamed1999}
+A.~H. Mohamed and K.~P. Schwarz.
+\newblock {Adaptive Kalman Filtering for INS/GPS}.
+\newblock \emph{Journal of Geodesy}, 73\penalty0 (4):\penalty0 193--203, 1999.
+\newblock \doi{10.1007/s001900050236}.
+
+\end{thebibliography}

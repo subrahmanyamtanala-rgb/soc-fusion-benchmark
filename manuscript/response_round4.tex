@@ -1,0 +1,35 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Addendum to the response: external validation on a second cell}\\[4pt]
+Manuscript: ``Reliability-aware physics--machine learning fusion for lithium-ion battery state-of-charge estimation under temperature shift, ageing and sensor faults'', \emph{Journal of Energy Storage}
+\end{center}
+
+\noindent In the previous response we could not address Major Issue~7 (external validation) because the second data set was not reachable from our environment. The LG HG2 data~[Kollmeyer, Naguib, Skells, Mendeley Data V2, 2020, doi:10.17632/b5mj79w5w9.2] have since been obtained, and the benchmark has been repeated on them. This addendum replaces our earlier answer to Major Issue~7. Every new number comes from \texttt{lg\_data.py}, \texttt{run\_lg.py} and \texttt{aggregate\_lg.py} in the package, and the tables are in \texttt{revision/lg\_*.csv}.
+
+\begin{longtable}{@{}P{0.22\textwidth}P{0.53\textwidth}P{0.19\textwidth}@{}}
+\toprule
+Comment & Response & Change and location \\
+\midrule
+\endhead
+7. External validation on another cell or chemistry. &
+Done. The full pipeline was rerun on a new LG HG2 cell (NMC, 3.0\,Ah; six temperatures from $-20$ to 40\,\textdegree C; 63 usable drive-cycle recordings). The pipeline was frozen as chosen on the Panasonic cell (MLP on all 31 features, same filters, grids, adaptive-weighting constants and scenarios); nothing was reselected, but every fit, calibration and tuning step was repeated on each LG fold's training recordings. Three protocols, each with three seeds: LG-A (train Mixed~1--8, test the four standard cycles), LG-A$^\ast$ (as LG-A without training samples that share a 120\,s segment with a test cycle) and LG-B (leave one temperature out, six folds). The LG data contain no aged cell, so Protocol C has no counterpart.
+
+\emph{What carried over.} (i) The name-based cycle split overlaps strongly (75.9\,\% of LG-A training samples; 69.9\,\% on Panasonic), and without the overlap the MLP alone degrades from 1.42 to 3.38\,\% (S0). (ii) With overlap, the adaptive hybrid has the lowest RMSE (0.87\,\% in S0 and S3) and the smallest worst case (4.3\,pp), and beats the MLP alone on 22 of 22 recordings. (iii) At unseen temperatures the extrapolated ECM fails ($-20$\,\textdegree C fold: 13.0--15.6\,\% under S3 for ECM-based filters), the label-free innovation monitor inflates the voltage channel 5.7--6.4-fold in the $-20$ and $-10$\,\textdegree C folds for every seed, and the best estimator again uses no voltage model (CC + MLP, 1.83/2.36\,\% in S0/S3). (iv) The conformal weight beats a constant weight only under temperature shift.
+
+\emph{What did not.} (i) Without overlap (LG-A$^\ast$), the hybrids (1.44--1.68\,\%) beat the regressor alone and CC + MLP but did not beat the voltage-only EKF with offset state (1.85--1.97\,\%; adaptive better on 9 and 11 of 22 recordings, Holm $p=1.0$). On Panasonic Protocol A$^\ast$ the hybrid did beat it. (ii) The out-of-fold conformal intervals under-covered on LG-A (80.2\,\% for a 90\,\% target), whereas they over-covered on Panasonic Protocol A (97.2\,\%). Both are reported.
+
+\emph{A design difference that we disclose.} On the LG cell, an ECM fitted only on the 24\,\% of training samples left after removing the overlap made every ECM-based estimator fail (about 34\,\% RMSE, seed 0), which we attribute to gaps in SoC coverage. LG-A$^\ast$ therefore fits the ECM on all training samples and removes the overlap from the regressor, its out-of-fold residuals and the conformal calibration only. Its summary is in the package (\texttt{revision/lg\_excluded\_maskedECM\_Astar\_s0.csv}) and it is not reported as a result. This makes the physics channel in LG-A$^\ast$ stronger than in Panasonic Protocol A$^\ast$, which may explain point (i) above; the manuscript says so.
+
+\emph{Data exclusions.} Seven of 70 LG drive-cycle files were excluded before any fitting: LA92 at 10\,\textdegree C (invalid temperature channel), HWFET at 25\,\textdegree C (601\,s, no discharge) and Mixed~4--8 at 40\,\textdegree C (13--24\,min, ending above 93\,\% SoC, case temperature near 24\,\textdegree C).
+
+The single-cell wording has been removed. The limitation now reads ``two cells, one of each chemistry'': two cells cannot separate chemistry from cell-to-cell variation, LFP and other formats remain untested, and the ageing results still rest on the Panasonic cell alone. &
+Sec.~2.1 (Second cell), 2.4 (LG protocols), new Sec.~4.6 and Table~12; Sec.~1 (contribution 6); Sec.~5.5, 5.6; Conclusion items 4--5; abstract; highlights; \texttt{revision/lg\_*.csv}. \\
+\bottomrule
+\end{longtable}
+\end{document}

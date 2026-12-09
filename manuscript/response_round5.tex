@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Response to the fifth review (critique of the two-cell version)}\\[4pt]
+Manuscript: ``Leakage-free benchmarking of physics--machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells'' (previously ``Reliability-aware physics--machine learning fusion \dots''), \emph{Journal of Energy Storage}
+\end{center}
+
+\noindent We thank the reviewer. Comments are paraphrased. Section and table numbers refer to the revised manuscript; Tables S1--S6 are in the new supplementary file. Every new number comes from \texttt{run\_rev5.py}, \texttt{side\_lg5.py} and \texttt{aggregate\_rev5.py}. All earlier estimators were recomputed in the new runs and reproduced the earlier results exactly (largest difference 0.0\,pp over 17 runs, \texttt{rev5\_reproduction\_check.csv}).
+
+\paragraph{Main changes in the evidence.} (1) With the same ECM design on both cells, the hybrid still beats the offset-state EKF on the Panasonic cell, so the tie on the LG cell is a cell difference. (2) A new label-free switch acts on the innovation-based detection and cuts the error at unseen temperatures from 3.4--5.1 to 1.9--2.6\,\% on both cells, at a cost of up to 0.5\,pp inside the calibrated range. (3) The group-held-out conformal construction behaves the same on both cells: valid near the calibration data, invalid under temperature shift. The title and keywords no longer centre on conformal ``reliability''.
+
+\begin{longtable}{@{}P{0.20\textwidth}P{0.55\textwidth}P{0.19\textwidth}@{}}
+\toprule
+Comment & Response & Change and location \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Major issues}}\\ \midrule
+M1. A$^\ast$ and LG-A$^\ast$ built differently. &
+Done. Panasonic Protocol A$^\ast$ was rerun with the ECM fitted on all training samples (A$^\ast$-E, three seeds, full tuning). The voltage-only EKFs then equal those of Protocol A (0.94 and 1.24\,\%). The hybrids reach 0.94--1.05\,\% (S0) and 0.99--1.05\,\% (S3); the adaptive hybrid beats the offset-state EKF on 16 of 20 recordings in S0 ($p=0.0004$) and 15 of 20 in S3 ($p=0.004$). The advantage on the Panasonic cell therefore does not depend on the ECM design, and the LG tie is a difference between the cells. &
+Sec.~4.4 (Protocol A$^\ast$), 4.6, 5.5, Conclusion; Table~12 (row A$^\ast$-E); \texttt{rev5\_rmse.csv}. \\
+M2. Masked-ECM failure explained by an untested guess. &
+Diagnosed. At $-20$, $-10$, 0 and 40\,\textdegree C the retained 15--19\,\% of the samples leave six or seven of the ten SoC deciles with less than 1\,\% of the data, so the B-spline OCV coefficients there are set without data. Within the SoC range of the test recordings the masked OCV differs from the full-data OCV by 2 to 199\,V, against 10--12\,mV at 10 and 25\,\textdegree C. The voltage fit looks normal because it is evaluated only where data exist. The text now states that a drive-cycle OCV is only as good as its SoC coverage. &
+Sec.~4.6; Table~S4; \texttt{lg\_masked\_ecm\_diagnostics.csv}, \texttt{lg\_masked\_ecm\_ocv\_curves.csv}. \\
+M3. Detection without correction; design rule not implemented. &
+Done. New estimator (Sec.~3.5, ``Inflation-gated switch''): the adaptive hybrid, replaced by CC + MLP while the voltage-channel inflation exceeds $\theta$. $\theta\in\{1.5,\dots,8,\infty\}$ is chosen per fold on training data only, by a nested leave-one-training-temperature-out loop. Run on every fold of both cells (seed 0). Unseen temperatures: 3.43$\to$1.85\,\% (S0) and 3.98$\to$2.61\,\% (S3) on Panasonic, 4.93$\to$2.07 and 5.09$\to$2.40\,\% on LG (better than the adaptive hybrid on 41 and 44 of 63 LG recordings, Holm $p<10^{-3}$; on Panasonic 34 of 45 in S0, $p=0.0005$, but 24 of 45 in S3, $p=1.0$). Calibrated range: up to 0.5\,pp worse (LG-A 0.82--0.90$\to$1.08--1.09\,\%). Reported limits: the switch does not bound the worst case (39--43\,pp), because the 10-min memory delays the flag; and the nested loop chose the smallest grid value in 25 of 26 runs. Why the adaptive hybrid alone stays behind is now explained (finite inflation leaves the ECM some weight). &
+Sec.~3.5, new Sec.~4.7 and Table~12; Sec.~1 (contribution 7); Sec.~5.1, 5.5; Conclusion item 6; abstract; highlights; \texttt{rev5\_*.csv}. \\
+M4. ``Reliability-aware'' framing; split conformal not on LG. &
+Done. The group-held-out split construction was run on LG-A and all six LG-B folds (three seeds). It meets its target on unseen cycles (94.5/94.3\,\% in S0/S3; Panasonic 91.9\,\%) with a weaker predictor (1.92 vs 1.42\,\%) and fails at unseen temperatures (61.7/59.1\,\%; Panasonic 59.2\,\%). Title changed to ``Leakage-free benchmarking of physics--machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells''; keyword ``Conformal prediction'' replaced by ``Uncertainty calibration''. &
+Title; keywords; Sec.~4.6 (Weighting); Table~S5. \\
+M5. LG-B confounds temperature with test order, regen limit and SoC range. &
+Reported per fold: 1C capacity 2.71, 2.55, 2.47, 2.25, 1.64\,Ah from 25 to $-20$\,\textdegree C (the 40\,\textdegree C capacity file was logged near 2\,\textdegree C and is not used); 95th percentile of charging current 1.5\,A at $-20$, 3.0\,A at $-10$ and 0, 5.3--5.5\,A above; charge share 18--20\,\% in every fold; median end-of-test SoC 0.48 at $-20$\,\textdegree C. The text states that these effects cannot be separated from temperature with one cell. &
+Sec.~4.6 (Unseen temperature); Table~S3; Limitations. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Moderate issues}}\\ \midrule
+m1. C/20 OCV unused. &
+Done (LG-B, seed 0, full tuning). OCV from the mean of the C/20 discharge and charge branches at the training temperatures, $R_0$, $R_1$, $\tau$ from drive cycles. It helped the ECM filters strongly in interior folds ($-10$\,\textdegree C adaptive hybrid 1.56 vs 3.98\,\%; 0\,\textdegree C 0.64 vs 1.72\,\%), hurt the voltage-only EKF at 10--40\,\textdegree C, and did not prevent failure at $-20$\,\textdegree C (11.1--16.9\,\%). Pooled adaptive hybrid 4.16 vs 5.09\,\% (S3), still behind CC + MLP. It also lowered the inflation, so the switch did not fire at $-20$\,\textdegree C ($\theta=6$ there). &
+Sec.~4.6 (A separately measured OCV); \texttt{rev5\_lg\_c20\_ocv*.csv}. \\
+m2. Independence; no CIs for LG. &
+Cluster-bootstrap 95\,\% intervals for every LG cell of Table~11 added; Metrics now state that tests and intervals treat recordings as exchangeable and that recordings at one temperature are not fully independent. &
+Sec.~3.6; Table~S6. \\
+m3. Holm family undefined. &
+Defined: one family per protocol, seven pairs $\times$ four scenarios (28 tests); the same holds for the new switch tests. & Sec.~3.6. \\
+m4. ``Chemistry'' over-claim. &
+Highlights and text now say ``two cells of different chemistry''; the limitation states that chemistry and cell-to-cell variation cannot be separated. & Highlights; Sec.~5.6. \\
+m5. Per-fold recording counts. & Given: 12, 12, 11, 10, 11, 7 from $-20$ to 40\,\textdegree C. & Sec.~4.6; Table~S3. \\
+m6. Single-seed and Panasonic-only side studies. & Listed explicitly in the limitations (CP-MHE, correlated noise, $\rho$ sweep, ECM sensitivity, extra faults, recurrent baselines: Panasonic only; switch and C/20 variant: one seed). & Sec.~5.6. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Minor issues}}\\ \midrule
+1. Inflation figures look inconsistent. & Each figure now names its aggregation (per-fold sample mean vs pooled over folds). & Sec.~4.5, 5.1. \\
+2. Abstract and highlight ranges differ. & Both now give 0.9--1.7\,\% for fusion without overlap. & Abstract; highlights. \\
+3. Abstract length. & Rewritten, 237 words. & Abstract. \\
+4. No P95 in Table~11. & P95 and CIs are in the supplementary files; the caption says so. & Table~11 caption. \\
+5. MLP worst case 40.1\,pp in LG-A$^\ast$. & Now stated as the clearest case for an anchor on the second cell. & Sec.~4.6. \\
+6. ``Best in every fold'' imprecise. & Corrected: CC + MLP best pooled and at $-20$, 0, 25\,\textdegree C; MLP alone at $-10$; a hybrid at 10 and 40\,\textdegree C. & Sec.~4.6. \\
+7. Length. & Adaptive-sensitivity and operation-count tables moved to the supplement (Tables S1, S2); six supplementary tables in all. & Supplementary file. \\
+8. LG file provenance. & SHA-256 list of the 63 files used. & \texttt{lg\_files\_used\_sha256.csv}. \\
+9. Unfinished statements. & Funding: none (standard statement). Data availability: GitHub repository and Zenodo archive; CRediT kept as single author. & End matter. \\
+\bottomrule
+\end{longtable}
+
+\noindent\textbf{Note to the author.} The Zenodo DOI in the data availability statement is a placeholder (\texttt{10.5281/zenodo.XXXXXXX}) until the GitHub release v1.0.0 is archived; see the package README for the steps.
+\end{document}

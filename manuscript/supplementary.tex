@@ -1,0 +1,115 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\begin{center}{\Large\bfseries Supplementary material}\\[4pt]
+Leakage-free benchmarking of physics--machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells\end{center}
+\noindent Tables S1--S6 are generated from the CSV files named in their captions, which are in the code repository (\texttt{revision/}) together with further per-recording, per-seed and per-scenario tables.
+
+\begin{table}[h]
+\caption{Adaptive hybrid: pooled RMSE (pp) for memory $1/\lambda$ and cap $a_{\max}$, seed 0. Each cell gives the range over the three caps (10, 100, 1\,000). Bold: the setting used in the study ($1/\lambda=600$\,s, $a_{\max}=100$).}
+
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{A} & \multicolumn{2}{c}{B} & \multicolumn{2}{c}{C} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$1/\lambda$ (s) & S0 & S3 & S0 & S3 & S0 & S3 \\
+\midrule
+60 & 0.70 & 1.21 & 3.39--3.47 & 3.82--4.07 & 4.45 & 5.35 \\
+300 & 0.71 & 1.23 & 3.42--3.48 & 3.87--4.09 & 4.49--4.50 & 5.41--5.42 \\
+600 & \textbf{0.72} & \textbf{1.24} & 3.37--3.49 (\textbf{3.43}) & 3.92--4.13 (\textbf{3.98}) & \textbf{4.53} & \textbf{5.45} \\
+1\,800 & 0.74 & 1.26 & 3.27--3.46 & 4.02--4.17 & 4.58 & 5.49 \\
+3\,600 & 0.75 & 1.27 & 3.27--3.41 & 4.10--4.22 & 4.59 & 5.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Approximate cost per 1\,Hz step (multiply--accumulate operations, MAC) and persistent memory (single precision).}
+
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Block & MAC per step & Memory \\
+\midrule
+Window features (running sums, 300\,s buffers) & $\approx 10^2$ & 3.6\,kB \\
+Two 64-point FFTs + band powers & $\approx 1.5\times10^3$ & 0.5\,kB \\
+RLS ARX (4 parameters) & $\approx 10^2$ & 0.1\,kB \\
+MLP 31--64--64--32--1 & 8\,160 & 33\,kB \\
+Difficulty model (200 trees) & 200 traversals & tens of kB \\
+Hybrid EKF (3 states, 2 measurements) & $\approx 10^2$ & 0.1\,kB \\
+CP-MHE ($N=20$, 2 Gauss--Newton iterations) & $\approx 10^5$ & 2\,kB \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\caption{LG HG2: conditions per temperature fold. The 40\,\textdegree C 1C capacity file was logged near 2\,\textdegree C and is not used (\texttt{lg\_fold\_conditions.csv}).}
+\centering\footnotesize
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+T (\textdegree C) & recordings & charge share & charge I p95 (A) & dis.\ I p95 (A) & case T median & end SoC median & 1C cap. (Ah) \\
+\midrule
+$-20$ & 12 & 0.178 & 1.5 & 5.97 & $-$18.4 & 0.479 & 1.64 \\
+$-10$ & 12 & 0.189 & 3 & 6.29 & $-$9.04 & 0.292 & 2.25 \\
+0 & 11 & 0.19 & 3 & 6.14 & 0.032 & 0.217 & 2.47 \\
+10 & 10 & 0.189 & 5.34 & 6.04 & 9.54 & 0.203 & 2.55 \\
+25 & 11 & 0.197 & 5.54 & 6.12 & 24.1 & 0.147 & 2.71 \\
+40 & 7 & 0.188 & 5.36 & 5.73 & 38.7 & 0.158 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\caption{LG-A$^\ast$ with the ECM fitted on masked data: retained share of training samples, number of the ten SoC deciles holding less than 1\,\% of the retained samples, voltage-fit RMSE, and largest OCV difference between masked and full-data fits within the SoC range of the test recordings (\texttt{lg\_masked\_ecm\_diagnostics.csv}).}
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+T (\textdegree C) & kept share & deciles $<$1\,\% & fit mV (full) & fit mV (masked) & max OCV diff (mV) \\
+\midrule
+$-20$ & 0.181 & 7 & 61.5 & 46.6 & 6\,750 \\
+$-10$ & 0.188 & 7 & 44.4 & 38.6 & 2\,100 \\
+0 & 0.151 & 6 & 24.9 & 25.9 & 8\,430 \\
+10 & 0.413 & 1 & 15 & 15.3 & 11.9 \\
+25 & 0.273 & 1 & 10.2 & 8.89 & 10.4 \\
+40 & 0.15 & 6 & 8.29 & 7.7 & 199\,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\caption{LG HG2, group-held-out split conformal intervals (90\,\% target), three seeds (\texttt{rev5\_lg\_split\_conformal.csv}).}
+\centering\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+protocol & scenario & coverage & rec. median & rec. $<$80\,\% & half-width (pp) & RMSE (pp) \\
+\midrule
+LG-A & S0 nominal & 0.945 & 0.962 & 0.0909 & 3.63 & 1.92 \\
+LG-A & S3 combined + noise & 0.943 & 0.954 & 0.0606 & 3.58 & 1.83 \\
+LG-B & S0 nominal & 0.617 & 0.671 & 0.73 & 2.27 & 3.8 \\
+LG-B & S3 combined + noise & 0.591 & 0.665 & 0.852 & 2.27 & 3.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\caption{LG HG2: 95\,\% cluster-bootstrap intervals of the pooled RMSE (pp) over test recordings (2000 resamples; per-recording squared errors averaged over three seeds; \texttt{rev5\_lg\_bootstrap\_ci.csv}).}
+\centering\scriptsize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+estimator & LG-A S0 & LG-A S3 & LG-A* S0 & LG-A* S3 & LG-B S0 & LG-B S3 \\
+\midrule
+CC+ML KF (conformal) & [0.91, 1.45] & [0.87, 1.30] & [1.87, 3.05] & [1.82, 2.81] & [1.44, 2.23] & [1.91, 2.87] \\
+Coulomb counting & [0.04, 0.08] & [15.04, 16.75] & [0.04, 0.08] & [15.02, 16.72] & [0.05, 0.81] & [16.06, 16.93] \\
+ECM-EKF & [1.03, 2.53] & [2.10, 3.13] & [1.03, 2.50] & [2.05, 3.15] & [5.01, 7.53] & [5.28, 7.89] \\
+ECM-EKF + bias state & [1.08, 2.61] & [1.15, 2.89] & [1.06, 2.69] & [1.10, 2.94] & [4.19, 6.57] & [4.37, 7.13] \\
+Hybrid EKF, adaptive conformal & [0.68, 1.07] & [0.73, 1.05] & [1.06, 2.06] & [0.92, 2.02] & [3.62, 6.16] & [3.60, 6.31] \\
+Hybrid EKF, conformal weight & [0.83, 1.34] & [0.82, 1.26] & [1.16, 2.19] & [1.05, 2.15] & [4.06, 6.46] & [4.23, 6.79] \\
+Hybrid EKF, constant weight & [0.74, 1.59] & [0.73, 1.54] & [1.00, 2.07] & [0.98, 2.07] & [4.12, 6.47] & [4.28, 6.82] \\
+ML only & [1.13, 1.81] & [1.08, 1.57] & [2.78, 4.16] & [3.04, 4.06] & [2.21, 3.49] & [2.35, 3.70] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Inflation-gated switch.} The threshold chosen by the nested loop for every run is in \texttt{rev5\_switch\_theta.csv}: $\theta=1.5$ (the smallest grid value) in 25 of 26 runs; the exception is the $-20$\,\textdegree C fold with the C/20-OCV ECM ($\theta=6$).
+\end{document}

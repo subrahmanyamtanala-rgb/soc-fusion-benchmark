@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Response to the second technical review}\\[4pt]
+Manuscript: ``Reliability-aware physics--machine learning fusion for lithium-ion battery state-of-charge estimation under temperature shift, ageing and sensor faults'' (formerly ``When to trust a learned state of charge \dots''), \emph{Journal of Energy Storage}
+\end{center}
+
+\noindent We thank the reviewer for a careful report. Comments are paraphrased in short form. Sections, tables and figures refer to the revised manuscript. Every new number comes from the scripts \texttt{side\_review2.py} and \texttt{fig\_review2.py} in the package. Where a request could not be met here, we say so.
+
+\paragraph{A correction prompted by this review.} Checking the adaptive weighting per seed (comment 4.6) showed that the claim of the previous version was not supported: that the filter identified the learned channel as faulty on the aged cell. The pseudo-measurement variance was inflated in one of three seeds only, the one whose tuning gave the anchor a tight weight. The earlier figure (2.3--3.2) was a seed average dominated by that seed. Title, abstract, highlights, contributions, Results 4.5, Discussion 5.1 and the Conclusion now say that innovation monitoring reliably flagged the extrapolated circuit model but not the biased regressor. The claim for unseen temperatures holds in every fold, seed and setting.
+
+\begin{longtable}{@{}P{0.24\textwidth}P{0.50\textwidth}P{0.20\textwidth}@{}}
+\toprule
+Comment & Response & Change and location \\
+\midrule
+\endhead
+4.1 ML and ECM errors are correlated; diagonal $R$ double-counts. &
+Measured and tested. The correlation between the out-of-fold regressor error and the ECM voltage residual on training data is small: 0.07 (Protocol A), 0.22--0.28 (B), 0.10 (C). On test recordings it varies in sign (range $-0.53$ to $0.88$, medians near 0). A joint update with a non-diagonal covariance using the training $\rho$ left Protocols A and C unchanged ($p=0.41$ in A) and made B slightly worse (3.66 to 3.75\,\%, S0). We therefore keep the independent-noise form, state it as an approximation, and note that $\kappa$ absorbs the residual dependence. &
+Sec.~4.4 (Correlated measurement errors); \texttt{side\_corr\_fusion.csv}. \\
+4.2 Single cell; NN cycle overlaps held-out cycles. &
+Quantified, and the issue is larger than the NN cycle. Cycles 1--4 are random mixes of the standard cycles, and 69.9\,\% of the Protocol-A training samples lie in 120\,s windows that repeat a held-out segment to within 10\,\% RMS (control: 0\,\% between the test cycles). The NN cycle matches UDDS in 32.5\,\% of its windows and US06 in 5.0\,\%; we found no LA92 match. Removing the overlapping samples raised the MLP error from 1.21 to 2.85\,\%; removing the same share as random blocks raised it to 2.17\,\%. About 0.7\,pp of the regressor's Protocol-A accuracy is thus due to overlap. This is stated in the protocol description, the results and the limitations. A second data set could not be obtained in this environment (the Mendeley host is not reachable). LG HG2 and Samsung 30T are named as the key missing validation. &
+Sec.~2.4, 4.4 (Overlap), 5.4; \texttt{overlap\_cycles.csv}, \texttt{side\_overlap\_removed.csv}. \\
+4.3 Interpolated rests may flatter pooled RMSE. &
+Agreed; the effect is real. Interpolated rests are 27.8\,\%, 18.6\,\% and 0.1\,\% of the test samples in A, B and C, with near-zero error. We now report RMSE by region (interpolated rest, measured rest, discharge, regen), a discharge-only table, recording-wise mean RMSE, and per-recording maxima. Discharge-only values are higher, but no ranking changes. &
+Sec.~4.4, Table 5; \texttt{side\_regions.csv}, \texttt{side\_recordingwise.csv}, \texttt{side\_rmse\_no\_interpolated.csv}. \\
+4.4 Conformal: exchangeability, $\kappa$ heuristic, per-recording coverage, group calibration. &
+Calibration was already split by recording (group-based), and the exact split is now specified. The text now says explicitly that a conformal half-width is a quantile bound, not a standard deviation. It equals 1.645\,$\sigma$ only for independent Gaussian errors ($\kappa\approx0.61$), and $\kappa$ is a tuned heuristic. Coverage is described as nominal and not guaranteed under shift. Per-recording coverage and half-width are in \texttt{coverage\_records.csv}. &
+Sec.~3.4, 3.5, 5.2. \\
+4.5 Ageing and temperature confounded. &
+New subsection. Protocol C mixes capacity loss, within-recording temperature drift and in-range starting temperatures. Protocol B isolates temperature extrapolation. No recording separates ageing from drift, so the Protocol-C conclusions are limited to the combination. &
+Sec.~5.3. \\
+4.6 Adaptive weighting: memory, cap, transients, cause vs channel. &
+Sensitivity study over memory 60--3\,600\,s and cap 10--1\,000. The cap binds only in Protocol B. Errors move by at most 0.3\,pp. The voltage-channel inflation in B persists in every setting (2.1--4.9 vs $\le$1.06 for the learned channel). A 60\,s memory inflates the voltage channel even on unseen cycles, so short memories confuse transients with inconsistency. The text now states that the factor detects inconsistency between a channel and the prediction, not its physical cause. Per-seed inflation is reported, which led to the correction above. &
+Sec.~4.5 (Sensitivity), Table 9, Sec.~5.1; \texttt{side\_adaptive\_sensitivity.csv}, \texttt{adaptive\_inflation\_by\_run.csv}. \\
+5. RLS initialisation and parameter validity. &
+Initial parameters and covariance are given. We state that the RLS parameters are unconstrained apart from the pole, can be transiently non-physical, and are used only as regressor inputs. &
+Sec.~3.1. \\
+5. Calibration split reproducibility. & Exact split now given (sorted recording IDs, even/odd halves, every third sample). & Sec.~3.4. \\
+5. MHE reproducibility; one seed. &
+Solver details added: two Gauss--Newton iterations with no tolerance, dense normal equations, warm start. The one-seed limitation is stated, and comparisons with CP-MHE are called indicative. &
+Sec.~3.5, 5.4. \\
+5. Offset sign convention. & Explained in words, with the effect on Coulomb counting; added to the nomenclature. & Sec.~3.5, Table 1. \\
+6.2 Adaptive hybrid is not the best under extrapolation. & Agreed and stated; CC + MLP is best there, and the contribution is described as channel monitoring. & Sec.~4.5, 5.1. \\
+6.3 Rated vs remaining capacity, SoH, capacity-aware SoC. & New paragraph distinguishing the three quantities, with the capacity-aware estimator named as the main extension. & Sec.~5.3. \\
+6.4 Worst case: per-recording max, distributions, dynamic regions, protection limits. & Added an error-distribution figure (complementary CDF), shares of samples above 5 and 10\,pp, per-recording maxima, discharge-only metrics and a sentence on 5--10\,pp SoC protection margins. & Fig.~9, Sec.~4.5. \\
+7. Nomenclature; \% vs pp. & Nomenclature table added; its caption fixes the convention (SoC in \%, differences in pp). & Table 1. \\
+8. Repository, DOI, funding. & Not done: these need the author's accounts and information. The package README lists exact steps, seeds and package versions (\texttt{environment.lock.json}). & End matter (placeholders remain). \\
+11. Title. & Adopted the reviewer's Option 1. & Title. \\
+\bottomrule
+\end{longtable}
+\end{document}

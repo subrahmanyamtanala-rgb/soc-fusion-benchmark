@@ -1,0 +1,513 @@
+group,scenario,estimator,region,mean,std
+LOCO,S0 nominal,CC+ML KF (conformal),charge (regen),0.8283605735115934,0.05890519238836226
+LOCO,S0 nominal,CC+ML KF (conformal),discharge,0.8798464044397685,0.07499333621216582
+LOCO,S0 nominal,CC+ML KF (conformal),"rest, interpolated",0.27344901273737154,0.17761911838289263
+LOCO,S0 nominal,CC+ML KF (conformal),"rest, measured",1.009129185012979,0.12154071801011819
+LOCO,S0 nominal,Coulomb counting,charge (regen),0.058635234310992455,0.0
+LOCO,S0 nominal,Coulomb counting,discharge,0.044397295222194676,0.0
+LOCO,S0 nominal,Coulomb counting,"rest, interpolated",0.0019720941360311293,0.0
+LOCO,S0 nominal,Coulomb counting,"rest, measured",0.04540502292705617,0.0
+LOCO,S0 nominal,ECM-EKF,charge (regen),0.7152122748093279,0.0
+LOCO,S0 nominal,ECM-EKF,discharge,1.0409120017348303,0.0
+LOCO,S0 nominal,ECM-EKF,"rest, interpolated",0.048326677140370145,0.0
+LOCO,S0 nominal,ECM-EKF,"rest, measured",1.5586722217812106,0.0
+LOCO,S0 nominal,ECM-EKF + bias state,charge (regen),0.8836050958229823,0.0
+LOCO,S0 nominal,ECM-EKF + bias state,discharge,1.3734181559224146,0.0
+LOCO,S0 nominal,ECM-EKF + bias state,"rest, interpolated",0.06421438111010544,0.0
+LOCO,S0 nominal,ECM-EKF + bias state,"rest, measured",2.0999628249630145,0.0
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",charge (regen),0.7694769082285341,0.022704439477869733
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",discharge,0.8713739158015059,0.03937567820761759
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal","rest, interpolated",0.04208959399304565,0.0023346966562266076
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal","rest, measured",1.1846589611644873,0.15849206093039003
+LOCO,S0 nominal,"Hybrid EKF, conformal weight",charge (regen),0.771254001266699,0.02218758233110572
+LOCO,S0 nominal,"Hybrid EKF, conformal weight",discharge,0.9086476458455945,0.04598942189129987
+LOCO,S0 nominal,"Hybrid EKF, conformal weight","rest, interpolated",0.04307890645317214,0.0023949306820309456
+LOCO,S0 nominal,"Hybrid EKF, conformal weight","rest, measured",1.3923912516630892,0.1936488368497246
+LOCO,S0 nominal,"Hybrid EKF, constant weight",charge (regen),0.8048125059602472,0.0373551501623051
+LOCO,S0 nominal,"Hybrid EKF, constant weight",discharge,1.0261395231411592,0.07839037027492919
+LOCO,S0 nominal,"Hybrid EKF, constant weight","rest, interpolated",0.047789900169432915,0.003758073657729836
+LOCO,S0 nominal,"Hybrid EKF, constant weight","rest, measured",1.6494549366510578,0.11961055824246365
+LOCO,S0 nominal,ML only,charge (regen),0.8921432144188121,0.058605540904464716
+LOCO,S0 nominal,ML only,discharge,1.393705957511104,0.14961631640694037
+LOCO,S0 nominal,ML only,"rest, interpolated",0.297637273643085,0.20310379113521376
+LOCO,S0 nominal,ML only,"rest, measured",1.7541456276629208,0.230827889492384
+LOCO,S1 init. error -20%,CC+ML KF (conformal),charge (regen),0.8282675817057666,0.05893928633580441
+LOCO,S1 init. error -20%,CC+ML KF (conformal),discharge,0.884132601080907,0.0782936993051859
+LOCO,S1 init. error -20%,CC+ML KF (conformal),"rest, interpolated",0.29868011948599843,0.18569993018439732
+LOCO,S1 init. error -20%,CC+ML KF (conformal),"rest, measured",1.0250365411597626,0.1359530960435469
+LOCO,S1 init. error -20%,Coulomb counting,charge (regen),19.622615180290758,0.0
+LOCO,S1 init. error -20%,Coulomb counting,discharge,19.787107813015457,0.0
+LOCO,S1 init. error -20%,Coulomb counting,"rest, interpolated",19.99961331463264,0.0
+LOCO,S1 init. error -20%,Coulomb counting,"rest, measured",19.388925870097395,0.0
+LOCO,S1 init. error -20%,ECM-EKF,charge (regen),0.7145089819349738,0.0
+LOCO,S1 init. error -20%,ECM-EKF,discharge,1.0233918501729677,0.0
+LOCO,S1 init. error -20%,ECM-EKF,"rest, interpolated",0.047245798491542916,0.0
+LOCO,S1 init. error -20%,ECM-EKF,"rest, measured",1.502365391085262,0.0
+LOCO,S1 init. error -20%,ECM-EKF + bias state,charge (regen),0.8829701927830912,0.0
+LOCO,S1 init. error -20%,ECM-EKF + bias state,discharge,1.3641230733632153,0.0
+LOCO,S1 init. error -20%,ECM-EKF + bias state,"rest, interpolated",0.06331863622560893,0.0
+LOCO,S1 init. error -20%,ECM-EKF + bias state,"rest, measured",2.0915277731995014,0.0
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",charge (regen),0.769414147701049,0.022701280981325168
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",discharge,0.8860219312004206,0.046560907018952234
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, interpolated",0.04280645893851718,0.0025238513707600357
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, measured",1.2480468453787799,0.193637045076887
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight",charge (regen),0.7711177300507801,0.022184011244892946
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight",discharge,0.9052456478737652,0.043019552089688703
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, interpolated",0.04272638504726658,0.002097159793512002
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, measured",1.390749141027429,0.1922285204221374
+LOCO,S1 init. error -20%,"Hybrid EKF, constant weight",charge (regen),0.8045650028094117,0.03722392365541799
+LOCO,S1 init. error -20%,"Hybrid EKF, constant weight",discharge,1.0218038891616132,0.07730629146835065
+LOCO,S1 init. error -20%,"Hybrid EKF, constant weight","rest, interpolated",0.04733577077391923,0.0036876248951719518
+LOCO,S1 init. error -20%,"Hybrid EKF, constant weight","rest, measured",1.6475583534946565,0.11791978467731634
+LOCO,S1 init. error -20%,ML only,charge (regen),0.8921432144188121,0.058605540904464716
+LOCO,S1 init. error -20%,ML only,discharge,1.393705957511104,0.14961631640694037
+LOCO,S1 init. error -20%,ML only,"rest, interpolated",0.297637273643085,0.20310379113521376
+LOCO,S1 init. error -20%,ML only,"rest, measured",1.7541456276629208,0.230827889492384
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),charge (regen),0.9128889940380066,0.020897323427883998
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),discharge,1.6534289079173814,0.24696948717665024
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, interpolated",1.3825615339390076,1.0674325981226087
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, measured",2.049813094382208,0.316943909177751
+LOCO,S2 current offset +0.1 A,Coulomb counting,charge (regen),10.860545597276934,0.0
+LOCO,S2 current offset +0.1 A,Coulomb counting,discharge,9.846690620668454,0.0
+LOCO,S2 current offset +0.1 A,Coulomb counting,"rest, interpolated",0.4452458020819095,0.0
+LOCO,S2 current offset +0.1 A,Coulomb counting,"rest, measured",10.257222608910096,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF,charge (regen),3.2470927233211238,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF,discharge,2.7915856786694717,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF,"rest, interpolated",0.1252938992281455,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF,"rest, measured",2.6360158965670606,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF + bias state,charge (regen),0.8835144942791994,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF + bias state,discharge,1.373351273471618,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, interpolated",0.06424354619955955,0.0
+LOCO,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, measured",2.1000658502922476,0.0
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",charge (regen),0.7406992911060378,0.04684721976904343
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",discharge,1.1194531895387578,0.12417617550464935
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, interpolated",0.05657872422987346,0.00821181114750581
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, measured",1.512156124308057,0.0821549762604502
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",charge (regen),0.7445235651275387,0.04852135191319921
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",discharge,1.1569255795959252,0.13375288548725492
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, interpolated",0.05771710813060648,0.008948830947678935
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, measured",1.676172353789337,0.05341329750890562
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, constant weight",charge (regen),0.7191963871911021,0.07108533361216264
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, constant weight",discharge,1.0492622677270422,0.04529365880992796
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, interpolated",0.05014108940263784,0.0017756135370484835
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, measured",1.692366471078942,0.07500554157205959
+LOCO,S2 current offset +0.1 A,ML only,charge (regen),0.9722794085401828,0.034326508500122345
+LOCO,S2 current offset +0.1 A,ML only,discharge,1.905621234204899,0.147273376331806
+LOCO,S2 current offset +0.1 A,ML only,"rest, interpolated",1.3890609117766866,1.088036368422524
+LOCO,S2 current offset +0.1 A,ML only,"rest, measured",2.3419670840851907,0.15853688634754373
+LOCO,S3 combined + noise,CC+ML KF (conformal),charge (regen),1.0414206452026897,0.08223952709808188
+LOCO,S3 combined + noise,CC+ML KF (conformal),discharge,2.026513622592112,0.16571110653418042
+LOCO,S3 combined + noise,CC+ML KF (conformal),"rest, interpolated",0.5272953986765802,0.5362830700489153
+LOCO,S3 combined + noise,CC+ML KF (conformal),"rest, measured",2.6024852274874832,0.2821168342522746
+LOCO,S3 combined + noise,Coulomb counting,charge (regen),12.400540588211813,0.0
+LOCO,S3 combined + noise,Coulomb counting,discharge,12.538174344161552,0.0
+LOCO,S3 combined + noise,Coulomb counting,"rest, interpolated",16.954431638583966,0.0
+LOCO,S3 combined + noise,Coulomb counting,"rest, measured",11.816759853969396,0.0
+LOCO,S3 combined + noise,ECM-EKF,charge (regen),3.243520203661355,0.0
+LOCO,S3 combined + noise,ECM-EKF,discharge,2.7872057212182995,0.0
+LOCO,S3 combined + noise,ECM-EKF,"rest, interpolated",0.12510003644319048,0.0
+LOCO,S3 combined + noise,ECM-EKF,"rest, measured",2.6082351383354236,0.0
+LOCO,S3 combined + noise,ECM-EKF + bias state,charge (regen),0.8814290960736871,0.0
+LOCO,S3 combined + noise,ECM-EKF + bias state,discharge,1.367318928847485,0.0
+LOCO,S3 combined + noise,ECM-EKF + bias state,"rest, interpolated",0.06347814779121996,0.0
+LOCO,S3 combined + noise,ECM-EKF + bias state,"rest, measured",2.0974255330921734,0.0
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",charge (regen),0.8348786684022172,0.06973901353072916
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",discharge,1.309292990804526,0.11594683605272887
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, interpolated",0.06572401722455413,0.006190709261729101
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, measured",1.7731475546664448,0.04875290682546554
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight",charge (regen),0.8367066638681241,0.0693446292423176
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight",discharge,1.3351502020116843,0.1438856240564404
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight","rest, interpolated",0.06623882584301113,0.007875178558557286
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight","rest, measured",1.8613210598544205,0.06020119621254052
+LOCO,S3 combined + noise,"Hybrid EKF, constant weight",charge (regen),0.7733119724205291,0.04653859710152579
+LOCO,S3 combined + noise,"Hybrid EKF, constant weight",discharge,1.1465786447955468,0.01159075949012008
+LOCO,S3 combined + noise,"Hybrid EKF, constant weight","rest, interpolated",0.055295536527046274,0.0008604892050227105
+LOCO,S3 combined + noise,"Hybrid EKF, constant weight","rest, measured",1.800863572674339,0.025810454959315225
+LOCO,S3 combined + noise,ML only,charge (regen),1.0524168923382684,0.04608643587665875
+LOCO,S3 combined + noise,ML only,discharge,2.0640478849195563,0.12069975504435418
+LOCO,S3 combined + noise,ML only,"rest, interpolated",0.583325205379471,0.5687036954755827
+LOCO,S3 combined + noise,ML only,"rest, measured",2.510795234143783,0.13856085818585706
+LOCO*,S0 nominal,CC+ML KF (conformal),charge (regen),1.1480490899174376,0.1585200159396215
+LOCO*,S0 nominal,CC+ML KF (conformal),discharge,2.112088622681146,0.21775850616413006
+LOCO*,S0 nominal,CC+ML KF (conformal),"rest, interpolated",0.353241729759682,0.34172404746021023
+LOCO*,S0 nominal,CC+ML KF (conformal),"rest, measured",2.364522886676768,0.27751296317702373
+LOCO*,S0 nominal,Coulomb counting,charge (regen),0.058635234310992455,0.0
+LOCO*,S0 nominal,Coulomb counting,discharge,0.044397295222194676,0.0
+LOCO*,S0 nominal,Coulomb counting,"rest, interpolated",0.0019720941360311293,0.0
+LOCO*,S0 nominal,Coulomb counting,"rest, measured",0.04540502292705617,0.0
+LOCO*,S0 nominal,ECM-EKF,charge (regen),0.931791573752736,0.0
+LOCO*,S0 nominal,ECM-EKF,discharge,2.8368851601302496,0.0
+LOCO*,S0 nominal,ECM-EKF,"rest, interpolated",0.13389240778661307,0.0
+LOCO*,S0 nominal,ECM-EKF,"rest, measured",3.6225145517675537,0.0
+LOCO*,S0 nominal,ECM-EKF + bias state,charge (regen),0.8997170307315225,0.0
+LOCO*,S0 nominal,ECM-EKF + bias state,discharge,2.3394022106127856,0.0
+LOCO*,S0 nominal,ECM-EKF + bias state,"rest, interpolated",0.11845826189486504,0.0
+LOCO*,S0 nominal,ECM-EKF + bias state,"rest, measured",2.9769666633870266,0.0
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",charge (regen),0.9111477423985326,0.20193257484506202
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",discharge,1.1903232243366648,0.057193103712235176
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal","rest, interpolated",0.061533245405862996,0.0033764535051205055
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal","rest, measured",1.4165340897383667,0.03730698383672528
+LOCO*,S0 nominal,"Hybrid EKF, conformal weight",charge (regen),0.918427173214852,0.20441551167562455
+LOCO*,S0 nominal,"Hybrid EKF, conformal weight",discharge,1.4001541465084912,0.05155847651529624
+LOCO*,S0 nominal,"Hybrid EKF, conformal weight","rest, interpolated",0.07018028103955802,0.002526237165348015
+LOCO*,S0 nominal,"Hybrid EKF, conformal weight","rest, measured",1.6608136415902939,0.018892627733987078
+LOCO*,S0 nominal,"Hybrid EKF, constant weight",charge (regen),0.7549386450605375,0.03724263817983091
+LOCO*,S0 nominal,"Hybrid EKF, constant weight",discharge,1.6718830932194708,0.08055788931028662
+LOCO*,S0 nominal,"Hybrid EKF, constant weight","rest, interpolated",0.08267974426037504,0.0017891068762400225
+LOCO*,S0 nominal,"Hybrid EKF, constant weight","rest, measured",2.1971538982014684,0.10648246374253771
+LOCO*,S0 nominal,ML only,charge (regen),2.033196396596358,0.11144288857237607
+LOCO*,S0 nominal,ML only,discharge,3.4747476833049777,0.1438654406424014
+LOCO*,S0 nominal,ML only,"rest, interpolated",0.30016228473254186,0.1344384908517526
+LOCO*,S0 nominal,ML only,"rest, measured",3.3646461285850364,0.2100488139149119
+LOCO*,S1 init. error -20%,CC+ML KF (conformal),charge (regen),1.1480944268563122,0.158550554364023
+LOCO*,S1 init. error -20%,CC+ML KF (conformal),discharge,2.1181175589396948,0.21609764785593666
+LOCO*,S1 init. error -20%,CC+ML KF (conformal),"rest, interpolated",0.5311878664882989,0.244992425398813
+LOCO*,S1 init. error -20%,CC+ML KF (conformal),"rest, measured",2.388066359877945,0.2828277872997305
+LOCO*,S1 init. error -20%,Coulomb counting,charge (regen),19.622615180290758,0.0
+LOCO*,S1 init. error -20%,Coulomb counting,discharge,19.787107813015457,0.0
+LOCO*,S1 init. error -20%,Coulomb counting,"rest, interpolated",19.99961331463264,0.0
+LOCO*,S1 init. error -20%,Coulomb counting,"rest, measured",19.388925870097395,0.0
+LOCO*,S1 init. error -20%,ECM-EKF,charge (regen),0.9319297028024988,0.0
+LOCO*,S1 init. error -20%,ECM-EKF,discharge,2.834158541282187,0.0
+LOCO*,S1 init. error -20%,ECM-EKF,"rest, interpolated",0.134578962125559,0.0
+LOCO*,S1 init. error -20%,ECM-EKF,"rest, measured",3.6179170186664655,0.0
+LOCO*,S1 init. error -20%,ECM-EKF + bias state,charge (regen),0.8987039522704302,0.0
+LOCO*,S1 init. error -20%,ECM-EKF + bias state,discharge,2.329503913155744,0.0
+LOCO*,S1 init. error -20%,ECM-EKF + bias state,"rest, interpolated",0.11638233222000112,0.0
+LOCO*,S1 init. error -20%,ECM-EKF + bias state,"rest, measured",2.962067716714244,0.0
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",charge (regen),0.9109793743059401,0.20192334121155742
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",discharge,1.1816963358645833,0.0601314177741097
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, interpolated",0.060491780152661066,0.0038278463627412786
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, measured",1.408634327010579,0.040151582245146686
+LOCO*,S1 init. error -20%,"Hybrid EKF, conformal weight",charge (regen),0.9182488471761815,0.20439939161177606
+LOCO*,S1 init. error -20%,"Hybrid EKF, conformal weight",discharge,1.3953525810229095,0.05350180988849994
+LOCO*,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, interpolated",0.06971061130707945,0.002840686816844408
+LOCO*,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, measured",1.655172245555831,0.021049288547351074
+LOCO*,S1 init. error -20%,"Hybrid EKF, constant weight",charge (regen),0.7544858718446475,0.03720363637658887
+LOCO*,S1 init. error -20%,"Hybrid EKF, constant weight",discharge,1.6652316897434893,0.0801301933118721
+LOCO*,S1 init. error -20%,"Hybrid EKF, constant weight","rest, interpolated",0.08203845878873546,0.0018746179369330432
+LOCO*,S1 init. error -20%,"Hybrid EKF, constant weight","rest, measured",2.189779009887292,0.10651166702183405
+LOCO*,S1 init. error -20%,ML only,charge (regen),2.033196396596358,0.11144288857237607
+LOCO*,S1 init. error -20%,ML only,discharge,3.4747476833049777,0.1438654406424014
+LOCO*,S1 init. error -20%,ML only,"rest, interpolated",0.30016228473254186,0.1344384908517526
+LOCO*,S1 init. error -20%,ML only,"rest, measured",3.3646461285850364,0.2100488139149119
+LOCO*,S2 current offset +0.1 A,CC+ML KF (conformal),charge (regen),1.2440211500974243,0.12781500057107606
+LOCO*,S2 current offset +0.1 A,CC+ML KF (conformal),discharge,3.35226526836581,1.415140222718273
+LOCO*,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, interpolated",3.273953196107085,4.54891382989799
+LOCO*,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, measured",3.9681966184475557,1.8269251962223894
+LOCO*,S2 current offset +0.1 A,Coulomb counting,charge (regen),10.860545597276934,0.0
+LOCO*,S2 current offset +0.1 A,Coulomb counting,discharge,9.846690620668454,0.0
+LOCO*,S2 current offset +0.1 A,Coulomb counting,"rest, interpolated",0.4452458020819095,0.0
+LOCO*,S2 current offset +0.1 A,Coulomb counting,"rest, measured",10.257222608910096,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF,charge (regen),0.8949784820152432,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF,discharge,2.9720266711465846,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF,"rest, interpolated",0.1604937377781238,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF,"rest, measured",3.833453442700939,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF + bias state,charge (regen),0.9014030976686214,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF + bias state,discharge,2.3587361217150664,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, interpolated",0.12634737057641737,0.0
+LOCO*,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, measured",2.9946348469027044,0.0
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",charge (regen),0.9897618008088326,0.19183474487747806
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",discharge,1.4877013864842195,0.13680861055659604
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, interpolated",0.26739160154552016,0.32630888387513646
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, measured",1.8332095998774347,0.10231289306503374
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",charge (regen),0.9922348740971616,0.19315417901264548
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",discharge,1.6915980275567122,0.09507818957476084
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, interpolated",0.29868486861286264,0.36727702691533776
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, measured",2.0506399346032267,0.05012550783070187
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, constant weight",charge (regen),0.8947197285174043,0.05688296712648233
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, constant weight",discharge,1.9216867759465366,0.10314894977105128
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, interpolated",0.2202232447024407,0.21789619603050478
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, measured",2.455181842993857,0.09744558448305364
+LOCO*,S2 current offset +0.1 A,ML only,charge (regen),2.188089273964899,0.045829574788039396
+LOCO*,S2 current offset +0.1 A,ML only,discharge,3.694730074172482,0.23617807532083884
+LOCO*,S2 current offset +0.1 A,ML only,"rest, interpolated",3.0693423514742917,3.916664340285762
+LOCO*,S2 current offset +0.1 A,ML only,"rest, measured",3.69582641341429,0.4030220382375828
+LOCO*,S3 combined + noise,CC+ML KF (conformal),charge (regen),1.3180719892985462,0.17784815752287517
+LOCO*,S3 combined + noise,CC+ML KF (conformal),discharge,2.597655703971203,0.18809307398415662
+LOCO*,S3 combined + noise,CC+ML KF (conformal),"rest, interpolated",1.2284470454562781,0.12669632656322546
+LOCO*,S3 combined + noise,CC+ML KF (conformal),"rest, measured",3.383808109124842,0.3149079842740942
+LOCO*,S3 combined + noise,Coulomb counting,charge (regen),12.400540588211813,0.0
+LOCO*,S3 combined + noise,Coulomb counting,discharge,12.538174344161552,0.0
+LOCO*,S3 combined + noise,Coulomb counting,"rest, interpolated",16.954431638583966,0.0
+LOCO*,S3 combined + noise,Coulomb counting,"rest, measured",11.816759853969396,0.0
+LOCO*,S3 combined + noise,ECM-EKF,charge (regen),0.8913479334020376,0.0
+LOCO*,S3 combined + noise,ECM-EKF,discharge,2.9653191721827454,0.0
+LOCO*,S3 combined + noise,ECM-EKF,"rest, interpolated",0.16244456529720136,0.0
+LOCO*,S3 combined + noise,ECM-EKF,"rest, measured",3.8256863028454755,0.0
+LOCO*,S3 combined + noise,ECM-EKF + bias state,charge (regen),0.899562022927277,0.0
+LOCO*,S3 combined + noise,ECM-EKF + bias state,discharge,2.339416687655459,0.0
+LOCO*,S3 combined + noise,ECM-EKF + bias state,"rest, interpolated",0.1240754853694848,0.0
+LOCO*,S3 combined + noise,ECM-EKF + bias state,"rest, measured",2.971977493191902,0.0
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",charge (regen),1.0966283927624312,0.14391106035844958
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",discharge,1.5982862377256195,0.06181162942422382
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, interpolated",0.13328117856354596,0.04545271331455798
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, measured",1.997281576518463,0.05172484858981116
+LOCO*,S3 combined + noise,"Hybrid EKF, conformal weight",charge (regen),1.0974652236480817,0.1435438054976244
+LOCO*,S3 combined + noise,"Hybrid EKF, conformal weight",discharge,1.8014909765909188,0.09157772649079667
+LOCO*,S3 combined + noise,"Hybrid EKF, conformal weight","rest, interpolated",0.13861115754769934,0.0450672555943815
+LOCO*,S3 combined + noise,"Hybrid EKF, conformal weight","rest, measured",2.2227602688928663,0.1034723223909947
+LOCO*,S3 combined + noise,"Hybrid EKF, constant weight",charge (regen),0.9239405473532454,0.04365439801295167
+LOCO*,S3 combined + noise,"Hybrid EKF, constant weight",discharge,1.9638946707244793,0.07959960265993292
+LOCO*,S3 combined + noise,"Hybrid EKF, constant weight","rest, interpolated",0.18380365544916769,0.016573259195041132
+LOCO*,S3 combined + noise,"Hybrid EKF, constant weight","rest, measured",2.531889913849224,0.11058699176093928
+LOCO*,S3 combined + noise,ML only,charge (regen),2.1783904672551855,0.08199213704075975
+LOCO*,S3 combined + noise,ML only,discharge,3.7229559772637635,0.29789815174075557
+LOCO*,S3 combined + noise,ML only,"rest, interpolated",1.462907817901993,0.1274708152273909
+LOCO*,S3 combined + noise,ML only,"rest, measured",4.037203527512562,0.6650841509020481
+LOTO,S0 nominal,CC+ML KF (conformal),charge (regen),1.8571806271646345,0.45817406412265255
+LOTO,S0 nominal,CC+ML KF (conformal),discharge,2.093261987086675,0.28268135484034673
+LOTO,S0 nominal,CC+ML KF (conformal),"rest, interpolated",0.22593585280407005,0.052129785269225085
+LOTO,S0 nominal,CC+ML KF (conformal),"rest, measured",2.1085821569841054,0.2618603045830295
+LOTO,S0 nominal,Coulomb counting,charge (regen),0.046512261560035996,0.0
+LOTO,S0 nominal,Coulomb counting,discharge,0.04024417662419962,0.0
+LOTO,S0 nominal,Coulomb counting,"rest, interpolated",0.0027592317656020115,0.0
+LOTO,S0 nominal,Coulomb counting,"rest, measured",0.04903461964965622,0.0
+LOTO,S0 nominal,ECM-EKF,charge (regen),3.2821964720011483,0.0
+LOTO,S0 nominal,ECM-EKF,discharge,5.622879715483499,0.0
+LOTO,S0 nominal,ECM-EKF,"rest, interpolated",0.35037079621384115,0.0
+LOTO,S0 nominal,ECM-EKF,"rest, measured",7.087211598294377,0.0
+LOTO,S0 nominal,ECM-EKF + bias state,charge (regen),3.2521798091561487,0.0
+LOTO,S0 nominal,ECM-EKF + bias state,discharge,4.614509553995599,0.0
+LOTO,S0 nominal,ECM-EKF + bias state,"rest, interpolated",0.29678418853318084,0.0
+LOTO,S0 nominal,ECM-EKF + bias state,"rest, measured",6.188793254820495,0.0
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",charge (regen),1.983162774461613,0.2305473454468301
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",discharge,3.6143553107279422,0.09340254963638492
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal","rest, interpolated",0.24025515282949161,0.004809949103356571
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal","rest, measured",4.946349177975082,0.027541194475306594
+LOTO,S0 nominal,"Hybrid EKF, conformal weight",charge (regen),1.9841847073823005,0.28167775853903926
+LOTO,S0 nominal,"Hybrid EKF, conformal weight",discharge,3.838078719778485,0.05102849020069714
+LOTO,S0 nominal,"Hybrid EKF, conformal weight","rest, interpolated",0.2473773801385977,0.003540068965035792
+LOTO,S0 nominal,"Hybrid EKF, conformal weight","rest, measured",5.616529843946432,0.044957155725329774
+LOTO,S0 nominal,"Hybrid EKF, constant weight",charge (regen),3.222277788099735,0.037675552394387676
+LOTO,S0 nominal,"Hybrid EKF, constant weight",discharge,4.372857733343953,0.012760448728658879
+LOTO,S0 nominal,"Hybrid EKF, constant weight","rest, interpolated",0.281696072329314,0.0009380034681400088
+LOTO,S0 nominal,"Hybrid EKF, constant weight","rest, measured",5.8841783206750256,0.0038981381479958
+LOTO,S0 nominal,ML only,charge (regen),2.3772281294885445,0.23241588658652101
+LOTO,S0 nominal,ML only,discharge,2.8848130993123493,0.23708845205615028
+LOTO,S0 nominal,ML only,"rest, interpolated",0.2952444589187846,0.0171350241139474
+LOTO,S0 nominal,ML only,"rest, measured",2.837307152495619,0.2184034607931938
+LOTO,S1 init. error -20%,CC+ML KF (conformal),charge (regen),1.857245500737973,0.4580631549139888
+LOTO,S1 init. error -20%,CC+ML KF (conformal),discharge,2.132672756276523,0.3153032241741339
+LOTO,S1 init. error -20%,CC+ML KF (conformal),"rest, interpolated",0.22611577217154064,0.051576490990601666
+LOTO,S1 init. error -20%,CC+ML KF (conformal),"rest, measured",2.1273006775504903,0.2696937323524473
+LOTO,S1 init. error -20%,Coulomb counting,charge (regen),19.654255839010585,0.0
+LOTO,S1 init. error -20%,Coulomb counting,discharge,19.748838494305073,0.0
+LOTO,S1 init. error -20%,Coulomb counting,"rest, interpolated",19.999261276405754,0.0
+LOTO,S1 init. error -20%,Coulomb counting,"rest, measured",19.293516092622202,0.0
+LOTO,S1 init. error -20%,ECM-EKF,charge (regen),3.2820679479713952,0.0
+LOTO,S1 init. error -20%,ECM-EKF,discharge,5.7545570044014935,0.0
+LOTO,S1 init. error -20%,ECM-EKF,"rest, interpolated",0.3632814648787635,0.0
+LOTO,S1 init. error -20%,ECM-EKF,"rest, measured",7.113508646263381,0.0
+LOTO,S1 init. error -20%,ECM-EKF + bias state,charge (regen),3.2553715047164986,0.0
+LOTO,S1 init. error -20%,ECM-EKF + bias state,discharge,6.15889305688232,0.0
+LOTO,S1 init. error -20%,ECM-EKF + bias state,"rest, interpolated",0.4112020359697944,0.0
+LOTO,S1 init. error -20%,ECM-EKF + bias state,"rest, measured",7.641673244833885,0.0
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",charge (regen),1.980085228708569,0.23362780677016345
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",discharge,4.184092555494078,0.37322553254892066
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, interpolated",0.27404197599205177,0.01898866406339923
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, measured",5.235916786203672,0.2643549514479894
+LOTO,S1 init. error -20%,"Hybrid EKF, conformal weight",charge (regen),1.9849140076046183,0.28207015759598403
+LOTO,S1 init. error -20%,"Hybrid EKF, conformal weight",discharge,4.757166564484833,0.35334400928933873
+LOTO,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, interpolated",0.30786852613491456,0.016350787722855854
+LOTO,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, measured",6.315026171802817,0.25632801470424305
+LOTO,S1 init. error -20%,"Hybrid EKF, constant weight",charge (regen),3.225351516718438,0.037794380505409376
+LOTO,S1 init. error -20%,"Hybrid EKF, constant weight",discharge,5.765043960551748,0.3377625915713803
+LOTO,S1 init. error -20%,"Hybrid EKF, constant weight","rest, interpolated",0.3744879849149217,0.024933576783272876
+LOTO,S1 init. error -20%,"Hybrid EKF, constant weight","rest, measured",7.150424675787868,0.3557359746208278
+LOTO,S1 init. error -20%,ML only,charge (regen),2.3772281294885445,0.23241588658652101
+LOTO,S1 init. error -20%,ML only,discharge,2.8848130993123493,0.23708845205615028
+LOTO,S1 init. error -20%,ML only,"rest, interpolated",0.2952444589187846,0.0171350241139474
+LOTO,S1 init. error -20%,ML only,"rest, measured",2.837307152495619,0.2184034607931938
+LOTO,S2 current offset +0.1 A,CC+ML KF (conformal),charge (regen),1.9648854618498663,0.7229263656216265
+LOTO,S2 current offset +0.1 A,CC+ML KF (conformal),discharge,2.574167297586197,0.26269788391148025
+LOTO,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, interpolated",1.127028606802514,0.8787910446136187
+LOTO,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, measured",2.783629275814917,0.11473048054363652
+LOTO,S2 current offset +0.1 A,Coulomb counting,charge (regen),8.605992679298321,0.0
+LOTO,S2 current offset +0.1 A,Coulomb counting,discharge,7.837433306387385,0.0
+LOTO,S2 current offset +0.1 A,Coulomb counting,"rest, interpolated",0.49748501130768447,0.0
+LOTO,S2 current offset +0.1 A,Coulomb counting,"rest, measured",8.203853322203889,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF,charge (regen),3.204609452583989,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF,discharge,5.708291442481122,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF,"rest, interpolated",0.3580866846054489,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF,"rest, measured",7.235405704936613,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF + bias state,charge (regen),3.249616717361968,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF + bias state,discharge,4.613704205567151,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, interpolated",0.29687080085770134,0.0
+LOTO,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, measured",6.188328274531796,0.0
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",charge (regen),1.790972243347218,0.2512568391140403
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",discharge,3.6055325506970646,0.12163495892896156
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, interpolated",0.2515563768974762,0.0038606601371139844
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, measured",4.978029799193668,0.045029192712798156
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",charge (regen),1.7761285606913495,0.3035358410667003
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",discharge,3.8059126720619734,0.0475289789679699
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, interpolated",0.25855444984172,0.005550037372802565
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, measured",5.61384128074247,0.05898129399228322
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, constant weight",charge (regen),3.2111468495097424,0.04237617786117235
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, constant weight",discharge,4.369528326905297,0.017402144980481826
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, interpolated",0.28162580683351857,0.0012186543916932894
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, measured",5.883724443514223,0.0041239300190041624
+LOTO,S2 current offset +0.1 A,ML only,charge (regen),2.4457387376339654,0.31731950946162923
+LOTO,S2 current offset +0.1 A,ML only,discharge,3.3186671385478417,0.2800519469356794
+LOTO,S2 current offset +0.1 A,ML only,"rest, interpolated",1.165811452882984,0.7707169639177455
+LOTO,S2 current offset +0.1 A,ML only,"rest, measured",3.3204969514812603,0.2402592205456968
+LOTO,S3 combined + noise,CC+ML KF (conformal),charge (regen),1.7651981470870093,0.7618193771089327
+LOTO,S3 combined + noise,CC+ML KF (conformal),discharge,2.833300241556383,0.43537188833109713
+LOTO,S3 combined + noise,CC+ML KF (conformal),"rest, interpolated",0.5694037936350981,0.10268242004607121
+LOTO,S3 combined + noise,CC+ML KF (conformal),"rest, measured",3.052574817443556,0.33184779541401904
+LOTO,S3 combined + noise,Coulomb counting,charge (regen),13.886814669823364,0.0
+LOTO,S3 combined + noise,Coulomb counting,discharge,14.321942633826326,0.0
+LOTO,S3 combined + noise,Coulomb counting,"rest, interpolated",16.968659948753064,0.0
+LOTO,S3 combined + noise,Coulomb counting,"rest, measured",13.834146170161219,0.0
+LOTO,S3 combined + noise,ECM-EKF,charge (regen),3.2031924068812727,0.0
+LOTO,S3 combined + noise,ECM-EKF,discharge,5.927820371639188,0.0
+LOTO,S3 combined + noise,ECM-EKF,"rest, interpolated",0.37692077655729944,0.0
+LOTO,S3 combined + noise,ECM-EKF,"rest, measured",7.33952825280183,0.0
+LOTO,S3 combined + noise,ECM-EKF + bias state,charge (regen),3.2501790742045045,0.0
+LOTO,S3 combined + noise,ECM-EKF + bias state,discharge,6.253817126265409,0.0
+LOTO,S3 combined + noise,ECM-EKF + bias state,"rest, interpolated",0.4151473687207508,0.0
+LOTO,S3 combined + noise,ECM-EKF + bias state,"rest, measured",7.697569213625786,0.0
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",charge (regen),1.7868033029873633,0.29229235016425537
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",discharge,4.167717412130128,0.3641919117536831
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, interpolated",0.28182192227463304,0.028108542007492406
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, measured",5.2073341934778865,0.2681868498006359
+LOTO,S3 combined + noise,"Hybrid EKF, conformal weight",charge (regen),1.777509471629206,0.33146162964733394
+LOTO,S3 combined + noise,"Hybrid EKF, conformal weight",discharge,4.727354773356116,0.3300440461586105
+LOTO,S3 combined + noise,"Hybrid EKF, conformal weight","rest, interpolated",0.314245400967325,0.024691913951147174
+LOTO,S3 combined + noise,"Hybrid EKF, conformal weight","rest, measured",6.282910930430178,0.2313986506219965
+LOTO,S3 combined + noise,"Hybrid EKF, constant weight",charge (regen),3.2132284413877046,0.04093369183255069
+LOTO,S3 combined + noise,"Hybrid EKF, constant weight",discharge,5.825942272870326,0.3510984956894307
+LOTO,S3 combined + noise,"Hybrid EKF, constant weight","rest, interpolated",0.37849552271072895,0.025601477264325174
+LOTO,S3 combined + noise,"Hybrid EKF, constant weight","rest, measured",7.195808680752033,0.3626994281620473
+LOTO,S3 combined + noise,ML only,charge (regen),2.0158315433019975,0.40728235675645125
+LOTO,S3 combined + noise,ML only,discharge,3.0234863897861284,0.24596906250925404
+LOTO,S3 combined + noise,ML only,"rest, interpolated",0.689166493656936,0.04194507659808368
+LOTO,S3 combined + noise,ML only,"rest, measured",3.2338705624168127,0.13529558215951765
+TRISE,S0 nominal,CC+ML KF (conformal),charge (regen),3.9851811984804155,0.4631639978142193
+TRISE,S0 nominal,CC+ML KF (conformal),discharge,4.425533918532586,0.24802266284610247
+TRISE,S0 nominal,CC+ML KF (conformal),"rest, interpolated",4.993956886881173,0.34327477200143963
+TRISE,S0 nominal,CC+ML KF (conformal),"rest, measured",5.29927811094036,0.21491350520731897
+TRISE,S0 nominal,Coulomb counting,charge (regen),0.023335842199397053,0.0
+TRISE,S0 nominal,Coulomb counting,discharge,0.03350373754766689,0.0
+TRISE,S0 nominal,Coulomb counting,"rest, interpolated",0.04050105769828756,0.0
+TRISE,S0 nominal,Coulomb counting,"rest, measured",0.05314037087667614,0.0
+TRISE,S0 nominal,ECM-EKF,charge (regen),3.9076220101531134,0.0
+TRISE,S0 nominal,ECM-EKF,discharge,4.296469856504075,0.0
+TRISE,S0 nominal,ECM-EKF,"rest, interpolated",4.968883294032287,0.0
+TRISE,S0 nominal,ECM-EKF,"rest, measured",5.733296809989741,0.0
+TRISE,S0 nominal,ECM-EKF + bias state,charge (regen),3.5289994353956495,0.0
+TRISE,S0 nominal,ECM-EKF + bias state,discharge,3.982188078882808,0.0
+TRISE,S0 nominal,ECM-EKF + bias state,"rest, interpolated",4.6242766577367345,0.0
+TRISE,S0 nominal,ECM-EKF + bias state,"rest, measured",5.465625439826797,0.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",charge (regen),3.5408321693754523,0.5229845587775372
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",discharge,4.109157008318075,0.24974309988520782
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal","rest, interpolated",4.637664588854718,0.21791018304361515
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal","rest, measured",5.379607388739288,0.12322813222088247
+TRISE,S0 nominal,"Hybrid EKF, conformal weight",charge (regen),3.9532162677155305,0.40548745542502834
+TRISE,S0 nominal,"Hybrid EKF, conformal weight",discharge,4.340913407442382,0.2168988558518207
+TRISE,S0 nominal,"Hybrid EKF, conformal weight","rest, interpolated",4.881448760116812,0.24601111412077734
+TRISE,S0 nominal,"Hybrid EKF, conformal weight","rest, measured",5.390817522543194,0.12671994998622596
+TRISE,S0 nominal,"Hybrid EKF, constant weight",charge (regen),3.7866056626475832,0.22942508126481442
+TRISE,S0 nominal,"Hybrid EKF, constant weight",discharge,4.215793715172993,0.10362748116936403
+TRISE,S0 nominal,"Hybrid EKF, constant weight","rest, interpolated",4.74144094754354,0.11377238270119902
+TRISE,S0 nominal,"Hybrid EKF, constant weight","rest, measured",5.343994882747392,0.09599994347810034
+TRISE,S0 nominal,ML only,charge (regen),4.584706181918873,0.3454663614499743
+TRISE,S0 nominal,ML only,discharge,4.89188694307265,0.07748239736702257
+TRISE,S0 nominal,ML only,"rest, interpolated",5.203697449976032,0.17453766426954603
+TRISE,S0 nominal,ML only,"rest, measured",4.956799986001129,0.21751928750730454
+TRISE,S1 init. error -20%,CC+ML KF (conformal),charge (regen),3.9851363057334575,0.4631661209888095
+TRISE,S1 init. error -20%,CC+ML KF (conformal),discharge,4.425494303723101,0.2480569049365758
+TRISE,S1 init. error -20%,CC+ML KF (conformal),"rest, interpolated",4.993842985368935,0.3433063136598194
+TRISE,S1 init. error -20%,CC+ML KF (conformal),"rest, measured",5.299146867070077,0.214969566577171
+TRISE,S1 init. error -20%,Coulomb counting,charge (regen),20.01057753637517,0.0
+TRISE,S1 init. error -20%,Coulomb counting,discharge,19.998486864644537,0.0
+TRISE,S1 init. error -20%,Coulomb counting,"rest, interpolated",19.998074737036976,0.0
+TRISE,S1 init. error -20%,Coulomb counting,"rest, measured",19.997743879604812,0.0
+TRISE,S1 init. error -20%,ECM-EKF,charge (regen),3.9035941655549085,0.0
+TRISE,S1 init. error -20%,ECM-EKF,discharge,4.603311534750193,0.0
+TRISE,S1 init. error -20%,ECM-EKF,"rest, interpolated",5.108537881970295,0.0
+TRISE,S1 init. error -20%,ECM-EKF,"rest, measured",5.9181946710364,0.0
+TRISE,S1 init. error -20%,ECM-EKF + bias state,charge (regen),3.5567323040938645,0.0
+TRISE,S1 init. error -20%,ECM-EKF + bias state,discharge,4.419629685401395,0.0
+TRISE,S1 init. error -20%,ECM-EKF + bias state,"rest, interpolated",4.832800575093861,0.0
+TRISE,S1 init. error -20%,ECM-EKF + bias state,"rest, measured",5.788547368555174,0.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",charge (regen),3.539469621150545,0.5235218921804593
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",discharge,4.146692942151348,0.2608390633771323
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, interpolated",4.699596331895979,0.2283398897238586
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal","rest, measured",5.427491879929559,0.11757041134201393
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight",charge (regen),3.952574509402021,0.4056589855095255
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight",discharge,4.357236214228086,0.2158775624516531
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, interpolated",4.902432512086584,0.2441554979020828
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight","rest, measured",5.405277509132411,0.12680294029045125
+TRISE,S1 init. error -20%,"Hybrid EKF, constant weight",charge (regen),3.7867486670588915,0.22880894500318183
+TRISE,S1 init. error -20%,"Hybrid EKF, constant weight",discharge,4.224909013603437,0.10376028223553174
+TRISE,S1 init. error -20%,"Hybrid EKF, constant weight","rest, interpolated",4.752437108559022,0.11497790653773086
+TRISE,S1 init. error -20%,"Hybrid EKF, constant weight","rest, measured",5.357339672993045,0.0997412812999227
+TRISE,S1 init. error -20%,ML only,charge (regen),4.584706181918873,0.3454663614499743
+TRISE,S1 init. error -20%,ML only,discharge,4.89188694307265,0.07748239736702257
+TRISE,S1 init. error -20%,ML only,"rest, interpolated",5.203697449976032,0.17453766426954603
+TRISE,S1 init. error -20%,ML only,"rest, measured",4.956799986001129,0.21751928750730454
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),charge (regen),4.718587314898545,0.4507229127541104
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),discharge,5.410265830725723,0.23773040910085322
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, interpolated",6.001020769764377,0.34412159770119055
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),"rest, measured",6.312694185145879,0.20260169919227214
+TRISE,S2 current offset +0.1 A,Coulomb counting,charge (regen),5.205838727258609,0.0
+TRISE,S2 current offset +0.1 A,Coulomb counting,discharge,4.576139577571942,0.0
+TRISE,S2 current offset +0.1 A,Coulomb counting,"rest, interpolated",4.461794686500688,0.0
+TRISE,S2 current offset +0.1 A,Coulomb counting,"rest, measured",5.104329117659648,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF,charge (regen),4.0479268921233,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF,discharge,4.3712932764032715,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF,"rest, interpolated",5.014490034524669,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF,"rest, measured",5.727313563750254,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF + bias state,charge (regen),3.5395559667777055,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF + bias state,discharge,3.988912683769906,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, interpolated",4.628337229605592,0.0
+TRISE,S2 current offset +0.1 A,ECM-EKF + bias state,"rest, measured",5.465447488626688,0.0
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",charge (regen),4.0467867403857865,0.5770176571788015
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",discharge,4.809671257520814,0.2463614255551214
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, interpolated",5.293628101634586,0.21081621006931772
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","rest, measured",6.089768597868677,0.12524285734652177
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",charge (regen),4.585985456281546,0.40751081262989364
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",discharge,5.122388830935658,0.2586427346641659
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, interpolated",5.625424783538885,0.30691113631089534
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","rest, measured",6.167916656735506,0.19643720629582287
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, constant weight",charge (regen),4.224389343434265,0.2230703770559406
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, constant weight",discharge,4.8571346073649115,0.10108407229756762
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, interpolated",5.36493665350666,0.09138823980758844
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, constant weight","rest, measured",6.007118561638715,0.050740611414020094
+TRISE,S2 current offset +0.1 A,ML only,charge (regen),5.266462904864883,0.3541100756269131
+TRISE,S2 current offset +0.1 A,ML only,discharge,5.831873454560685,0.07203199088750994
+TRISE,S2 current offset +0.1 A,ML only,"rest, interpolated",6.129655474596955,0.16787672803913856
+TRISE,S2 current offset +0.1 A,ML only,"rest, measured",5.897102516401941,0.1969346316879622
+TRISE,S3 combined + noise,CC+ML KF (conformal),charge (regen),4.834755033459783,0.47961815982592837
+TRISE,S3 combined + noise,CC+ML KF (conformal),discharge,5.655223064804857,0.3262953224842282
+TRISE,S3 combined + noise,CC+ML KF (conformal),"rest, interpolated",6.162432127601574,0.41909348573334904
+TRISE,S3 combined + noise,CC+ML KF (conformal),"rest, measured",6.637644065581269,0.3708309705881037
+TRISE,S3 combined + noise,Coulomb counting,charge (regen),15.671415624220279,0.0
+TRISE,S3 combined + noise,Coulomb counting,discharge,16.3075152022268,0.0
+TRISE,S3 combined + noise,Coulomb counting,"rest, interpolated",16.453389928847475,0.0
+TRISE,S3 combined + noise,Coulomb counting,"rest, measured",15.921697832296621,0.0
+TRISE,S3 combined + noise,ECM-EKF,charge (regen),4.051149816389869,0.0
+TRISE,S3 combined + noise,ECM-EKF,discharge,4.453015856628564,0.0
+TRISE,S3 combined + noise,ECM-EKF,"rest, interpolated",5.020091566660128,0.0
+TRISE,S3 combined + noise,ECM-EKF,"rest, measured",5.813673243431907,0.0
+TRISE,S3 combined + noise,ECM-EKF + bias state,charge (regen),3.6012234820908966,0.0
+TRISE,S3 combined + noise,ECM-EKF + bias state,discharge,4.245318438981751,0.0
+TRISE,S3 combined + noise,ECM-EKF + bias state,"rest, interpolated",4.783983617748483,0.0
+TRISE,S3 combined + noise,ECM-EKF + bias state,"rest, measured",5.61804721592038,0.0
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",charge (regen),4.143344962214235,0.5673328506061324
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",discharge,5.070374178932125,0.2433898125551755
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, interpolated",5.529536193810148,0.24728478301058796
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal","rest, measured",6.363800168649907,0.25099809941782825
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight",charge (regen),4.678292982818715,0.4224761298757115
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight",discharge,5.354900345205927,0.3348674542149969
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight","rest, interpolated",5.803192363142615,0.3692500484754517
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight","rest, measured",6.424547936876607,0.3349862689800812
+TRISE,S3 combined + noise,"Hybrid EKF, constant weight",charge (regen),4.32282957850207,0.23355273423993803
+TRISE,S3 combined + noise,"Hybrid EKF, constant weight",discharge,5.031646280357881,0.12790048998197523
+TRISE,S3 combined + noise,"Hybrid EKF, constant weight","rest, interpolated",5.5111938281890955,0.13077711915871787
+TRISE,S3 combined + noise,"Hybrid EKF, constant weight","rest, measured",6.209222924877707,0.1214769864758153
+TRISE,S3 combined + noise,ML only,charge (regen),5.392424826139611,0.3701184005497899
+TRISE,S3 combined + noise,ML only,discharge,6.004874203801349,0.13376239398165213
+TRISE,S3 combined + noise,ML only,"rest, interpolated",6.383451912935514,0.23078751177160917
+TRISE,S3 combined + noise,ML only,"rest, measured",6.219427697240877,0.3080386320781643

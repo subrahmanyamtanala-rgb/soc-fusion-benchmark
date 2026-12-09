@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the archived software."
+title: "soc-fusion-benchmark: leakage-free benchmark of physics-machine learning fusion for Li-ion SoC estimation"
+version: 1.0.0
+doi: 10.5281/zenodo.XXXXXXX
+repository-code: "https://github.com/subrahmanyamtanala-rgb/soc-fusion-benchmark"
+license: MIT
+authors:
+  - family-names: Tanala
+    given-names: Subrahmanyam
+    orcid: "https://orcid.org/0009-0003-7760-0522"
+    affiliation: "Anil Neerukonda Institute of Technology and Sciences (ANITS), Visakhapatnam, India"

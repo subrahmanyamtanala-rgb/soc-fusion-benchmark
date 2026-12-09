@@ -1,0 +1,113 @@
+group,scenario,A,B,n,A_better,median_diff_pp,p,p_holm
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF,20,13,-0.07562037626432538,0.49800872802734375,1.0
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,15,-0.3757626799824409,0.000850677490234375,0.0170135498046875
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",ML only,20,18,-0.3194904210348536,2.6702880859375e-05,0.000667572021484375
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,14,-0.005391744290816902,0.039989471435546875,0.5998420715332031
+LOCO,S0 nominal,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,11,-0.013351263887380005,0.13272666931152344,1.0
+LOCO,S0 nominal,CC+ML KF (conformal),ML only,20,16,-0.3684312570248659,0.000209808349609375,0.004825592041015625
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,13,-0.01968644817426185,0.5458755493164062,1.0
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF,20,12,-0.07317363286510176,0.8694877624511719,1.0
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,15,-0.3759057812356302,0.0010166168212890625,0.019315719604492188
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ML only,20,17,-0.32191404153985814,0.0003948211669921875,0.008291244506835938
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,14,-0.005390721720372971,0.04844093322753906,0.6781730651855469
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,11,-0.013345883577889739,0.13272666931152344,1.0
+LOCO,S1 init. error -20%,CC+ML KF (conformal),ML only,20,16,-0.35106332715746746,0.000209808349609375,0.004825592041015625
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,13,-0.03309690275868524,0.38837623596191406,1.0
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF,20,12,-0.32814346458944343,0.10539817810058594,1.0
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,10,0.00857927168022049,0.4304332733154297,1.0
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ML only,20,20,-0.6660198210883506,1.9073486328125e-06,5.340576171875e-05
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,12,-0.0027095753996542737,0.06372261047363281,0.7646713256835938
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,6,0.08513338611892296,0.04844093322753906,0.6781730651855469
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),ML only,20,16,-0.20028801311059996,0.002712249755859375,0.04882049560546875
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,20,-0.5433127071733179,1.9073486328125e-06,5.340576171875e-05
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF,20,11,-0.2735836251707314,0.3299827575683594,1.0
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,9,0.1910236523764317,0.7841262817382812,1.0
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ML only,20,20,-0.5713913801494419,1.9073486328125e-06,5.340576171875e-05
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,12,-0.007901284554687749,0.01923370361328125,0.3077392578125
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,5,0.18584497458134158,0.002712249755859375,0.04882049560546875
+LOCO,S3 combined + noise,CC+ML KF (conformal),ML only,20,11,-0.03082509849919346,0.7011814117431641,1.0
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,18,-0.49322696879481415,0.0001678466796875,0.0040283203125
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF,20,19,-1.0865237162286965,1.9073486328125e-05,0.000400543212890625
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,17,-0.5499099915775946,8.20159912109375e-05,0.001476287841796875
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",ML only,20,20,-1.4777670512476984,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,16,-0.029825961722750427,0.0011156286211977205,0.007809400348384043
+LOCO*,S0 nominal,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,14,-0.09247141179300722,0.03623390197753906,0.131072998046875
+LOCO*,S0 nominal,CC+ML KF (conformal),ML only,20,20,-1.1130004560290223,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S0 nominal,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,18,-0.3959107230761888,0.0005855560302734375,0.0053081512451171875
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF,20,19,-1.0933749105209003,1.9073486328125e-05,0.000400543212890625
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,17,-0.6650611560047875,8.20159912109375e-05,0.001476287841796875
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ML only,20,20,-1.4806014653152522,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,17,-0.02985682135833645,0.0003948211669921875,0.00473785400390625
+LOCO*,S1 init. error -20%,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,14,-0.09249781788250089,0.03276824951171875,0.131072998046875
+LOCO*,S1 init. error -20%,CC+ML KF (conformal),ML only,20,20,-1.089274286521464,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S1 init. error -20%,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,18,-0.4236637503161471,0.000209808349609375,0.003147125244140625
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF,20,17,-1.0970968961441647,0.0004825592041015625,0.0053081512451171875
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,15,-0.5177685193511818,0.0004825592041015625,0.0053081512451171875
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ML only,20,20,-1.9696274367226612,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,18,-0.016383736135659133,0.00034155628132162525,0.004440231657181128
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,14,-0.06136871891751605,0.03276824951171875,0.131072998046875
+LOCO*,S2 current offset +0.1 A,CC+ML KF (conformal),ML only,20,16,-0.7353499885084218,0.000850677490234375,0.006805419921875
+LOCO*,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,18,-0.7810993800197606,0.0001049041748046875,0.001678466796875
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF,20,15,-0.8583350900390718,0.0019855499267578125,0.011913299560546875
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,20,14,-0.22344485341968523,0.023950576782226562,0.11975288391113281
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",ML only,20,20,-1.2351801504751658,1.9073486328125e-06,5.340576171875e-05
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",20,17,-0.01853280708311411,0.000209808349609375,0.003147125244140625
+LOCO*,S3 combined + noise,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",20,9,0.0268805660114132,0.6215133666992188,0.6215133666992188
+LOCO*,S3 combined + noise,CC+ML KF (conformal),ML only,20,19,-0.617300377243135,3.814697265625e-06,8.392333984375e-05
+LOCO*,S3 combined + noise,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),20,19,-0.6854231422241371,2.6702880859375e-05,0.000507354736328125
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF,45,42,-1.0220602496348294,2.57620058619068e-09,4.121920937905088e-08
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,45,41,-0.771352969209703,1.793997057575325e-07,2.511595880605455e-06
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",ML only,45,24,-0.13967433988309985,0.9110147168016169,1.0
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",45,36,-0.13526315055296223,0.0002094507266873256,0.002094507266873256
+LOTO,S0 nominal,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",45,42,-0.2171911188964497,1.8263790479977615e-10,3.470120191195747e-09
+LOTO,S0 nominal,CC+ML KF (conformal),ML only,45,43,-0.5216197309750408,2.1088908397359774e-11,4.850448931392748e-10
+LOTO,S0 nominal,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),45,16,0.2663924473028625,0.002736544115293782,0.021892352922350256
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF,45,43,-1.0220285609421875,1.1567635738174431e-10,2.313527147634886e-09
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,45,44,-0.8618454179791097,1.7053025658242404e-13,4.433786671143025e-12
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ML only,45,24,-0.13963592318064355,0.884481551219551,1.0
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",45,40,-0.16042040230683652,4.1389682792214444e-08,6.208452418832167e-07
+LOTO,S1 init. error -20%,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",45,42,-0.2523256722469783,2.4499513529008254e-10,4.409912435221486e-09
+LOTO,S1 init. error -20%,CC+ML KF (conformal),ML only,45,43,-0.42049688950366704,9.885070539894514e-11,2.075864813377848e-09
+LOTO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),45,17,0.2202005701277474,0.008814383384617486,0.0617006836923224
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF,45,43,-1.3616622794617197,2.829665390891023e-10,4.810431164514739e-09
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,45,41,-0.9136107572228449,2.996758325934934e-07,3.895785823715414e-06
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ML only,45,27,-0.47592246622843537,0.15969399536788842,0.9581639722073305
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",45,35,-0.12723874843872696,0.0002917855632446799,0.002626070069202119
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",45,41,-0.24890111106226875,7.167955118347891e-11,1.576950126036536e-09
+LOTO,S2 current offset +0.1 A,CC+ML KF (conformal),ML only,45,44,-0.3902949048702258,9.606537787476555e-12,2.305569068994373e-10
+LOTO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),45,25,-0.21806086263059155,0.8933133075834689,1.0
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF,45,44,-1.3796453397427406,1.1368683772161603e-13,3.069544618483633e-12
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,45,45,-0.990622413717311,5.684341886080802e-14,1.5916157281026244e-12
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",ML only,45,27,-0.4599431596341905,0.17366100913579885,0.9581639722073305
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",45,37,-0.15917810866005233,3.258535343775293e-07,3.9102424125303514e-06
+LOTO,S3 combined + noise,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",45,42,-0.38406743107533603,5.002220859751105e-12,1.2505552149377763e-10
+LOTO,S3 combined + noise,CC+ML KF (conformal),ML only,45,35,-0.2236672961127978,0.0001470821653697385,0.0016179038190671235
+LOTO,S3 combined + noise,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),45,25,-0.2502453055953878,0.8580747949403644,1.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF,9,8,-0.4261021375842464,0.12890625,1.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,9,5,-0.12365376468038525,0.49609375,1.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",ML only,9,7,-0.7723865997572288,0.0546875,1.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",9,6,-0.08225381591257896,0.0546875,1.0
+TRISE,S0 nominal,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",9,3,0.12033824189721987,0.1640625,1.0
+TRISE,S0 nominal,CC+ML KF (conformal),ML only,9,7,-0.6184073613433663,0.1640625,1.0
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),9,7,-0.34400785082232854,0.0546875,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF,9,7,-0.24102460228191092,0.12890625,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,9,5,-0.0038652262181040342,0.734375,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",ML only,9,7,-0.7664295219458652,0.07421875,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",9,6,-0.07680405572674243,0.12890625,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",9,2,0.1283147960352311,0.12890625,1.0
+TRISE,S1 init. error -20%,CC+ML KF (conformal),ML only,9,7,-0.6183935311463484,0.1640625,1.0
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),9,6,-0.29489573082098186,0.09765625,1.0
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF,9,4,0.15037740377456998,0.359375,1.0
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,9,0,0.5769656905908134,0.00390625,0.109375
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",ML only,9,8,-1.0231714858731689,0.01171875,0.26953125
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",9,8,-0.16564676411473656,0.0078125,0.1953125
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",9,2,0.30708239613642485,0.0390625,0.78125
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),ML only,9,7,-0.5687769010476034,0.30078125,1.0
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),9,9,-0.5933472521232339,0.00390625,0.109375
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF,9,3,0.2924169604861149,0.0546875,1.0
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",ECM-EKF + bias state,9,1,0.6066664614034374,0.0078125,0.1953125
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",ML only,9,8,-0.7785721834954833,0.01171875,0.26953125
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal","Hybrid EKF, conformal weight",9,6,-0.17028149774783063,0.0546875,1.0
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight","Hybrid EKF, constant weight",9,1,0.3232906061731269,0.01171875,0.26953125
+TRISE,S3 combined + noise,CC+ML KF (conformal),ML only,9,7,-0.5182211897192337,0.25,1.0
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",CC+ML KF (conformal),9,9,-0.5382618923106417,0.00390625,0.109375

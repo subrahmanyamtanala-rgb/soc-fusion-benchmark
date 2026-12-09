@@ -1,0 +1,367 @@
+\section{Results}\label{sec:results}
+
+Unless stated otherwise, every number below is the mean over three seeds of an RMSE pooled over all 1\,Hz samples of a protocol's test recordings, in percentage points (pp) of SoC. Square brackets give the 95\,\% cluster-bootstrap confidence interval (CI) over recordings, and $\pm$ gives the standard deviation over seeds. Paired comparisons use the Wilcoxon signed-rank test on per-recording RMSE (Section~\ref{sec:data}). All result tables are written by the accompanying scripts.
+
+\subsection{Feature ranking and regressor selection}\label{sec:res-sel}
+
+Fig.~\ref{fig:selection}a shows the ranks given by the five rankers in the Protocol-A fold. The consensus places voltage averages and online-ECM quantities at the top: the first eight are the 300\,s and 60\,s mean voltage, temperature, the IR-compensated voltage, the RLS open-circuit voltage, the voltage itself, the RLS polarisation resistance and the 300\,s minimum voltage. The rankers disagree strongly in the lower half.
+
+Nested, training-only selection (Fig.~\ref{fig:selection}b) gives a clear result. For gradient boosting the leave-profile-out CV RMSE hardly changes with the subset (8.32, 7.98 and 8.35\,\% for 8, 15 and 31 features). For the MLP it falls from 8.19 to 5.47 to 3.60\,\%. The MLP on all 31 features was selected in the Protocol-A fold and in all five Protocol-B folds. Only in the Protocol-C fold, whose training set holds all 45 recordings, was the MLP on the top-8 subset selected (CV RMSE 1.61\,\%). Pruning to a consensus subset, the step that Ref.~\cite{Parmar2027} found helpful on constant-current data, therefore did not help on drive cycles.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_selection.pdf}
+\caption{(a) Ranks of the 31 features given by five rankers on the Protocol-A training recordings, ordered by their mean (consensus) rank. Label colour gives the domain; white lines mark the top 8 and top 15. (b) Leave-profile-out CV RMSE on the training recordings for gradient boosting and the MLP on nested subsets of the consensus order. This is the training-side criterion used for selection; held-out results are in Table~\ref{tab:regressors}.}
+\label{fig:selection}
+\end{figure*}
+
+Table~\ref{tab:regressors} confirms on the held-out Protocol-A test cycles that the training-only choice was right. All regressors were trained on every fourth sample, the stride used everywhere in the study. The MLP on 31 features reaches $1.23\pm0.15$\,\%, and every learner does better on 15 or 31 features than on the top 8. On the top-8 subset gradient boosting, random forest and the MLP all give 3.8--3.9\,\%, so the subset, not the learner, limits accuracy there.
+
+\begin{table}[t]
+\caption{Held-out accuracy of the regressors alone, Protocol A (20 test recordings, 240\,187 samples, nominal sensors). Mean $\pm$ s.d.\ over three seeds; ridge regression is deterministic. $R^2$ is the sample-weighted mean of the per-recording values.}
+\label{tab:regressors}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{RMSE (\%) for the consensus top-$k$} \\
+\cmidrule(l){2-4}
+Regressor & $k=8$ & $k=15$ & $k=31$ ($R^2$) \\
+\midrule
+Ridge regression & 9.33 & 6.30 & 5.60 (0.937) \\
+Random forest & 3.84$\pm$0.05 & 3.42$\pm$0.01 & 3.18$\pm$0.06 (0.979) \\
+Gradient boosting & 3.93$\pm$0.03 & 2.50$\pm$0.04 & 2.53$\pm$0.04 (0.986) \\
+MLP (64--64--32) & 3.93$\pm$0.22 & 1.81$\pm$0.21 & 1.23$\pm$0.15 (0.997) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Label leakage and feature domains}\label{sec:leak}
+
+Fig.~\ref{fig:leakage}a adds elapsed time and accumulated charge since the start of the test to the 31 features and retrains the same MLP. Under nominal sensors the two models are indistinguishable ($1.21\pm0.22$ against $1.22\pm0.06$\,\%). A current-sensor offset, which enters every current-based feature and the accumulated charge, separates them. With $+0.1$\,A the leaky model reaches $6.29\pm1.07$\,\% and the leakage-free model $1.72\pm0.12$\,\%; with $-0.1$\,A the values are $6.51\pm0.26$ and $2.63\pm1.16$\,\%. The leaky model has largely learned Coulomb counting and inherits its drift. A benchmark run only under nominal sensors cannot reveal this.
+
+Fig.~\ref{fig:leakage}b trains the MLP on each feature domain and on combinations. Time-domain features alone give $1.08\pm0.03$\,\% and time plus frequency $1.03\pm0.05$\,\%; adding the physics group to the time group raises the error to $1.33\pm0.06$\,\%, and all 31 features give $1.22\pm0.06$\,\%. Physics features alone give 6.42\,\% and frequency features alone 18.95\,\%. For this cell and protocol, the moving voltage averages therefore carry most of the information. The ECM features rank high in Fig.~\ref{fig:selection}a because they correlate with those averages, but they add nothing beyond them on unseen cycles. The pool used in the fusion experiments is the one chosen by the training-only selection (all 31 features), not the best held-out ablation variant, which would be a test-set choice.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_leakage.pdf}
+\caption{Protocol A, MLP, three seeds (bars: mean; ticks: individual seeds). (a) RMSE with and without features that hold elapsed time and charge drawn since the start of the test, under a current offset of $-0.1$, 0 and $+0.1$\,A. (b) RMSE of the MLP trained on each feature domain or combination (log scale).}
+\label{fig:leakage}
+\end{figure*}
+
+\subsection{Coverage of the conformal intervals}\label{sec:cov}
+
+Fig.~\ref{fig:coverage} reports, for nominal sensors, the share of test samples whose reference SoC lies inside the interval of Eq.~\eqref{eq:interval}. With calibration split by recording, the intervals on unseen cycle recordings (Protocol A) are conservative: coverage is 96.3--98.1\,\% per temperature and 97.2\,\% pooled, for a 90\,\% target. The half-widths are input-dependent and grow from 1.9\,pp at 25\,\textdegree C to 6.3\,pp at $-20$\,\textdegree C.
+
+At an unseen temperature (Protocol B) pooled coverage is 90.3\,\%, but it varies by fold: 85.8\,\% at $-20$, 100\,\% at $-10$ (with very wide intervals, 15.3\,pp on average), 93.4\,\% at 0, 87.4\,\% at 10 and 86.5\,\% at 25\,\textdegree C. On the aged, temperature-drifting cell (Protocol C) coverage collapses: 33.3\,\% for the cycles that start at $-20$\,\textdegree C and 7.5\,\% for those that start at 10\,\textdegree C (18.9\,\% pooled). The half-widths there (3.4 and 1.8\,pp) are no wider than on unseen fresh-cell cycles, so the difficulty model does not recognise ageing as a new regime. Intervals calibrated on fresh-cell data therefore describe the uncertainty of the learned SoC only within the conditions they were calibrated on.
+
+\paragraph{Validity of the calibration.} The construction above is a heuristic, not a split-conformal procedure with a finite-sample guarantee. The final regressor is trained on all training recordings, whereas the calibration residuals come from out-of-fold models trained on subsets. The calibration and test residuals are therefore not exchangeable even before serial dependence is considered. To test whether this matters, we also built a proper split-conformal interval with an independent, group-held-out calibration set. In every fold, alternate groups of the training recordings (profiles in Protocols A and C, temperatures in B) were set aside. The regressor was trained on the remaining groups only. The difficulty model and the quantile were fitted on the residuals of that regressor on two disjoint halves of the held-out recordings. Table~\ref{tab:confval} compares the two constructions per sample and per recording, under nominal sensors and under S3 (three seeds). On unseen cycle recordings the proper split reaches its target almost exactly under nominal sensors: 91.9\,\% pooled, a median of 90.7\,\% per recording, and 15\,\% of recordings below 80\,\%. The out-of-fold construction is conservative there (97.2\,\%). The proper split pays twice for this. Its regressor, trained on half the groups, is less accurate (1.80 against 1.21\,\% RMSE). And with only two of four training temperatures for calibration it fails under temperature shift (59.2\,\% in Protocol B), where the out-of-fold construction holds 90.3\,\%. Under S3 every construction loses coverage, because the sensor faults shift the regressor's inputs: 65.8 and 80.0\,\% on unseen cycle recordings, with 67 and 48\,\% of recordings below 80\,\%. Neither construction covers the aged cell (26.2 and 18.9\,\%). None of these numbers is a guarantee: with 9--25 calibration recordings and strong serial dependence within each, the effective calibration sample is small. Per-recording coverage and width for every fold, seed and scenario are in the supplementary files.
+
+\begin{table}[t]
+\caption{Coverage of 90\,\% intervals (three seeds): pooled over samples, median over recordings, share of recordings below 80\,\%, and mean half-width (pp). OOF: the construction of Section~\ref{sec:conf}. Split: independent group-held-out calibration set.}
+\label{tab:confval}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Pooled} & \multicolumn{2}{c}{Rec.\ median} & \multicolumn{2}{c}{Rec.\ $<$80\,\%} & \multicolumn{2}{c}{Half-width} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Prot. & Sc. & OOF & Split & OOF & Split & OOF & Split & OOF & Split \\
+\midrule
+A & S0 & 0.972 & 0.919 & 0.983 & 0.907 & 0.02 & 0.15 & 4.5 & 3.2 \\
+A & S3 & 0.800 & 0.658 & 0.831 & 0.617 & 0.48 & 0.67 & 4.6 & 3.3 \\
+B & S0 & 0.903 & 0.592 & 0.952 & 0.665 & 0.16 & 0.84 & 6.6 & 3.8 \\
+B & S3 & 0.824 & 0.571 & 0.912 & 0.615 & 0.30 & 0.81 & 5.7 & 4.2 \\
+C & S0 & 0.189 & 0.262 & 0.146 & 0.233 & 1.00 & 0.93 & 2.5 & 2.9 \\
+C & S3 & 0.040 & 0.110 & 0.012 & 0.110 & 1.00 & 1.00 & 2.3 & 2.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_coverage.pdf}
+\caption{(a) Empirical coverage of the 90\,\% normalised conformal intervals and (b) their mean half-width, per test temperature, nominal sensors, mean over three seeds (error bars: s.d.\ over seeds). Coverage is the share of 1\,Hz test samples whose reference SoC lies inside the interval. For Protocol C the x-axis gives the starting chamber temperature.}
+\label{fig:coverage}
+\end{figure*}
+
+\subsection{Fusion under sensor faults on unseen cycle recordings}\label{sec:res-fusion}
+
+Table~\ref{tab:loco} gives the Protocol-A results, and Fig.~\ref{fig:traces} shows one recording under S3. Across seeds, tuning selected $\kappa\in\{0.5,2\}$ for the conformal weight, $\kappa\in\{2,4\}$ for the constant weight, and $r_V$ scaled by 0.25 for both voltage-only EKFs.
+
+\begin{table*}[t]
+\caption{Protocol A (unseen cycle recordings; 20 recordings, 240\,187 samples). RMSE: mean $\pm$ s.d.\ over three seeds, with the 95\,\% cluster-bootstrap CI for S0 and S3. P95 and Max: 95th percentile and maximum of the absolute error under S3 (Max is the mean over seeds of the largest error on any recording). S0: nominal; S1: $-20$\,pp initial error; S2: $+0.1$\,A current offset; S3: S1 + S2 + noise. CP-MHE: seed 0 only. Bold: lowest RMSE among estimators that do not need a correct initial state and an offset-free sensor; differences within a CI are not significant.}
+\label{tab:loco}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{RMSE (pp)} & \multicolumn{2}{c}{S3 tail (pp)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Estimator & S0 & S1 & S2 & S3 & P95 & Max \\
+\midrule
+Coulomb counting & 0.04 & 19.80 & 8.51 & 13.84 & 19.29 & 20.0 \\
+ECM-EKF (tuned) & 0.94 [0.70, 1.14] & 0.92 & 2.40 & 2.39 [1.68, 2.90] & 3.38 & 7.5 \\
+ECM-EKF + offset state (tuned) & 1.24 [0.95, 1.51] & 1.23 & 1.24 & 1.24 [0.95, 1.51] & 2.24 & 9.3 \\
+MLP regressor only & 1.21$\pm$0.14 [0.99, 1.46] & 1.21 & 1.82$\pm$0.30 & 1.79$\pm$0.11 [1.52, 2.07] & 3.31 & 15.0 \\
+CC + MLP KF (conformal) & 0.78$\pm$0.07 [0.64, 0.93] & 0.78 & 1.63$\pm$0.36 & 1.77$\pm$0.17 [1.44, 2.15] & 2.96 & 9.8 \\
+Hybrid EKF, constant weight & 0.95$\pm$0.07 [0.74, 1.18] & 0.95 & \textbf{0.96}$\pm$0.04 & \textbf{1.05}$\pm$0.00 [0.84, 1.29] & \textbf{1.88} & 8.5 \\
+Hybrid EKF, conformal weight & 0.83$\pm$0.06 [0.66, 1.04] & 0.83 & 1.03$\pm$0.09 & 1.18$\pm$0.10 [0.97, 1.42] & 2.09 & 8.0 \\
+Hybrid EKF, adaptive (label-free) & 0.78$\pm$0.05 [0.63, 0.92] & 0.80 & 0.98$\pm$0.09 & 1.14$\pm$0.08 [0.95, 1.38] & 2.05 & \textbf{6.6} \\
+CP-MHE (conformal weight) & \textbf{0.76} [0.59, 0.94] & \textbf{0.76} & 1.14 & 1.29 [1.09, 1.52] & 2.26 & 7.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Five observations follow from Table~\ref{tab:loco} and the paired tests.
+\begin{enumerate}
+  \item Coulomb counting is exact under nominal sensors, because the reference is itself a Coulomb count, but it is unusable with a wrong initial state (19.8\,\%) or a current offset (8.5\,\%).
+  \item With tuned noise settings the voltage-only ECM-EKF is a strong baseline under nominal sensors (0.94\,\%) and corrects the initial error, but not the offset (2.40\,\% under S2). The offset state removes this sensitivity (1.24\,\% in every scenario) at a cost in S0.
+  \item The MLP alone needs no initial state, but the offset enters its current-based features (1.21 to 1.82\,\%), and it has the largest worst-case error of the learned estimators (15.0\,pp under S3).
+  \item All hybrid EKFs stay between 0.78 and 1.18\,\% in every scenario. Under S3 the adaptive hybrid beats the MLP alone on all 20 recordings ($p<10^{-4}$). Against the two EKFs the per-recording differences are not significant (adaptive better on 11 of 20 recordings against the ECM-EKF, $p=0.41$; 9 of 20 against the offset-state EKF, $p=0.73$). The pooled advantage over the ECM-EKF (1.14 against 2.39\,\%) is therefore carried by a minority of recordings.
+  \item The conformal weight does \emph{not} beat a constant weight here. The two tie in S0 ($p=0.16$), and the constant weight is better under S2 and S3 (median per-recording difference $+0.09$ and $+0.20$\,pp; $p=0.036$ and $0.004$). Adaptive weighting improves on the conformal weight only marginally (median $-0.008$\,pp under S3, $p=0.015$), but it has the smallest worst-case error under S3 (6.6\,pp). CP-MHE is slightly better than the hybrid EKF under nominal sensors ($-0.06$\,pp, $p=0.044$) and slightly worse under S3 ($+0.08$\,pp, $p=0.001$).
+\end{enumerate}
+Fig.~\ref{fig:traces}c shows the offset estimate of the two hybrids. During the 2\,h rest that opens this recording the estimate swings to about $-0.55$\,A, and it settles near the true 0.1\,A once the discharge begins. Across the 20 recordings and three seeds under S2 the median final estimate of the conformal hybrid is 0.107\,A (interquartile range 0.088--0.128\,A).
+
+\paragraph{Practical identifiability of the offset.} The offset enters the state equation only through the integrated current, so it is observable only through the difference between Coulomb-counted SoC and the SoC implied by the voltage and the pseudo-measurement. On the 20 recordings under S2 (seed 0), the filter's posterior standard deviation of $b$ fell from 0.1\,A to about 1.4\,mA during the initial 2\,h rests. On recordings without a rest it was 13--24\,mA after 600\,s of load, and 0.7--4.2\,mA at the end of every recording. During a rest, however, the posterior is overconfident. In Fig.~\ref{fig:traces}c the estimate swings to $-0.55$\,A while its posterior standard deviation is a few milliamperes. A residual between the relaxing voltage and the OCV model is then explained as an offset. The offset is therefore identifiable in practice only after a few hundred seconds of load, and the posterior covariance during long rests should not be taken at face value. Freezing the offset state while $|I|$ is below a threshold is a simple remedy that we did not test.
+
+\paragraph{Discharge-only and recording-weighted metrics.} Interpolated rest samples make up 27.8\,\% of the Protocol-A test samples, 18.6\,\% in Protocol B and 0.1\,\% in Protocol C. Every estimator is nearly exact there (RMSE 0.04--0.3\,pp), and these samples are not independent measurements. Sample-weighted RMSE therefore understates the error during operation. Table~\ref{tab:regions} gives, over three seeds, two metrics that avoid this: the RMSE over measured discharge samples only, and the recording-weighted RMSE (the mean of per-recording RMSEs, which weights a short recording like a long one). Both raise the errors, but no ranking discussed in this section changes. On unseen cycle recordings under S3, the discharge-only RMSE is 1.15\,\% for the constant-weight hybrid, 1.31\,\% for the adaptive hybrid, 1.37\,\% for the offset-state EKF and 2.06\,\% for the MLP alone. Measured rests are harder for every estimator than discharge (S3: 1.8--2.6\,\% on unseen cycle recordings), possibly because the relaxing voltage during a rest departs from the OCV model fitted on drive data. Regenerative braking is no harder than discharge (0.8--1.0\,\% for the hybrids). Per-region tables for every seed and scenario are in the supplementary files.
+
+\begin{table*}[t]
+\caption{RMSE (pp) over measured discharge samples only ($I<-0.05$\,A; 55\,\%, 62\,\% and 76\,\% of the test samples in Protocols A, B and C), and recording-weighted RMSE (mean of per-recording RMSEs). Mean over three seeds; s.d.\ over seeds is at most 0.15 in A, 0.44 in B and 0.33 in C, and zero for the deterministic EKFs.}
+\label{tab:regions}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{\hskip 12pt}cccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Discharge only} & \multicolumn{6}{c}{Recording-weighted} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+ & \multicolumn{2}{c}{A} & \multicolumn{2}{c}{B} & \multicolumn{2}{c}{C} & \multicolumn{2}{c}{A} & \multicolumn{2}{c}{B} & \multicolumn{2}{c}{C} \\
+Estimator & S0 & S3 & S0 & S3 & S0 & S3 & S0 & S3 & S0 & S3 & S0 & S3 \\
+\midrule
+ECM-EKF & 1.04 & 2.79 & 5.62 & 5.93 & 4.30 & 4.45 & 0.86 & 1.67 & 4.44 & 4.72 & 4.66 & 4.81 \\
+EKF + offset & 1.37 & 1.37 & 4.61 & 6.25 & 3.98 & 4.25 & 1.20 & 1.19 & 3.94 & 4.71 & 4.36 & 4.59 \\
+MLP only & 1.39 & 2.06 & 2.88 & 3.02 & 4.89 & 6.00 & 1.24 & 1.87 & 2.32 & 2.54 & 4.99 & 6.15 \\
+CC + MLP KF & 0.88 & 2.03 & 2.09 & 2.83 & 4.43 & 5.66 & 0.79 & 1.82 & 1.64 & 2.30 & 4.62 & 5.93 \\
+Hybrid, constant & 1.03 & 1.15 & 4.37 & 5.83 & 4.22 & 5.03 & 0.95 & 1.07 & 3.76 & 4.43 & 4.50 & 5.36 \\
+Hybrid, conformal & 0.91 & 1.34 & 3.84 & 4.73 & 4.34 & 5.35 & 0.85 & 1.27 & 3.21 & 3.52 & 4.59 & 5.65 \\
+Hybrid, adaptive & 0.87 & 1.31 & 3.61 & 4.17 & 4.11 & 5.07 & 0.78 & 1.23 & 2.81 & 2.91 & 4.40 & 5.38 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Correlated measurement errors.} Both measurement channels of the hybrid are computed from the same sensors, so their errors can be correlated, while the filter treats them as independent (diagonal $R$, sequential updates). We measured the correlation between the regressor error and the ECM voltage residual, computed with the reference SoC. On the training recordings, with out-of-fold regressor outputs, it was small: $\rho=0.07$ in Protocol A, 0.22--0.28 in the five Protocol-B folds and 0.10 in Protocol C. On individual test recordings it varied widely in sign and size (median $-0.005$, $-0.035$ and $0.20$ per protocol; range $-0.53$ to $0.88$). We then replaced the two scalar updates by one joint update with a non-diagonal covariance, $R_{12}=\rho\sqrt{r_V}\,\sigma_k$, using $\rho$ from the training recordings (seed 0). The result was unchanged in Protocol A (0.765 against 0.764\,\% in S0; $p=0.41$) and in Protocol C, and slightly worse in Protocol B (3.66 to 3.75\,\% in S0 and 4.51 to 4.67\,\% in S3, worse on 45 and 43 of 45 recordings). The training-set correlation does not carry over to the test recordings, so modelling it does not help. The independence assumption is therefore an approximation that we keep and state. Tuning $\kappa$ rescales the pseudo-measurement variance; it does not remove the correlation. A diagonal $R$ overstates the information in the two measurements when their errors are positively correlated and understates it when they are negatively correlated. To bound the consequence, we fixed $\rho$ at $-0.6$, $-0.3$, 0, 0.3 and 0.6 (seed 0, supplementary \texttt{side\_rho\_sweep.csv}). On unseen cycle recordings and on the aged cell the RMSE changed by at most 0.08\,pp across this range. At unseen temperatures it rose from 3.60 to 3.98\,\% (S0) and from 4.32 to 5.13\,\% (S3) as $\rho$ went from $-0.6$ to $+0.6$. Assuming a positive correlation there makes the filter trust the voltage more, which hurts because the extrapolated ECM is the faulty channel. Because no single $\rho$ describes the test recordings, a robust treatment would estimate the cross-covariance online. We leave this as future work.
+
+\paragraph{Overlap between training and test cycles.} Cycles~1--4 are random mixes of US06, HWFET, UDDS, LA92 and the NN cycle~\cite{Kollmeyer2018data}, so the Protocol-A training set contains stretches of the held-out cycles. We measured this directly. A training sample counts as overlapping when it lies in a 120\,s window whose current profile matches a 120\,s stretch of a held-out cycle at the same temperature to within 10\,\% RMS. By this test, 69.9\,\% of the training samples overlap. As a control, the four test cycles share no such windows with each other. The NN cycle matches UDDS in 32.5\,\% of its windows and US06 in 5.0\,\%. Retraining the MLP without the overlapping samples raised its Protocol-A RMSE from $1.21\pm0.14$ to $2.85\pm0.11$\,\% (three seeds). Removing the same share of training data as random 120\,s blocks raised it only to $2.17\pm0.10$\,\%. About 0.7\,pp of the regressor's accuracy on unseen cycles therefore comes from having seen the same current segments in training. Protocol A thus tests generalisation to unseen \emph{sequences} of familiar driving segments, not to unseen driving. The voltage-only filters do not depend on this, so the comparison between the regressor and the physics channel in Protocol A is tilted towards the regressor. Protocols B and C are free of this tilt.
+
+\paragraph{Protocol A$^\ast$: no shared segments.} To measure how far the fusion results depend on this overlap, we reran the complete Protocol-A pipeline without the overlapping samples (three seeds). The regressor, its out-of-fold residuals, the conformal calibration and the ECM fit used only the 30.1\,\% of training samples that share no 120\,s segment with a test cycle. The tuning used the training recordings as before. Table~\ref{tab:strict} gives the results. The MLP alone degrades from 1.21 to 2.85\,\% (S0), and the voltage-only EKFs also lose accuracy (2.41 and 1.99\,\%), because their ECM is fitted on less data. The hybrid filters degrade least, and their advantage widens. The adaptive hybrid reaches 1.02\,\% (S0) and 1.38\,\% (S3). It beats the offset-state EKF on 17 of 20 recordings in S0 ($p<10^{-4}$) and on 14 of 20 in S3 ($p=0.024$), and the MLP alone on all 20 in both. Here the conformal weight also improves on the constant weight in S0 (14 of 20, $p=0.036$; 1.19 against 1.44\,\%), but not in S3 ($p=0.62$). The adaptive weight improves on the conformal weight in both (16 and 17 of 20; $p\le0.001$). Without shared segments, then, the fusion carries more of the accuracy, not less. The ranking of the fusion variants holds, and the regressor alone is no longer competitive. Part of the hybrid's lead over the voltage-only EKFs here comes from the reduced ECM fit. We therefore repeated Protocol A$^\ast$ with the ECM fitted on all training samples and the overlap removed from the regressor side only (Protocol A$^\ast$-E, three seeds), the design used for the second cell (Section~\ref{sec:res-lg}). The voltage-only EKFs then equal those of Protocol A (0.94 and 1.24\,\% in S0). The hybrids improved to 0.94--1.05\,\% (S0) and 0.99--1.05\,\% (S3), and the adaptive hybrid still beat the offset-state EKF on 16 of 20 recordings in S0 ($p=0.0004$) and 15 of 20 in S3 ($p=0.004$); the conformal and constant hybrids did so on 14--16 of 20 ($p\le0.015$). The MLP alone stayed at 2.85\,\% (S0) and 3.20\,\% (S3). On the Panasonic cell, then, the advantage of fusion without overlap does not depend on how the ECM was fitted (supplementary \texttt{rev5\_rmse.csv}).
+
+\begin{table}[t]
+\caption{Protocol A$^\ast$ (no training samples share a 120\,s current segment with a test cycle): RMSE (pp), mean $\pm$ s.d.\ over three seeds, sample-weighted; last column: S3, measured discharge samples only.}
+\label{tab:strict}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Estimator & S0 & S1 & S2 & S3 & S3 disch. \\
+\midrule
+Coulomb counting & 0.04 & 19.80 & 8.51 & 13.84 & 12.54 \\
+ECM-EKF & 2.41 & 2.41 & 2.53 & 2.52 & 2.97 \\
+EKF + offset & 1.99 & 1.98 & 2.01 & 1.99 & 2.34 \\
+MLP only & 2.85$\pm$0.11 & 2.85 & 3.73$\pm$1.08 & 3.20$\pm$0.28 & 3.72 \\
+CC + MLP KF & 1.78$\pm$0.16 & 1.80 & 3.49$\pm$2.29 & 2.33$\pm$0.15 & 2.60 \\
+Hybrid, constant & 1.44$\pm$0.07 & 1.43 & 1.65$\pm$0.07 & 1.68$\pm$0.07 & 1.96 \\
+Hybrid, conformal & 1.19$\pm$0.05 & 1.19 & 1.46$\pm$0.05 & 1.54$\pm$0.08 & 1.80 \\
+Hybrid, adaptive & 1.02$\pm$0.05 & 1.01 & 1.29$\pm$0.09 & 1.38$\pm$0.05 & 1.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_traces.pdf}
+\caption{Protocol A, seed 0, UDDS at $-10$\,\textdegree C, scenario S3 ($-20$\,pp initial error, $+0.1$\,A current offset, 5\,mV/50\,mA noise). The recording begins with a 2\,h rest at full charge. (a) Reference SoC and estimates; the shaded band is the MLP output $\pm$ its conformal half-width under nominal sensors. (b) Estimation error. (c) Current-offset estimates of the two hybrid EKFs.}
+\label{fig:traces}
+\end{figure*}
+
+\paragraph{Fault-size sweep.} Fig.~\ref{fig:sweep} varies one fault at a time on Protocol A (seed 0). For current offsets between $\pm0.05$ and $\pm0.5$\,A, Coulomb counting grows linearly to 31--34\,\% and the voltage-only ECM-EKF to 9.3--11.8\,\%. The offset-state EKF is flat at 1.24\,\%. The hybrids grow slowly: the constant-weight hybrid from 0.89 to 2.09\,\%, the adaptive hybrid from 0.83 to 3.89\,\%. At $\pm0.5$\,A, therefore, the offset-state EKF is the most accurate estimator. The offset then distorts the MLP features (5.3--5.4\,\% for the MLP alone), and the hybrids, which trust that pseudo-measurement, follow it partly. For initial errors of $-10$ to $-40$\,pp every filter is flat, with one exception: on the US06 recording at $-20$\,\textdegree C, a $-10$\,pp start made the voltage-only EKFs converge to a wrong SoC (46.9\,\% RMSE on that recording), which raises their pooled error to 5.0 and 4.5\,\%. The hybrids, anchored by the learned SoC, did not show this (0.73--0.89\,\%). A voltage-sensor offset of $\pm10$ or $\pm20$\,mV affects every estimator that uses voltage, including the MLP through its features. At $\pm20$\,mV the RMSEs are 1.4--2.2\,\%, with no estimator clearly ahead, while Coulomb counting is unaffected.
+
+\paragraph{Further sensor faults.} Three more faults were applied alone on Protocol A (seed 0; supplementary \texttt{rev3\_extra\_faults.csv}). A current gain error of $\pm2$\,\% made Coulomb counting drift to 0.8\,\% and changed every filter by less than 0.05\,pp. A voltage gain error of $\pm0.5$\,\% (about $\pm18$\,mV at 3.6\,V) raised every voltage-based estimator to 1.35--2.06\,\%, including the MLP through its features (2.0\,\%), much as the voltage offsets of Fig.~\ref{fig:sweep}c did. A temperature-sensor offset of $\pm5$\,K affected all estimators that use temperature: the MLP (3.35--3.78\,\%), the ECM table (ECM-EKF 1.78--2.66\,\%) and the hybrids (2.50--2.92\,\%). None of the filters has a state that can absorb a temperature or voltage-gain error, so these faults pass straight into the estimate. The offset state protects only against what it models.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sweep.pdf}
+\caption{Fault-size sweep, Protocol A (20 recordings, seed 0; log scale). Each fault is applied alone: (a) constant current-sensor offset, (b) initial SoC error (only negative errors are possible because every test starts at full charge), (c) constant voltage-sensor offset. All estimators use the noise settings tuned on training data for the main study.}
+\label{fig:sweep}
+\end{figure*}
+
+\paragraph{Sensitivity to ECM parameter errors.} We perturbed the ECM table used by the filters on Protocol A (seed 0): $R_0$ and $R_1$ scaled by 0.8 and 1.2, and the OCV curve shifted by $\pm10$\,mV. The voltage-only EKF was the most sensitive (S3: 1.85--2.99\,\% against 2.39\,\% nominal), followed by the offset-state EKF (1.28--1.62 against 1.24\,\%). The two hybrids moved within 1.13--1.44\,\% (nominal 1.24--1.29\,\%). The learned anchor thus also buffers moderate errors in the physics model (supplementary \texttt{side\_ecm\_sensitivity.csv}).
+
+\paragraph{Stronger physics and learning baselines.} Table~\ref{tab:baselines} adds two baselines. The first is the standard route to an ECM: the same 1RC model form fitted, per temperature, on the five-pulse HPPC tests of the data set instead of on drive cycles, then tuned on the same grid and objective. On the Protocol-A test cycles its voltage error is larger (68 against 57\,mV RMS with the reference SoC), and both EKFs built on it are worse (3.1 and 3.7\,\%) than those built on the drive-cycle fit (0.9--2.4 and 1.2\,\%). The pulse file holds only the pulses and short rests, so its OCV points are not fully relaxed. The drive-cycle table used in the main study is therefore the stronger physics baseline on this data, not the weaker one. The second baseline is a recurrent network: a one-layer GRU with 32 units on the raw voltage, current and temperature, trained on random 600\,s windows of the training recordings and run causally over each whole test recording. With our first training budget it reached $2.18\pm0.20$\,\% under nominal sensors and $2.49\pm0.18$\,\% under S3. A larger budget followed: two layers of 64 units, 900\,s windows of which a quarter start at the beginning of a recording, and 40 epochs (seed 0). This brought the GRU to 1.76\,\% (S0) and 2.76\,\% (S3), and an LSTM of the same size to 1.56 and 1.97\,\%. Both remain worse than the feature-based MLP (1.21 and 1.79\,\%). Both still had a largest error of 70--75\,pp on every test recording, nearly identical across recordings. This points to a start-up transient of the hidden state, which we did not investigate further. Recurrent networks tuned more heavily have reported about 1\,\% RMSE on this data set~\cite{Chemali2018,Vidal2022}, so we read the GRU as an indicative baseline, not as a ceiling.
+
+\begin{table}[t]
+\caption{Additional baselines on Protocol A (20 recordings). ECM-EKFs: deterministic; GRU: mean $\pm$ s.d.\ over three seeds. The GRU has no initial state, so S1 does not apply.}
+\label{tab:baselines}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{4}{c}{RMSE (pp)} \\
+\cmidrule(l){2-5}
+Estimator & S0 & S1 & S2 & S3 \\
+\midrule
+ECM-EKF, drive-cycle ECM (main study) & 0.94 & 0.92 & 2.40 & 2.39 \\
+ECM-EKF, HPPC-parameterised ECM & 3.11 & 3.10 & 3.11 & 3.10 \\
+EKF + offset, drive-cycle ECM (main) & 1.24 & 1.23 & 1.24 & 1.24 \\
+EKF + offset, HPPC-parameterised ECM & 3.74 & 3.73 & 3.74 & 3.73 \\
+GRU (32 units) on $V,I,T$ & 2.18$\pm$0.20 & -- & 2.49$\pm$0.18 & 2.49$\pm$0.18 \\
+GRU (2$\times$64, larger budget, seed 0) & 1.76 & -- & 2.76 & 2.76 \\
+LSTM (2$\times$64, larger budget, seed 0) & 1.56 & -- & 1.96 & 1.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unseen temperature and an aged cell}\label{sec:res-shift}
+
+Fig.~\ref{fig:heatmap} extends the comparison to Protocols B and C, Table~\ref{tab:shift} gives the key values with CIs, and Fig.~\ref{fig:temps3} resolves scenario S3 by temperature. The ranking of the estimators changes with the kind of shift.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_rmse_heatmap.pdf}
+\caption{Pooled RMSE (pp, mean of three seeds) of every estimator under the four sensor scenarios for the three protocols. Protocol A: 20 recordings; Protocol B: 45 recordings in five folds; Protocol C: 9 recordings. CP-MHE (seed 0) is omitted; its values are in the supplementary tables.}
+\label{fig:heatmap}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Protocols B (45 recordings) and C (9 recordings): pooled RMSE in pp, mean over three seeds, with 95\,\% cluster-bootstrap CI.}
+\label{tab:shift}
+\centering\small
+\setlength{\tabcolsep}{2pt}\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{B: unseen temperature} & \multicolumn{2}{c}{C: aged cell, drifting $T$} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Estimator & S0 & S3 & S0 & S3 \\
+\midrule
+ECM-EKF & 5.12 [3.91, 6.40] & 5.36 [4.13, 6.63] & 4.49 [3.88, 5.46] & 4.63 [4.06, 5.52] \\
+EKF + offset & 4.29 [3.47, 5.09] & 5.64 [3.84, 7.58] & \textbf{4.18} [3.58, 5.21] & \textbf{4.40} [3.73, 5.42] \\
+MLP only & 2.56 [2.08, 3.08] & 2.70 [2.18, 3.23] & 4.87 [4.48, 5.43] & 5.98 [5.58, 6.57] \\
+CC + MLP KF & \textbf{1.87} [1.55, 2.25] & \textbf{2.52} [2.06, 3.02] & 4.52 [3.87, 5.42] & 5.73 [5.10, 6.63] \\
+Hybrid, constant & 4.08 [3.28, 4.89] & 5.27 [3.54, 6.97] & 4.35 [3.78, 5.20] & 5.15 [4.59, 6.00] \\
+Hybrid, conformal & 3.62 [2.76, 4.49] & 4.32 [2.87, 5.70] & 4.47 [3.87, 5.27] & 5.45 [4.90, 6.28] \\
+Hybrid, adaptive & 3.35 [2.33, 4.56] & 3.76 [2.24, 5.21] & 4.26 [3.62, 5.25] & 5.19 [4.52, 6.08] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_temp_s3.pdf}
+\caption{RMSE under scenario S3, pooled per ambient temperature, mean of three seeds (log scale). In (b) the temperature on the axis is the one held out of training. In (c) it is the starting chamber temperature of the Trise recordings.}
+\label{fig:temps3}
+\end{figure*}
+
+\paragraph{Unseen temperature (Protocol B).} Here the estimators that use the ECM lose most. When a temperature is missing from the ECM table, its parameters are interpolated from the neighbouring temperatures, or held at the nearest one at the ends of the table, and the voltage model becomes wrong. The voltage-only EKFs reach 4.3--5.6\,\%, against 2.56--2.70\,\% for the MLP alone and 1.87--2.52\,\% for the CC + MLP filter, which uses no voltage model; the CC + MLP filter beats the MLP alone on 43 of 45 recordings in S0 ($p<10^{-4}$). The effect is largest at the extrapolating $-20$\,\textdegree C fold (Fig.~\ref{fig:temps3}b; 10.7\,\% for the ECM-EKF under S3, 4.78\,\% for CC + MLP).
+
+This is the setting in which the weighting of the pseudo-measurement matters. The conformal weight beats the constant weight on 42 of 45 recordings in both S0 and S3 ($p<10^{-4}$; pooled 3.62 against 4.08\,\% and 4.32 against 5.27\,\%). The label-free adaptive weighting improves on the conformal weight again, on 36 of 45 recordings in S0 ($p=2\times10^{-4}$) and 37 of 45 in S3 ($p<10^{-4}$), reaching 3.35 and 3.76\,\%. The mechanism is visible in its inflation factors (supplementary \texttt{adaptive\_inflation\_by\_run.csv}). Averaged over the test samples, the voltage-channel variance was inflated by 6.6--8.4 in the $-20$ and 0\,\textdegree C folds, by 1.5--1.7 in the $-10$ and 25\,\textdegree C folds and by 1.06 in the 10\,\textdegree C fold, in every seed. The pseudo-measurement variance stayed at 1.00--1.11, apart from one seed at 25\,\textdegree C (1.2--1.3). The filter thus found, without labels, that the voltage channel was inconsistent with its predictions, most strongly where the ECM table had to be extrapolated or bridged a wide gap. It still does not beat the MLP alone per recording (24 of 45 in S0, $p=0.91$), because a down-weighted ECM still pulls the estimate at the cold fold.
+
+\paragraph{Aged cell with temperature drift (Protocol C).} Here no estimator is clearly best (Table~\ref{tab:shift}; all CIs overlap). By pooled RMSE the voltage-only EKF with offset state leads (4.18\,\% in S0, 4.40\,\% in S3), and under S3 it beats the adaptive hybrid on 8 of 9 recordings ($p=0.008$). Here the adaptive filter did \emph{not} reliably identify a faulty channel. With the weight $\kappa=1$ chosen in two of the three seeds, both channels stayed nearly uninflated (voltage 1.21--1.26, pseudo-measurement 1.04--1.23). Only in the seed with $\kappa=0.5$ was the pseudo-measurement variance inflated (4.8--7.4). This explains the larger pooled inflation of the first revision (2.3--3.2), which was an average over seeds. The learned anchor carries an ageing bias that its intervals do not reflect (Section~\ref{sec:cov}). But if the anchor is already weighted loosely, the filter follows it, and its innovations stay consistent with their stated variance. Innovation-based adaptation detects only inconsistency between a channel and the filter's prediction, not a bias that the filter has absorbed. All hybrids remain better than the MLP alone (adaptive better on 8 of 9 recordings under S3, $p=0.012$).
+
+\paragraph{Sensitivity to the aged-cell label.} The Protocol-C reference uses the rated 2.9\,Ah in Eq.~\eqref{eq:socref}. At the end of the campaign the cell delivered 2.41\,Ah in a 1C discharge (data-set file, our computation). All nine Trise recordings were stopped after 2.32\,Ah. Table~\ref{tab:labels} rescores the stored seed-0 estimates against labels normalised by 2.41\,Ah. All errors grow, since none of the estimators knows the reduced capacity. The ranking also changes. With these labels the MLP alone is the most accurate (5.79\,\% in S0, 5.08\,\% in S3), and the offset-state EKF becomes the least accurate filter (6.38 and 6.46\,\%). The Protocol-C ranking therefore depends on how SoC is defined for an aged cell, and we draw no estimator ranking from it beyond the coverage failure.
+
+\begin{table}[t]
+\caption{Protocol C, seed 0: RMSE (pp) against the reference SoC defined with the rated capacity (2.9\,Ah) and with the 1C capacity measured at the end of the campaign (2.41\,Ah).}
+\label{tab:labels}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{S0} & \multicolumn{2}{c}{S3} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Estimator & 2.9\,Ah & 2.41\,Ah & 2.9\,Ah & 2.41\,Ah \\
+\midrule
+ECM-EKF & 4.49 & 6.04 & 4.63 & 6.16 \\
+EKF + offset & 4.18 & 6.38 & 4.40 & 6.46 \\
+MLP only & 4.95 & 5.79 & 6.07 & 5.08 \\
+Hybrid, constant & 4.45 & 6.05 & 5.27 & 5.45 \\
+Hybrid, conformal & 4.58 & 5.95 & 5.50 & 5.27 \\
+Hybrid, adaptive & 4.53 & 5.98 & 5.45 & 5.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sensitivity of the adaptive weighting.} The memory $1/\lambda$ and the cap $a_{\max}$ were fixed before testing. Table~S1 varies them over 60--3\,600\,s and 10--1\,000 (seed 0, every fold). In Protocols A and C the cap never binds, and a shorter memory gives a slightly lower error (A, S3: 1.21\,\% at 60\,s against 1.27\,\% at 3\,600\,s). In Protocol B the cap matters: a cap of 10 limits the down-weighting of the extrapolated ECM (S3: 4.07--4.22\,\% against 3.82--4.10\,\% with a cap of 1\,000). Across all settings the voltage channel is inflated 2.1--4.9-fold in Protocol B (sample mean pooled over the five folds; the per-fold means of Section~\ref{sec:res-shift} are larger in the extrapolated folds) and the pseudo-measurement channel at most 1.06-fold. The qualitative result of the previous paragraphs therefore does not depend on these two choices. A memory of 60\,s raised the voltage inflation in Protocol A to 1.7--2.3, where the ECM is valid. With a short memory, transient model error during fast load changes is thus read as channel inconsistency, which argues against very short memories.
+
+
+\paragraph{Worst-case errors.} Pooled RMSE hides the tails that matter for a BMS. Fig.~\ref{fig:errdist} shows, for S3 and seed 0, the share of samples whose absolute error exceeds a given value. Under S3 at an unseen temperature, every estimator that uses the ECM had a largest error of 41.6--51.6\,pp (mean over seeds), against 20.1\,pp for the MLP alone and 18.4\,pp for CC + MLP. On the aged cell the largest errors were 13.3--18.9\,pp for every estimator. On unseen cycles they ranged from 6.6\,pp (adaptive hybrid) to 15.0\,pp (MLP alone) among the filters and the regressor, and 20\,pp for Coulomb counting. On unseen cycles no estimator exceeded 10\,pp on any sample, and only the voltage-only ECM-EKF exceeded 5\,pp on more than 2\,\% of samples (4.7\,\%). At unseen temperatures the ECM-based filters exceeded 10\,pp on 4.2--8.5\,\% of samples, against 0.3\,\% for CC + MLP and 0.7\,\% for the MLP alone. On the aged cell 19--62\,\% of samples exceeded 5\,pp for every estimator. For a BMS that protects against over-discharge with an SoC margin of, say, 5--10\,pp, only Protocol A is inside that margin for all estimators. No estimator studied here bounds its own worst case once the operating regime leaves the training range.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_errdist.pdf}
+\caption{Distribution of the absolute SoC error under S3, seed 0: share of test samples whose error exceeds the value on the x-axis (log scale), pooled per protocol.}
+\label{fig:errdist}
+\end{figure*}
+
+\subsection{Replication on a second cell (LG HG2, NMC)}\label{sec:res-lg}
+Table~\ref{tab:lg} repeats the benchmark on the LG HG2 cell with the frozen pipeline. Three of the main findings carry over, and one is weaker.
+
+\begin{table*}[t]
+\caption{Second cell, LG HG2 (NMC, 3.0\,Ah), pipeline frozen as chosen on the Panasonic cell. RMSE (pp), sample-weighted, mean $\pm$ s.d.\ over three seeds (zero for the deterministic EKFs); Max: largest absolute error under S3, mean over seeds. LG-A: train Mixed~1--8, test UDDS, HWFET, LA92 and US06 at six temperatures (22 recordings). LG-A$^\ast$: as LG-A without training samples that share a 120\,s current segment with a test cycle (75.9\,\% removed). LG-B: leave one temperature out (six folds, 63 recordings). S1 and S2, P95 and 95\,\% cluster-bootstrap intervals over recordings are in the supplementary files (\texttt{lg\_*.csv}, \texttt{rev5\_lg\_bootstrap\_ci.csv}).}
+\label{tab:lg}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{\hskip 8pt}ccc@{\hskip 8pt}ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{LG-A} & \multicolumn{3}{c}{LG-A$^\ast$} & \multicolumn{3}{c}{LG-B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Estimator & S0 & S3 & Max & S0 & S3 & Max & S0 & S3 & Max \\
+\midrule
+Coulomb counting & 0.06 & 15.77 & 20.0 & 0.06 & 15.77 & 20.0 & 0.46 & 16.49 & 20.0 \\
+ECM-EKF & 1.76 & 2.59 & 20.3 & 1.76 & 2.59 & 20.3 & 6.29 & 6.56 & 50.3 \\
+EKF + offset & 1.85 & 1.97 & 19.9 & 1.85 & 1.97 & 19.9 & 5.38 & 5.77 & 49.9 \\
+MLP only & 1.42$\pm$0.09 & 1.30$\pm$0.04 & 9.0 & 3.38$\pm$0.10 & 3.48$\pm$0.22 & 40.1 & 2.84$\pm$0.03 & 3.02$\pm$0.10 & 29.4 \\
+CC + MLP KF & 1.15$\pm$0.09 & 1.07$\pm$0.10 & 5.1 & 2.44$\pm$0.21 & 2.28$\pm$0.08 & 13.4 & \textbf{1.83}$\pm$0.09 & \textbf{2.36}$\pm$0.37 & \textbf{19.6} \\
+Hybrid, constant & 1.16$\pm$0.04 & 1.15$\pm$0.04 & 9.8 & 1.57$\pm$0.06 & 1.53$\pm$0.03 & 11.6 & 5.32$\pm$0.06 & 5.58$\pm$0.12 & 49.2 \\
+Hybrid, conformal & 1.08$\pm$0.05 & 1.03$\pm$0.06 & 6.6 & 1.68$\pm$0.08 & 1.60$\pm$0.08 & 10.8 & 5.26$\pm$0.04 & 5.45$\pm$0.06 & 44.1 \\
+Hybrid, adaptive & \textbf{0.87}$\pm$0.06 & \textbf{0.87}$\pm$0.08 & \textbf{4.3} & \textbf{1.55}$\pm$0.09 & \textbf{1.44}$\pm$0.10 & \textbf{9.5} & 4.90$\pm$0.07 & 5.03$\pm$0.09 & 41.7 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Training-test overlap.} The Mixed cycles of the LG data are random mixes of the four test cycles, so LG-A has the same tilt as Protocol A: by the criterion of Protocol A$^\ast$, 75.9\,\% of the LG-A training samples repeat a test-cycle segment (69.9\,\% on the Panasonic cell). Without them, the MLP alone degraded from 1.42 to 3.38\,\% (S0), as on the Panasonic cell (1.21 to 2.85\,\%). This confirms on a second cell that a split by cycle name overstates how well a regressor generalises to new driving.
+
+\paragraph{Fusion under sensor faults.} In LG-A the adaptive hybrid had the lowest pooled RMSE (0.87\,\% in S0 and S3) and the smallest worst-case error under S3 (4.3\,pp, against 9.0\,pp for the MLP alone and 19.9--20.3\,pp for the voltage-only EKFs). It beat the MLP alone on all 22 recordings in both scenarios and CC + MLP on 20 of 22 (Holm-adjusted $p\le0.0005$). As on the Panasonic cell, its advantage over the offset-state EKF was carried by a minority of recordings (better on 12 of 22 in S0 and S3; $p=0.68$): the adaptive hybrid was far better at $-20$ and $-10$\,\textdegree C (S3: 1.0--1.5 against 3.0--4.2\,\% for the voltage-only EKFs), and the offset-state EKF was better at 25 and 40\,\textdegree C (0.27--0.35 against 0.62--0.73\,\%; supplementary \texttt{lg\_S3\_by\_temperature.csv}). In LG-A$^\ast$ the hybrids again degraded least (1.44--1.68\,\%), and the adaptive hybrid beat the MLP alone and CC + MLP on 21--22 of 22 recordings ($p<10^{-4}$). The MLP alone had a largest error of 40.1\,pp there, against 9.5\,pp for the adaptive hybrid, which is the clearest case for an anchor in the second cell. The hybrids did not, however, beat the offset-state EKF on this cell (adaptive better on 9 and 11 of 22 recordings in S0 and S3; $p=1.0$). One design difference matters here. On the LG cell, an ECM fitted only on the non-overlapping 24\,\% of the training samples made every ECM-based estimator fail (34--35\,\% RMSE, seed 0), although its voltage fit looked normal (supplementary \texttt{lg\_excluded\_maskedECM\_Astar\_s0.csv}). The cause is the coverage of the OCV spline. At $-20$, $-10$, 0 and 40\,\textdegree C the retained 15--19\,\% of the samples left six or seven of the ten SoC deciles with less than 1\,\% of the data, so the B-spline coefficients there were set by the least-squares solution without data. Within the SoC range of the test recordings, the masked OCV then differed from the full-data OCV by 2 to 199\,V, against 10--12\,mV at 10 and 25\,\textdegree C, where the masked data still covered the range (supplementary \texttt{lg\_masked\_ecm\_diagnostics.csv}). An OCV fitted from drive cycles is therefore only as good as the SoC coverage of those cycles; a regularised spline or a separately measured OCV would avoid this. We therefore fitted the LG-A$^\ast$ ECM on all training samples and removed the overlap from the regressor side only; the overlap tilts the learned channel, not a physics model fitted to the voltage. The voltage-only EKFs in LG-A$^\ast$ are thus the same as in LG-A. The same design on the Panasonic cell (Protocol A$^\ast$-E, Section~\ref{sec:res-fusion}) kept a significant lead of the hybrid over the offset-state EKF, so the tie on the LG cell is a difference between the cells, not between the two designs. On the LG cell the offset-state EKF with a full-data ECM was as good as the fusion; the fusion still removed the dependence of the result on the regressor, which alone was 2.2 times worse.
+
+\paragraph{Weighting.} Adaptive weighting improved on the conformal weight in LG-A in S0 (18 of 22; $p=0.005$), in LG-A$^\ast$ in S3 (16 of 22; $p=0.04$) and in LG-B (46 and 50 of 63 recordings in S0 and S3; $p<10^{-4}$). The conformal weight did not beat a constant weight in LG-A or LG-A$^\ast$ ($p\ge0.54$), as on the Panasonic cell, and it did in LG-B (55 of 63 recordings; $p<10^{-4}$), also as on the Panasonic cell. The out-of-fold intervals, however, behaved differently: they under-covered on LG-A (80.2\,\% for a 90\,\% target, S0) and LG-A$^\ast$ (80.3\,\%), whereas they were conservative on Panasonic Protocol A (97.2\,\%). At unseen temperatures they covered 92.3\,\% (S0) and 87.6\,\% (S3). The calibration quality of this heuristic interval is therefore cell-dependent. The properly split construction of Section~\ref{sec:cov} (independent group-held-out calibration, three seeds; supplementary \texttt{rev5\_lg\_split\_conformal.csv}) behaved on the LG cell as on the Panasonic cell. It met its target on unseen cycle recordings (94.5\,\% in S0 and 94.3\,\% in S3, recording median 96.2\,\%; Panasonic 91.9\,\%), with a weaker predictor (1.92\,\% against 1.42\,\%), and it failed at unseen temperatures (61.7 and 59.1\,\%; Panasonic 59.2\,\%). On both cells, then, a valid interval exists only near the calibration distribution, and none of the constructions supplies a trustworthy variance under temperature shift.
+
+\paragraph{Unseen temperature.} Three conditions besides temperature change from fold to fold in LG-B (supplementary \texttt{lg\_fold\_conditions.csv}). The campaign ran from 40 to $-20$\,\textdegree C, so the colder folds were also tested later on a slightly more used cell. The 1C capacity fell from 2.71\,Ah at 25\,\textdegree C to 2.55, 2.47, 2.25 and 1.64\,Ah at 10, 0, $-10$ and $-20$\,\textdegree C (the 40\,\textdegree C capacity file was logged at a case temperature near 2\,\textdegree C and is not used). The regenerative-current limit capped the 95th percentile of the charging current at 1.5\,A at $-20$\,\textdegree C and 3.0\,A at $-10$ and 0\,\textdegree C, against 5.3--5.5\,A at 10\,\textdegree C and above, while the share of charging samples stayed at 18--20\,\%. And the $-20$\,\textdegree C recordings ended at a median SoC of 0.48, so that fold tests only the upper half of the SoC range. These effects cannot be separated from temperature with one cell. The folds hold 12, 12, 11, 10, 11 and 7 recordings from $-20$ to 40\,\textdegree C. LG-B reproduces the Panasonic pattern at unseen temperatures. Extrapolating the ECM table to $-20$\,\textdegree C made every ECM-based estimator fail (S3: 13.0--15.6\,\%, against 4.4\,\% for CC + MLP), and at $-10$\,\textdegree C they reached 4.0--7.4\,\% against 3.5\,\%. Pooled over the six folds the best estimator was again the one without a voltage model, CC + MLP (1.83 and 2.36\,\% in S0 and S3; better than the adaptive hybrid on 52 and 49 of 63 recordings). Per fold under S3 it was best at $-20$, 0 and 25\,\textdegree C; the MLP alone was best at $-10$\,\textdegree C (3.36 against 3.49\,\%), and a hybrid at 10 and 40\,\textdegree C. It also had the smallest worst-case error (19.6\,pp, against 41.7--50.3\,pp for every ECM-based filter). Innovation-based weighting again found the faulty channel without labels. It inflated the voltage-channel variance by 5.7--6.4 times in the $-20$ and $-10$\,\textdegree C folds, 1.9--2.3 at 0 and 10\,\textdegree C and 1.0--1.1 at 25\,\textdegree C, for every seed and scenario. The learned channel was not inflated (1.00--1.27). At 40\,\textdegree C, the edge of the table on the warm side, the MLP alone was the weak channel (2.47\,\%, S3) and the hybrids (1.21--1.53\,\%) beat both it and CC + MLP (2.26\,\%). On this cell the voltage channel was inflated 1.6--1.9 times even in LG-A and LG-A$^\ast$, where the ECM is interpolated, so a moderate inflation does not by itself mark extrapolation; the extrapolated folds stand out by a factor of three to four.
+
+\paragraph{A separately measured OCV.} The LG data contain a C/20 discharge and charge at every temperature, so we rebuilt the ECM with the OCV taken as the mean of the two C/20 branches at each training temperature, with $R_0$, $R_1$ and $\tau$ fitted on the drive cycles as before (LG-B, seed 0, full tuning; supplementary \texttt{rev5\_lg\_c20\_ocv*.csv}). Its drive-cycle voltage fit was worse (29--94 against 9--62\,mV), because the drive-cycle OCV also absorbs slow dynamics. The effect on the estimators depended on the fold. In the interior folds the C/20 OCV helped the ECM-based filters a great deal ($-10$\,\textdegree C, S3: ECM-EKF 3.35 against 7.41\,\%, adaptive hybrid 1.56 against 3.98\,\%; 0\,\textdegree C: 0.64 against 1.72\,\%), and at 10, 25 and 40\,\textdegree C it hurt the voltage-only EKF (2.95--4.98 against 1.30--1.34\,\%). At $-20$\,\textdegree C every ECM-based estimator still failed (11.1--16.9\,\%). Pooled over the folds the adaptive hybrid improved from 5.09 to 4.16\,\% (S3), still far behind CC + MLP (2.43\,\%). With the C/20 OCV the voltage channel was inflated less, so in the $-20$\,\textdegree C fold the nested loop chose $\theta=6$ and the switch no longer handed over (11.1 against 4.3\,\%). A better OCV therefore narrows but does not close the gap at the cold edge, where the dynamics of the ECM, not only its OCV, are extrapolated, and it changes the inflation level that a fixed threshold relies on.
+
+\subsection{Acting on the detection: an inflation-gated switch}\label{sec:res-switch}
+On both cells the innovation monitor flagged the extrapolated ECM, yet the adaptive hybrid stayed far behind CC + MLP at unseen temperatures, because a finite inflation still leaves the ECM some weight. Table~\ref{tab:switch} tests the switch of Section~\ref{sec:fusion} (paragraph \emph{Inflation-gated switch}), which hands the estimate to CC + MLP while the voltage-channel inflation exceeds a threshold chosen on training data (seed 0, every fold of both cells).
+
+\begin{table*}[t]
+\caption{Inflation-gated switch against its two components and the strongest single channels, seed 0, RMSE (pp), sample-weighted; Max: largest absolute error under S3. Panasonic A$^\ast$-E: Protocol A$^\ast$ with the ECM fitted on all training samples (as LG-A$^\ast$). The threshold chosen by the nested training-only loop was $\theta=1.5$, the smallest value of the grid, in all 17 fold runs listed.}
+\label{tab:switch}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{EKF + offset} & \multicolumn{2}{c}{MLP only} & \multicolumn{2}{c}{CC + MLP} & \multicolumn{3}{c}{Hybrid, adaptive} & \multicolumn{3}{c}{Switch} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Protocol & S0 & S3 & S0 & S3 & S0 & S3 & S0 & S3 & Max & S0 & S3 & Max \\
+\midrule
+Panasonic A & 1.24 & 1.24 & 1.07 & 1.67 & 0.70 & 1.57 & 0.72 & 1.24 & 5.6 & 0.71 & 1.30 & 5.7 \\
+Panasonic A$^\ast$ & 1.99 & 1.99 & 2.72 & 2.93 & 1.78 & 2.21 & 1.04 & 1.36 & 7.9 & 1.58 & 1.83 & 10.1 \\
+Panasonic A$^\ast$-E & 1.24 & 1.24 & 2.72 & 2.93 & 1.73 & 2.07 & 0.96 & 1.00 & 7.4 & 1.08 & 1.22 & 10.0 \\
+Panasonic B & 4.29 & 5.64 & 2.34 & 2.54 & 1.68 & 2.47 & 3.43 & 3.98 & 43.3 & 1.85 & 2.61 & 43.3 \\
+Panasonic C & 4.18 & 4.40 & 4.95 & 6.07 & 4.63 & 5.86 & 4.53 & 5.45 & 14.5 & 4.45 & 5.43 & 13.1 \\
+LG-A & 1.85 & 1.97 & 1.47 & 1.34 & 1.22 & 1.16 & 0.82 & 0.90 & 4.5 & 1.09 & 1.08 & 6.1 \\
+LG-A$^\ast$ & 1.85 & 1.97 & 3.32 & 3.25 & 2.59 & 2.32 & 1.65 & 1.54 & 7.9 & 1.71 & 1.66 & 8.9 \\
+LG-B & 5.38 & 5.77 & 2.83 & 3.12 & 1.73 & 2.18 & 4.93 & 5.09 & 41.3 & 2.07 & 2.40 & 39.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The switch does what the design rule asks where the ECM is extrapolated. At unseen temperatures it cut the pooled RMSE from 3.43 to 1.85\,\% (S0) and 3.98 to 2.61\,\% (S3) on the Panasonic cell, and from 4.93 to 2.07\,\% and 5.09 to 2.40\,\% on the LG cell, close to CC + MLP. On the LG cell it beat the adaptive hybrid on 41 and 44 of 63 recordings (Holm $p<10^{-3}$). On the Panasonic cell it did so on 34 of 45 recordings in S0 ($p=0.0005$) but only 24 of 45 in S3 ($p=1.0$): there the pooled gain comes from the few recordings on which the hybrid failed. In the coldest LG fold the switch reduced the S3 error from 13.1 to 4.3\,\%. Inside the calibrated range it costs accuracy, because the voltage channel is inflated 1.6--1.9 times even where the ECM is valid and $\theta=1.5$ then hands over part of the time: on LG-A the RMSE rose from 0.82--0.90 to 1.08--1.09\,\% (worse on 17 and 21 of 22 recordings in S0 and S3), and on Panasonic A$^\ast$ from 1.04--1.36 to 1.58--1.83\,\%. It did not bound the worst case at unseen temperatures (Max 39.0--43.3\,pp, against 17.1--21.3\,pp for CC + MLP alone): with a 10-min memory the inflation rises only after the voltage innovations have been large for some time, and the largest errors occur before that. The nested loop chose the smallest threshold in every fold, so a finer grid below 1.5, a shorter memory for the switching statistic, or a hysteresis are the obvious next steps; we did not tune them on test data. The switch therefore turns the detection into a large average gain where the physics channel fails, at a moderate cost where it does not, and it is no substitute for CC + MLP when an extrapolated temperature is known in advance.
+
+\subsection{Computation}\label{sec:comp}
+Table~S2 counts the arithmetic and memory per 1\,Hz step, which transfer to an embedded target better than desktop timings. The feature extractor keeps 300\,s ring buffers of $V$, $I$ and $T$ and running sums for the window means. It runs two 64-point real FFTs with a Hann window for the band powers, and a four-parameter recursive least-squares update. The MLP has 8\,321 parameters. The difficulty model of the conformal interval is a 200-tree gradient-boosted ensemble, which costs one tree traversal per tree. The hybrid EKF is a three-state filter with two scalar measurements. For reference, the Python implementation needed per sample: 2\,\textmu s for features and 13--25\,\textmu s for the MLP and difficulty model (vectorised over a recording), 1.7--1.8\,\textmu s for a hybrid EKF update, 1.8--2.0\,\textmu s with adaptive weighting, and 105--120\,\textmu s for CP-MHE, about 65 times the hybrid EKF. Two Gauss--Newton iterations per step are enough. On Protocol A under S3, CP-MHE with 2, 5 and 10 iterations gave the same pooled RMSE (1.29\,\%). The largest pointwise difference from the 10-iteration solution was 1.13\,pp with 2 iterations and 0.09\,pp with 5, so the extra iterations change individual samples but not the result. Given the small and inconsistent differences between CP-MHE and the hybrid EKF (Table~\ref{tab:loco}, Fig.~\ref{fig:heatmap}), the recursive form is the one we recommend.
+

@@ -1,0 +1,505 @@
+group,scenario,estimator,mean,std,count
+B (LOTO),S0 nominal,CC+ML KF (conformal),1.6799527188643173,,1
+B (LOTO),S0 nominal,Coulomb counting,0.03814532131986841,,1
+B (LOTO),S0 nominal,ECM-EKF,5.119288451595912,,1
+B (LOTO),S0 nominal,ECM-EKF + bias state,4.294585644478015,,1
+B (LOTO),S0 nominal,"Hybrid EKF, adaptive conformal",3.432840637154654,,1
+B (LOTO),S0 nominal,"Hybrid EKF, conformal weight",3.657581602045086,,1
+B (LOTO),S0 nominal,"Hybrid EKF, constant weight",4.086827863806335,,1
+B (LOTO),S0 nominal,Inflation-gated switch,1.8519756079727465,,1
+B (LOTO),S0 nominal,ML only,2.3395496433019836,,1
+B (LOTO),S1 init. error -20%,CC+ML KF (conformal),1.6986445780863977,,1
+B (LOTO),S1 init. error -20%,Coulomb counting,19.735713498195203,,1
+B (LOTO),S1 init. error -20%,ECM-EKF,5.2128982342453964,,1
+B (LOTO),S1 init. error -20%,ECM-EKF + bias state,5.5711973170988704,,1
+B (LOTO),S1 init. error -20%,"Hybrid EKF, adaptive conformal",4.085892837045712,,1
+B (LOTO),S1 init. error -20%,"Hybrid EKF, conformal weight",4.632455442296105,,1
+B (LOTO),S1 init. error -20%,"Hybrid EKF, constant weight",4.89566895120439,,1
+B (LOTO),S1 init. error -20%,Inflation-gated switch,2.132432596896083,,1
+B (LOTO),S1 init. error -20%,ML only,2.3395496433019836,,1
+B (LOTO),S2 current offset +0.1 A,CC+ML KF (conformal),2.4271605463831065,,1
+B (LOTO),S2 current offset +0.1 A,Coulomb counting,7.193437198110238,,1
+B (LOTO),S2 current offset +0.1 A,ECM-EKF,5.197065012410419,,1
+B (LOTO),S2 current offset +0.1 A,ECM-EKF + bias state,4.293817327936206,,1
+B (LOTO),S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",3.4227146368890597,,1
+B (LOTO),S2 current offset +0.1 A,"Hybrid EKF, conformal weight",3.6202110455679914,,1
+B (LOTO),S2 current offset +0.1 A,"Hybrid EKF, constant weight",4.091805882697786,,1
+B (LOTO),S2 current offset +0.1 A,Inflation-gated switch,1.9484741247930586,,1
+B (LOTO),S2 current offset +0.1 A,ML only,2.8554366924188104,,1
+B (LOTO),S3 combined + noise,CC+ML KF (conformal),2.46593047170444,,1
+B (LOTO),S3 combined + noise,Coulomb counting,14.762978461991613,,1
+B (LOTO),S3 combined + noise,ECM-EKF,5.3628446072973945,,1
+B (LOTO),S3 combined + noise,ECM-EKF + bias state,5.644557344855807,,1
+B (LOTO),S3 combined + noise,"Hybrid EKF, adaptive conformal",3.9770112815555314,,1
+B (LOTO),S3 combined + noise,"Hybrid EKF, conformal weight",4.508450794159679,,1
+B (LOTO),S3 combined + noise,"Hybrid EKF, constant weight",4.9320725211654715,,1
+B (LOTO),S3 combined + noise,Inflation-gated switch,2.6090611815112865,,1
+B (LOTO),S3 combined + noise,ML only,2.5376637231531474,,1
+LG-A,S0 nominal,CC+ML KF (conformal),1.2178418446991417,,1
+LG-A,S0 nominal,Coulomb counting,0.06317287884459907,,1
+LG-A,S0 nominal,ECM-EKF,1.7573758004793465,,1
+LG-A,S0 nominal,ECM-EKF + bias state,1.8473096803487699,,1
+LG-A,S0 nominal,"Hybrid EKF, adaptive conformal",0.8202195269711282,,1
+LG-A,S0 nominal,"Hybrid EKF, conformal weight",1.1345042320664243,,1
+LG-A,S0 nominal,"Hybrid EKF, constant weight",1.1158972556644062,,1
+LG-A,S0 nominal,Inflation-gated switch,1.0874177550335,,1
+LG-A,S0 nominal,ML only,1.4654918127554608,,1
+LG-A,S1 init. error -20%,CC+ML KF (conformal),1.2178399671848468,,1
+LG-A,S1 init. error -20%,Coulomb counting,19.862564735484074,,1
+LG-A,S1 init. error -20%,ECM-EKF,1.7575402183829882,,1
+LG-A,S1 init. error -20%,ECM-EKF + bias state,1.8379073836978732,,1
+LG-A,S1 init. error -20%,"Hybrid EKF, adaptive conformal",0.8175973790879818,,1
+LG-A,S1 init. error -20%,"Hybrid EKF, conformal weight",1.1344228446521216,,1
+LG-A,S1 init. error -20%,"Hybrid EKF, constant weight",1.1157067718953229,,1
+LG-A,S1 init. error -20%,Inflation-gated switch,1.0874834844246248,,1
+LG-A,S1 init. error -20%,ML only,1.4654918127554608,,1
+LG-A,S2 current offset +0.1 A,CC+ML KF (conformal),1.145418255264914,,1
+LG-A,S2 current offset +0.1 A,Coulomb counting,5.892470764208229,,1
+LG-A,S2 current offset +0.1 A,ECM-EKF,2.5749859430602924,,1
+LG-A,S2 current offset +0.1 A,ECM-EKF + bias state,1.9426756145833797,,1
+LG-A,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",0.8027983764870332,,1
+LG-A,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.0269838340218098,,1
+LG-A,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.09232933975841,,1
+LG-A,S2 current offset +0.1 A,Inflation-gated switch,1.003253755307624,,1
+LG-A,S2 current offset +0.1 A,ML only,1.363088540483915,,1
+LG-A,S3 combined + noise,CC+ML KF (conformal),1.1634771996478848,,1
+LG-A,S3 combined + noise,Coulomb counting,15.774612736021254,,1
+LG-A,S3 combined + noise,ECM-EKF,2.59066622221436,,1
+LG-A,S3 combined + noise,ECM-EKF + bias state,1.9728318002720135,,1
+LG-A,S3 combined + noise,"Hybrid EKF, adaptive conformal",0.901918950568379,,1
+LG-A,S3 combined + noise,"Hybrid EKF, conformal weight",1.082963317726893,,1
+LG-A,S3 combined + noise,"Hybrid EKF, constant weight",1.108255089868209,,1
+LG-A,S3 combined + noise,Inflation-gated switch,1.0809897793195256,,1
+LG-A,S3 combined + noise,ML only,1.338395350915203,,1
+LG-AstarE,S0 nominal,CC+ML KF (conformal),2.5887515253740254,,1
+LG-AstarE,S0 nominal,Coulomb counting,0.06317287884459907,,1
+LG-AstarE,S0 nominal,ECM-EKF,1.7573758004793465,,1
+LG-AstarE,S0 nominal,ECM-EKF + bias state,1.8473096803487699,,1
+LG-AstarE,S0 nominal,"Hybrid EKF, adaptive conformal",1.6513279796263387,,1
+LG-AstarE,S0 nominal,"Hybrid EKF, conformal weight",1.7662964411642852,,1
+LG-AstarE,S0 nominal,"Hybrid EKF, constant weight",1.5212790988366107,,1
+LG-AstarE,S0 nominal,Inflation-gated switch,1.7086190289880283,,1
+LG-AstarE,S0 nominal,ML only,3.324430046144488,,1
+LG-AstarE,S1 init. error -20%,CC+ML KF (conformal),2.588945023772089,,1
+LG-AstarE,S1 init. error -20%,Coulomb counting,19.862564735484074,,1
+LG-AstarE,S1 init. error -20%,ECM-EKF,1.7575402183829882,,1
+LG-AstarE,S1 init. error -20%,ECM-EKF + bias state,1.8379073836978732,,1
+LG-AstarE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",1.6520789818434967,,1
+LG-AstarE,S1 init. error -20%,"Hybrid EKF, conformal weight",1.7664565925323943,,1
+LG-AstarE,S1 init. error -20%,"Hybrid EKF, constant weight",1.527402178575699,,1
+LG-AstarE,S1 init. error -20%,Inflation-gated switch,1.7175134768876752,,1
+LG-AstarE,S1 init. error -20%,ML only,3.324430046144488,,1
+LG-AstarE,S2 current offset +0.1 A,CC+ML KF (conformal),2.211009793685601,,1
+LG-AstarE,S2 current offset +0.1 A,Coulomb counting,5.892470764208229,,1
+LG-AstarE,S2 current offset +0.1 A,ECM-EKF,2.5749859430602924,,1
+LG-AstarE,S2 current offset +0.1 A,ECM-EKF + bias state,1.9426756145833797,,1
+LG-AstarE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",1.5091643356606663,,1
+LG-AstarE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.6220654095167781,,1
+LG-AstarE,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.5035387971664311,,1
+LG-AstarE,S2 current offset +0.1 A,Inflation-gated switch,1.537149498015408,,1
+LG-AstarE,S2 current offset +0.1 A,ML only,3.1306720766929224,,1
+LG-AstarE,S3 combined + noise,CC+ML KF (conformal),2.3213747920789998,,1
+LG-AstarE,S3 combined + noise,Coulomb counting,15.774612736021254,,1
+LG-AstarE,S3 combined + noise,ECM-EKF,2.59066622221436,,1
+LG-AstarE,S3 combined + noise,ECM-EKF + bias state,1.9728318002720135,,1
+LG-AstarE,S3 combined + noise,"Hybrid EKF, adaptive conformal",1.5414514384853537,,1
+LG-AstarE,S3 combined + noise,"Hybrid EKF, conformal weight",1.6885075057633665,,1
+LG-AstarE,S3 combined + noise,"Hybrid EKF, constant weight",1.5069254485288308,,1
+LG-AstarE,S3 combined + noise,Inflation-gated switch,1.6552905926203152,,1
+LG-AstarE,S3 combined + noise,ML only,3.2453403514396935,,1
+LG-B,S0 nominal,CC+ML KF (conformal),1.728649240096545,,1
+LG-B,S0 nominal,Coulomb counting,0.45618622527279246,,1
+LG-B,S0 nominal,ECM-EKF,6.290450750794643,,1
+LG-B,S0 nominal,ECM-EKF + bias state,5.38139042662419,,1
+LG-B,S0 nominal,"Hybrid EKF, adaptive conformal",4.932463199362309,,1
+LG-B,S0 nominal,"Hybrid EKF, conformal weight",5.293756181862999,,1
+LG-B,S0 nominal,"Hybrid EKF, constant weight",5.323652654180558,,1
+LG-B,S0 nominal,Inflation-gated switch,2.073105189551166,,1
+LG-B,S0 nominal,ML only,2.827391491536834,,1
+LG-B,S1 init. error -20%,CC+ML KF (conformal),1.7502772889821894,,1
+LG-B,S1 init. error -20%,Coulomb counting,19.81764791806153,,1
+LG-B,S1 init. error -20%,ECM-EKF,6.429778887738569,,1
+LG-B,S1 init. error -20%,ECM-EKF + bias state,5.63779027900284,,1
+LG-B,S1 init. error -20%,"Hybrid EKF, adaptive conformal",5.107948546085337,,1
+LG-B,S1 init. error -20%,"Hybrid EKF, conformal weight",5.501137789268703,,1
+LG-B,S1 init. error -20%,"Hybrid EKF, constant weight",5.556984746102725,,1
+LG-B,S1 init. error -20%,Inflation-gated switch,2.1133937674356815,,1
+LG-B,S1 init. error -20%,ML only,2.827391491536834,,1
+LG-B,S2 current offset +0.1 A,CC+ML KF (conformal),1.9552508790768364,,1
+LG-B,S2 current offset +0.1 A,Coulomb counting,4.696633458395119,,1
+LG-B,S2 current offset +0.1 A,ECM-EKF,6.412721045054286,,1
+LG-B,S2 current offset +0.1 A,ECM-EKF + bias state,5.396005384733381,,1
+LG-B,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",4.924006111407839,,1
+LG-B,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",5.298259701134479,,1
+LG-B,S2 current offset +0.1 A,"Hybrid EKF, constant weight",5.334516077032138,,1
+LG-B,S2 current offset +0.1 A,Inflation-gated switch,2.1830914195955797,,1
+LG-B,S2 current offset +0.1 A,ML only,2.9431154185483623,,1
+LG-B,S3 combined + noise,CC+ML KF (conformal),2.1785507067116714,,1
+LG-B,S3 combined + noise,Coulomb counting,16.489510944269345,,1
+LG-B,S3 combined + noise,ECM-EKF,6.558684334766678,,1
+LG-B,S3 combined + noise,ECM-EKF + bias state,5.774618766399926,,1
+LG-B,S3 combined + noise,"Hybrid EKF, adaptive conformal",5.093905274965061,,1
+LG-B,S3 combined + noise,"Hybrid EKF, conformal weight",5.5082132371299215,,1
+LG-B,S3 combined + noise,"Hybrid EKF, constant weight",5.562808490925727,,1
+LG-B,S3 combined + noise,Inflation-gated switch,2.397862314087079,,1
+LG-B,S3 combined + noise,ML only,3.1207320851384326,,1
+LG-B-10-C20,S0 nominal,CC+ML KF (conformal),1.2610810938111798,,1
+LG-B-10-C20,S0 nominal,Coulomb counting,1.0829858280584983,,1
+LG-B-10-C20,S0 nominal,ECM-EKF,2.79778956593195,,1
+LG-B-10-C20,S0 nominal,ECM-EKF + bias state,2.7599529519213046,,1
+LG-B-10-C20,S0 nominal,"Hybrid EKF, adaptive conformal",1.4425188852945998,,1
+LG-B-10-C20,S0 nominal,"Hybrid EKF, conformal weight",1.4231389438154447,,1
+LG-B-10-C20,S0 nominal,"Hybrid EKF, constant weight",2.0644003713746018,,1
+LG-B-10-C20,S0 nominal,Inflation-gated switch,1.1679390454302714,,1
+LG-B-10-C20,S0 nominal,ML only,2.562824169039112,,1
+LG-B-10-C20,S1 init. error -20%,CC+ML KF (conformal),1.2620397609569483,,1
+LG-B-10-C20,S1 init. error -20%,Coulomb counting,19.752473580832458,,1
+LG-B-10-C20,S1 init. error -20%,ECM-EKF,3.227665914625119,,1
+LG-B-10-C20,S1 init. error -20%,ECM-EKF + bias state,3.540146146784667,,1
+LG-B-10-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",1.445233907561449,,1
+LG-B-10-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",1.4262299166097945,,1
+LG-B-10-C20,S1 init. error -20%,"Hybrid EKF, constant weight",2.452847245751614,,1
+LG-B-10-C20,S1 init. error -20%,Inflation-gated switch,1.1720197308546145,,1
+LG-B-10-C20,S1 init. error -20%,ML only,2.562824169039112,,1
+LG-B-10-C20,S2 current offset +0.1 A,CC+ML KF (conformal),1.467152296847916,,1
+LG-B-10-C20,S2 current offset +0.1 A,Coulomb counting,4.3248669779604745,,1
+LG-B-10-C20,S2 current offset +0.1 A,ECM-EKF,2.824257028228363,,1
+LG-B-10-C20,S2 current offset +0.1 A,ECM-EKF + bias state,2.9908688814946576,,1
+LG-B-10-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",1.3379814414195177,,1
+LG-B-10-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.3168979091370798,,1
+LG-B-10-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",2.0247451896704614,,1
+LG-B-10-C20,S2 current offset +0.1 A,Inflation-gated switch,1.0791701524843715,,1
+LG-B-10-C20,S2 current offset +0.1 A,ML only,2.346954198481709,,1
+LG-B-10-C20,S3 combined + noise,CC+ML KF (conformal),3.2452785244191684,,1
+LG-B-10-C20,S3 combined + noise,Coulomb counting,16.656831808208118,,1
+LG-B-10-C20,S3 combined + noise,ECM-EKF,3.3535873974183894,,1
+LG-B-10-C20,S3 combined + noise,ECM-EKF + bias state,4.3035792464797735,,1
+LG-B-10-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",1.556161402885917,,1
+LG-B-10-C20,S3 combined + noise,"Hybrid EKF, conformal weight",1.5935854213976297,,1
+LG-B-10-C20,S3 combined + noise,"Hybrid EKF, constant weight",2.687796558433995,,1
+LG-B-10-C20,S3 combined + noise,Inflation-gated switch,1.3500731434855453,,1
+LG-B-10-C20,S3 combined + noise,ML only,4.074552746445978,,1
+LG-B-20-C20,S0 nominal,CC+ML KF (conformal),3.913250806390466,,1
+LG-B-20-C20,S0 nominal,Coulomb counting,0.04059913021220029,,1
+LG-B-20-C20,S0 nominal,ECM-EKF,14.998333482942769,,1
+LG-B-20-C20,S0 nominal,ECM-EKF + bias state,12.603322902681539,,1
+LG-B-20-C20,S0 nominal,"Hybrid EKF, adaptive conformal",10.881577539688696,,1
+LG-B-20-C20,S0 nominal,"Hybrid EKF, conformal weight",11.197460203468088,,1
+LG-B-20-C20,S0 nominal,"Hybrid EKF, constant weight",11.598630526485431,,1
+LG-B-20-C20,S0 nominal,Inflation-gated switch,10.881577539688696,,1
+LG-B-20-C20,S0 nominal,ML only,6.322663976387509,,1
+LG-B-20-C20,S1 init. error -20%,CC+ML KF (conformal),3.9270251291167297,,1
+LG-B-20-C20,S1 init. error -20%,Coulomb counting,20.012406931309478,,1
+LG-B-20-C20,S1 init. error -20%,ECM-EKF,16.12832739665005,,1
+LG-B-20-C20,S1 init. error -20%,ECM-EKF + bias state,15.906477694812637,,1
+LG-B-20-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",11.456375479997426,,1
+LG-B-20-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",11.681601688730863,,1
+LG-B-20-C20,S1 init. error -20%,"Hybrid EKF, constant weight",13.032751438502931,,1
+LG-B-20-C20,S1 init. error -20%,Inflation-gated switch,11.456375479997426,,1
+LG-B-20-C20,S1 init. error -20%,ML only,6.322663976387509,,1
+LG-B-20-C20,S2 current offset +0.1 A,CC+ML KF (conformal),4.550990560985027,,1
+LG-B-20-C20,S2 current offset +0.1 A,Coulomb counting,2.7454974205780927,,1
+LG-B-20-C20,S2 current offset +0.1 A,ECM-EKF,15.721972262047757,,1
+LG-B-20-C20,S2 current offset +0.1 A,ECM-EKF + bias state,12.741739419925352,,1
+LG-B-20-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",10.8577067357134,,1
+LG-B-20-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",11.17912923627182,,1
+LG-B-20-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",11.823383538094607,,1
+LG-B-20-C20,S2 current offset +0.1 A,Inflation-gated switch,10.8577067357134,,1
+LG-B-20-C20,S2 current offset +0.1 A,ML only,6.736938333552941,,1
+LG-B-20-C20,S3 combined + noise,CC+ML KF (conformal),4.4940356308462315,,1
+LG-B-20-C20,S3 combined + noise,Coulomb counting,17.80318377231182,,1
+LG-B-20-C20,S3 combined + noise,ECM-EKF,16.90202404518567,,1
+LG-B-20-C20,S3 combined + noise,ECM-EKF + bias state,16.362438793781656,,1
+LG-B-20-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",11.054863524785292,,1
+LG-B-20-C20,S3 combined + noise,"Hybrid EKF, conformal weight",11.378507397638336,,1
+LG-B-20-C20,S3 combined + noise,"Hybrid EKF, constant weight",13.339864102469548,,1
+LG-B-20-C20,S3 combined + noise,Inflation-gated switch,11.054863524785292,,1
+LG-B-20-C20,S3 combined + noise,ML only,6.1906460777205625,,1
+LG-B0-C20,S0 nominal,CC+ML KF (conformal),0.8009419226223486,,1
+LG-B0-C20,S0 nominal,Coulomb counting,0.051135383524897327,,1
+LG-B0-C20,S0 nominal,ECM-EKF,1.400033334122073,,1
+LG-B0-C20,S0 nominal,ECM-EKF + bias state,1.6244554708713725,,1
+LG-B0-C20,S0 nominal,"Hybrid EKF, adaptive conformal",0.7968803609555309,,1
+LG-B0-C20,S0 nominal,"Hybrid EKF, conformal weight",0.7965654038233225,,1
+LG-B0-C20,S0 nominal,"Hybrid EKF, constant weight",1.2084376363035632,,1
+LG-B0-C20,S0 nominal,Inflation-gated switch,0.7956258473981648,,1
+LG-B0-C20,S0 nominal,ML only,1.2114789856580055,,1
+LG-B0-C20,S1 init. error -20%,CC+ML KF (conformal),0.8014353534905504,,1
+LG-B0-C20,S1 init. error -20%,Coulomb counting,20.005335655876525,,1
+LG-B0-C20,S1 init. error -20%,ECM-EKF,1.6613507776463512,,1
+LG-B0-C20,S1 init. error -20%,ECM-EKF + bias state,1.9855161366109284,,1
+LG-B0-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",0.7983266180851779,,1
+LG-B0-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",0.7980289810530986,,1
+LG-B0-C20,S1 init. error -20%,"Hybrid EKF, constant weight",1.2092636451968237,,1
+LG-B0-C20,S1 init. error -20%,Inflation-gated switch,0.7968693092903449,,1
+LG-B0-C20,S1 init. error -20%,ML only,1.2114789856580055,,1
+LG-B0-C20,S2 current offset +0.1 A,CC+ML KF (conformal),0.6590603403700155,,1
+LG-B0-C20,S2 current offset +0.1 A,Coulomb counting,4.559942224204385,,1
+LG-B0-C20,S2 current offset +0.1 A,ECM-EKF,1.5071992983922262,,1
+LG-B0-C20,S2 current offset +0.1 A,ECM-EKF + bias state,1.672973840543983,,1
+LG-B0-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",0.546056419447625,,1
+LG-B0-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",0.5458386812941219,,1
+LG-B0-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.0371399854686187,,1
+LG-B0-C20,S2 current offset +0.1 A,Inflation-gated switch,0.5459485350574542,,1
+LG-B0-C20,S2 current offset +0.1 A,ML only,0.9745183880467881,,1
+LG-B0-C20,S3 combined + noise,CC+ML KF (conformal),0.7721361708315733,,1
+LG-B0-C20,S3 combined + noise,Coulomb counting,16.531984187834684,,1
+LG-B0-C20,S3 combined + noise,ECM-EKF,1.851523212853618,,1
+LG-B0-C20,S3 combined + noise,ECM-EKF + bias state,2.115092935121322,,1
+LG-B0-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",0.6446913360847436,,1
+LG-B0-C20,S3 combined + noise,"Hybrid EKF, conformal weight",0.6444737866486517,,1
+LG-B0-C20,S3 combined + noise,"Hybrid EKF, constant weight",1.04419773598748,,1
+LG-B0-C20,S3 combined + noise,Inflation-gated switch,0.6446799628242421,,1
+LG-B0-C20,S3 combined + noise,ML only,0.9347559784284168,,1
+LG-B10-C20,S0 nominal,CC+ML KF (conformal),0.9761505295174274,,1
+LG-B10-C20,S0 nominal,Coulomb counting,0.055991143862077694,,1
+LG-B10-C20,S0 nominal,ECM-EKF,1.2260847761603393,,1
+LG-B10-C20,S0 nominal,ECM-EKF + bias state,1.7482744808366604,,1
+LG-B10-C20,S0 nominal,"Hybrid EKF, adaptive conformal",1.0002489790016909,,1
+LG-B10-C20,S0 nominal,"Hybrid EKF, conformal weight",1.0003932689004178,,1
+LG-B10-C20,S0 nominal,"Hybrid EKF, constant weight",1.2668945905948217,,1
+LG-B10-C20,S0 nominal,Inflation-gated switch,1.0001960355960569,,1
+LG-B10-C20,S0 nominal,ML only,1.285427641073295,,1
+LG-B10-C20,S1 init. error -20%,CC+ML KF (conformal),0.9760909351689973,,1
+LG-B10-C20,S1 init. error -20%,Coulomb counting,19.93383967565652,,1
+LG-B10-C20,S1 init. error -20%,ECM-EKF,1.2558916446439212,,1
+LG-B10-C20,S1 init. error -20%,ECM-EKF + bias state,1.7517303566858407,,1
+LG-B10-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",1.001205442482177,,1
+LG-B10-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",1.0013491314959502,,1
+LG-B10-C20,S1 init. error -20%,"Hybrid EKF, constant weight",1.2696792620273443,,1
+LG-B10-C20,S1 init. error -20%,Inflation-gated switch,1.0011530575518872,,1
+LG-B10-C20,S1 init. error -20%,ML only,1.285427641073295,,1
+LG-B10-C20,S2 current offset +0.1 A,CC+ML KF (conformal),1.3268918148259148,,1
+LG-B10-C20,S2 current offset +0.1 A,Coulomb counting,4.883638569711484,,1
+LG-B10-C20,S2 current offset +0.1 A,ECM-EKF,2.978670560016491,,1
+LG-B10-C20,S2 current offset +0.1 A,ECM-EKF + bias state,1.7919768318680358,,1
+LG-B10-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",1.2178633480730412,,1
+LG-B10-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.2180879239886861,,1
+LG-B10-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.1755304675711298,,1
+LG-B10-C20,S2 current offset +0.1 A,Inflation-gated switch,1.2179226587686722,,1
+LG-B10-C20,S2 current offset +0.1 A,ML only,1.6203024502798768,,1
+LG-B10-C20,S3 combined + noise,CC+ML KF (conformal),1.192804322627412,,1
+LG-B10-C20,S3 combined + noise,Coulomb counting,16.316482715263174,,1
+LG-B10-C20,S3 combined + noise,ECM-EKF,2.9460761619903053,,1
+LG-B10-C20,S3 combined + noise,ECM-EKF + bias state,1.7929717193267796,,1
+LG-B10-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",1.1014010255867854,,1
+LG-B10-C20,S3 combined + noise,"Hybrid EKF, conformal weight",1.1016950823606098,,1
+LG-B10-C20,S3 combined + noise,"Hybrid EKF, constant weight",1.1663674104450656,,1
+LG-B10-C20,S3 combined + noise,Inflation-gated switch,1.1015349674131103,,1
+LG-B10-C20,S3 combined + noise,ML only,1.5969311358688805,,1
+LG-B25-C20,S0 nominal,CC+ML KF (conformal),0.8337679634976888,,1
+LG-B25-C20,S0 nominal,Coulomb counting,0.04711454391267976,,1
+LG-B25-C20,S0 nominal,ECM-EKF,1.274573559513656,,1
+LG-B25-C20,S0 nominal,ECM-EKF + bias state,1.7294805532047306,,1
+LG-B25-C20,S0 nominal,"Hybrid EKF, adaptive conformal",0.7582954951478859,,1
+LG-B25-C20,S0 nominal,"Hybrid EKF, conformal weight",0.7582954951478859,,1
+LG-B25-C20,S0 nominal,"Hybrid EKF, constant weight",0.7680108307784385,,1
+LG-B25-C20,S0 nominal,Inflation-gated switch,0.7582954951478859,,1
+LG-B25-C20,S0 nominal,ML only,1.1494111232979427,,1
+LG-B25-C20,S1 init. error -20%,CC+ML KF (conformal),0.8350210280026718,,1
+LG-B25-C20,S1 init. error -20%,Coulomb counting,19.531055537989786,,1
+LG-B25-C20,S1 init. error -20%,ECM-EKF,1.240168691295991,,1
+LG-B25-C20,S1 init. error -20%,ECM-EKF + bias state,1.7290667339634775,,1
+LG-B25-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",0.7585027568628316,,1
+LG-B25-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",0.7585027568628316,,1
+LG-B25-C20,S1 init. error -20%,"Hybrid EKF, constant weight",0.7690664663888656,,1
+LG-B25-C20,S1 init. error -20%,Inflation-gated switch,0.7585027568628316,,1
+LG-B25-C20,S1 init. error -20%,ML only,1.1494111232979427,,1
+LG-B25-C20,S2 current offset +0.1 A,CC+ML KF (conformal),0.7328480957626379,,1
+LG-B25-C20,S2 current offset +0.1 A,Coulomb counting,5.2355962602229305,,1
+LG-B25-C20,S2 current offset +0.1 A,ECM-EKF,4.441508892795107,,1
+LG-B25-C20,S2 current offset +0.1 A,ECM-EKF + bias state,1.8836541352696439,,1
+LG-B25-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",0.6142798379876585,,1
+LG-B25-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",0.6142798379876585,,1
+LG-B25-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",0.6044265540679297,,1
+LG-B25-C20,S2 current offset +0.1 A,Inflation-gated switch,0.6142798379876585,,1
+LG-B25-C20,S2 current offset +0.1 A,ML only,1.0361308725957692,,1
+LG-B25-C20,S3 combined + noise,CC+ML KF (conformal),0.7057744304954311,,1
+LG-B25-C20,S3 combined + noise,Coulomb counting,15.996006573926874,,1
+LG-B25-C20,S3 combined + noise,ECM-EKF,4.491440550520631,,1
+LG-B25-C20,S3 combined + noise,ECM-EKF + bias state,1.8823975045211951,,1
+LG-B25-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",0.6009632867808199,,1
+LG-B25-C20,S3 combined + noise,"Hybrid EKF, conformal weight",0.6009632867808199,,1
+LG-B25-C20,S3 combined + noise,"Hybrid EKF, constant weight",0.6110569435473849,,1
+LG-B25-C20,S3 combined + noise,Inflation-gated switch,0.6009632867808199,,1
+LG-B25-C20,S3 combined + noise,ML only,1.176537017547256,,1
+LG-B40-C20,S0 nominal,CC+ML KF (conformal),2.5649669285746666,,1
+LG-B40-C20,S0 nominal,Coulomb counting,0.08807778906702127,,1
+LG-B40-C20,S0 nominal,ECM-EKF,1.972463280453967,,1
+LG-B40-C20,S0 nominal,ECM-EKF + bias state,2.7658260447460186,,1
+LG-B40-C20,S0 nominal,"Hybrid EKF, adaptive conformal",2.518669290238125,,1
+LG-B40-C20,S0 nominal,"Hybrid EKF, conformal weight",2.553627182329092,,1
+LG-B40-C20,S0 nominal,"Hybrid EKF, constant weight",1.9207739078161048,,1
+LG-B40-C20,S0 nominal,Inflation-gated switch,2.518669290238125,,1
+LG-B40-C20,S0 nominal,ML only,2.6523732002471614,,1
+LG-B40-C20,S1 init. error -20%,CC+ML KF (conformal),2.5649412371393088,,1
+LG-B40-C20,S1 init. error -20%,Coulomb counting,19.76310507526354,,1
+LG-B40-C20,S1 init. error -20%,ECM-EKF,1.9735658065921577,,1
+LG-B40-C20,S1 init. error -20%,ECM-EKF + bias state,2.7656924791482234,,1
+LG-B40-C20,S1 init. error -20%,"Hybrid EKF, adaptive conformal",2.5186542784803923,,1
+LG-B40-C20,S1 init. error -20%,"Hybrid EKF, conformal weight",2.5536142064098692,,1
+LG-B40-C20,S1 init. error -20%,"Hybrid EKF, constant weight",1.920689926390275,,1
+LG-B40-C20,S1 init. error -20%,Inflation-gated switch,2.5186542784803923,,1
+LG-B40-C20,S1 init. error -20%,ML only,2.6523732002471614,,1
+LG-B40-C20,S2 current offset +0.1 A,CC+ML KF (conformal),2.8160688334908777,,1
+LG-B40-C20,S2 current offset +0.1 A,Coulomb counting,5.586631809330195,,1
+LG-B40-C20,S2 current offset +0.1 A,ECM-EKF,4.975152235514484,,1
+LG-B40-C20,S2 current offset +0.1 A,ECM-EKF + bias state,2.923859106032577,,1
+LG-B40-C20,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",2.7608855571561897,,1
+LG-B40-C20,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",2.8006727936524833,,1
+LG-B40-C20,S2 current offset +0.1 A,"Hybrid EKF, constant weight",2.03727341922328,,1
+LG-B40-C20,S2 current offset +0.1 A,Inflation-gated switch,2.7608855571561897,,1
+LG-B40-C20,S2 current offset +0.1 A,ML only,2.8466911402071715,,1
+LG-B40-C20,S3 combined + noise,CC+ML KF (conformal),2.805154908454371,,1
+LG-B40-C20,S3 combined + noise,Coulomb counting,15.892683936886032,,1
+LG-B40-C20,S3 combined + noise,ECM-EKF,4.977746101161307,,1
+LG-B40-C20,S3 combined + noise,ECM-EKF + bias state,2.92428000621885,,1
+LG-B40-C20,S3 combined + noise,"Hybrid EKF, adaptive conformal",2.747276985323595,,1
+LG-B40-C20,S3 combined + noise,"Hybrid EKF, conformal weight",2.7907351734128767,,1
+LG-B40-C20,S3 combined + noise,"Hybrid EKF, constant weight",2.0732281164869355,,1
+LG-B40-C20,S3 combined + noise,Inflation-gated switch,2.747276985323595,,1
+LG-B40-C20,S3 combined + noise,ML only,2.837167625977268,,1
+LOCO,S0 nominal,CC+ML KF (conformal),0.7002810903590114,,1
+LOCO,S0 nominal,Coulomb counting,0.039208498963330986,,1
+LOCO,S0 nominal,ECM-EKF,0.9365572013509621,,1
+LOCO,S0 nominal,ECM-EKF + bias state,1.2398844514428762,,1
+LOCO,S0 nominal,"Hybrid EKF, adaptive conformal",0.7223745538090856,,1
+LOCO,S0 nominal,"Hybrid EKF, conformal weight",0.7652392398993868,,1
+LOCO,S0 nominal,"Hybrid EKF, constant weight",0.8885661137453131,,1
+LOCO,S0 nominal,Inflation-gated switch,0.7078938663404148,,1
+LOCO,S0 nominal,ML only,1.0654499578852477,,1
+LOCO,S1 init. error -20%,CC+ML KF (conformal),0.7002452389766787,,1
+LOCO,S1 init. error -20%,Coulomb counting,19.79543219902842,,1
+LOCO,S1 init. error -20%,ECM-EKF,0.9164377610169151,,1
+LOCO,S1 init. error -20%,ECM-EKF + bias state,1.2327373506492294,,1
+LOCO,S1 init. error -20%,"Hybrid EKF, adaptive conformal",0.7298443893904767,,1
+LOCO,S1 init. error -20%,"Hybrid EKF, conformal weight",0.7652015259350317,,1
+LOCO,S1 init. error -20%,"Hybrid EKF, constant weight",0.8864320533678108,,1
+LOCO,S1 init. error -20%,Inflation-gated switch,0.7062972220663728,,1
+LOCO,S1 init. error -20%,ML only,1.0654499578852477,,1
+LOCO,S2 current offset +0.1 A,CC+ML KF (conformal),1.2132671436928695,,1
+LOCO,S2 current offset +0.1 A,Coulomb counting,8.507332395555741,,1
+LOCO,S2 current offset +0.1 A,ECM-EKF,2.3961441033229534,,1
+LOCO,S2 current offset +0.1 A,ECM-EKF + bias state,1.239856935479618,,1
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",1.0867778708368887,,1
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.1375863423835544,,1
+LOCO,S2 current offset +0.1 A,"Hybrid EKF, constant weight",0.9272357797460384,,1
+LOCO,S2 current offset +0.1 A,Inflation-gated switch,1.1007666943405399,,1
+LOCO,S2 current offset +0.1 A,ML only,1.4825471516916493,,1
+LOCO,S3 combined + noise,CC+ML KF (conformal),1.573073136949004,,1
+LOCO,S3 combined + noise,Coulomb counting,13.835078293925784,,1
+LOCO,S3 combined + noise,ECM-EKF,2.389937797240328,,1
+LOCO,S3 combined + noise,ECM-EKF + bias state,1.2356121574234629,,1
+LOCO,S3 combined + noise,"Hybrid EKF, adaptive conformal",1.2357575494599544,,1
+LOCO,S3 combined + noise,"Hybrid EKF, conformal weight",1.2912208397265774,,1
+LOCO,S3 combined + noise,"Hybrid EKF, constant weight",1.0450853283413994,,1
+LOCO,S3 combined + noise,Inflation-gated switch,1.3029865692632738,,1
+LOCO,S3 combined + noise,ML only,1.6659751219068542,,1
+LOCO-strict,S0 nominal,CC+ML KF (conformal),1.780361057196605,,1
+LOCO-strict,S0 nominal,Coulomb counting,0.039208498963330986,,1
+LOCO-strict,S0 nominal,ECM-EKF,2.411399455800041,,1
+LOCO-strict,S0 nominal,ECM-EKF + bias state,1.9910164862507358,,1
+LOCO-strict,S0 nominal,"Hybrid EKF, adaptive conformal",1.038605569052873,,1
+LOCO-strict,S0 nominal,"Hybrid EKF, conformal weight",1.1855234799250043,,1
+LOCO-strict,S0 nominal,"Hybrid EKF, constant weight",1.391161700533041,,1
+LOCO-strict,S0 nominal,Inflation-gated switch,1.5841466871084606,,1
+LOCO-strict,S0 nominal,ML only,2.7236518844910202,,1
+LOCO-strict,S1 init. error -20%,CC+ML KF (conformal),1.795863046224095,,1
+LOCO-strict,S1 init. error -20%,Coulomb counting,19.79543219902842,,1
+LOCO-strict,S1 init. error -20%,ECM-EKF,2.408954981043951,,1
+LOCO-strict,S1 init. error -20%,ECM-EKF + bias state,1.9823114554112014,,1
+LOCO-strict,S1 init. error -20%,"Hybrid EKF, adaptive conformal",1.0337377297776627,,1
+LOCO-strict,S1 init. error -20%,"Hybrid EKF, conformal weight",1.1824320973934923,,1
+LOCO-strict,S1 init. error -20%,"Hybrid EKF, constant weight",1.3866383837502085,,1
+LOCO-strict,S1 init. error -20%,Inflation-gated switch,1.5824039047114091,,1
+LOCO-strict,S1 init. error -20%,ML only,2.7236518844910202,,1
+LOCO-strict,S2 current offset +0.1 A,CC+ML KF (conformal),1.9396219443187448,,1
+LOCO-strict,S2 current offset +0.1 A,Coulomb counting,8.507332395555741,,1
+LOCO-strict,S2 current offset +0.1 A,ECM-EKF,2.5302708456958003,,1
+LOCO-strict,S2 current offset +0.1 A,ECM-EKF + bias state,2.0063682811240624,,1
+LOCO-strict,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",1.361296712774992,,1
+LOCO-strict,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",1.4917695463282987,,1
+LOCO-strict,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.6614936299247791,,1
+LOCO-strict,S2 current offset +0.1 A,Inflation-gated switch,1.7595624246633386,,1
+LOCO-strict,S2 current offset +0.1 A,ML only,2.917749719400118,,1
+LOCO-strict,S3 combined + noise,CC+ML KF (conformal),2.2106000539396224,,1
+LOCO-strict,S3 combined + noise,Coulomb counting,13.835078293925784,,1
+LOCO-strict,S3 combined + noise,ECM-EKF,2.5246952061956356,,1
+LOCO-strict,S3 combined + noise,ECM-EKF + bias state,1.9903698777811785,,1
+LOCO-strict,S3 combined + noise,"Hybrid EKF, adaptive conformal",1.3562147030294258,,1
+LOCO-strict,S3 combined + noise,"Hybrid EKF, conformal weight",1.4773987524102627,,1
+LOCO-strict,S3 combined + noise,"Hybrid EKF, constant weight",1.6073608666903576,,1
+LOCO-strict,S3 combined + noise,Inflation-gated switch,1.8280762357537075,,1
+LOCO-strict,S3 combined + noise,ML only,2.9273014358804073,,1
+LOCO-strictE,S0 nominal,CC+ML KF (conformal),1.7404245587758442,0.15516836813993465,3
+LOCO-strictE,S0 nominal,Coulomb counting,0.039208498963330986,0.0,3
+LOCO-strictE,S0 nominal,ECM-EKF,0.9365572013509621,0.0,3
+LOCO-strictE,S0 nominal,ECM-EKF + bias state,1.2398844514428762,0.0,3
+LOCO-strictE,S0 nominal,"Hybrid EKF, adaptive conformal",0.941790514603508,0.030771285371513565,3
+LOCO-strictE,S0 nominal,"Hybrid EKF, conformal weight",1.0056748596812468,0.028952678638842464,3
+LOCO-strictE,S0 nominal,"Hybrid EKF, constant weight",1.0480280883642872,0.01635510889702097,3
+LOCO-strictE,S0 nominal,Inflation-gated switch,1.0808689132399139,0.09115817952676465,3
+LOCO-strictE,S0 nominal,ML only,2.8479789410916183,0.11004418720641754,3
+LOCO-strictE,S1 init. error -20%,CC+ML KF (conformal),1.8251169822554167,0.16739779124760587,3
+LOCO-strictE,S1 init. error -20%,Coulomb counting,19.79543219902842,0.0,3
+LOCO-strictE,S1 init. error -20%,ECM-EKF,0.9164377610169151,0.0,3
+LOCO-strictE,S1 init. error -20%,ECM-EKF + bias state,1.2327373506492294,0.0,3
+LOCO-strictE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",0.9676934242004713,0.03153143678272247,3
+LOCO-strictE,S1 init. error -20%,"Hybrid EKF, conformal weight",1.0011097108928289,0.029050993470588735,3
+LOCO-strictE,S1 init. error -20%,"Hybrid EKF, constant weight",1.0438486741198403,0.01622654260927851,3
+LOCO-strictE,S1 init. error -20%,Inflation-gated switch,1.1137688380683357,0.053131595980055346,3
+LOCO-strictE,S1 init. error -20%,ML only,2.8479789410916183,0.11004418720641754,3
+LOCO-strictE,S2 current offset +0.1 A,CC+ML KF (conformal),3.3727725043730383,2.307307445165939,3
+LOCO-strictE,S2 current offset +0.1 A,Coulomb counting,8.507332395555741,0.0,3
+LOCO-strictE,S2 current offset +0.1 A,ECM-EKF,2.3961441033229534,0.0,3
+LOCO-strictE,S2 current offset +0.1 A,ECM-EKF + bias state,1.239856935479618,0.0,3
+LOCO-strictE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",0.9045603889594717,0.033228726894979195,3
+LOCO-strictE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",0.970016189247437,0.031544630325104225,3
+LOCO-strictE,S2 current offset +0.1 A,"Hybrid EKF, constant weight",1.0358106250450259,0.018981488348511186,3
+LOCO-strictE,S2 current offset +0.1 A,Inflation-gated switch,1.4055026291389054,0.3975481128765997,3
+LOCO-strictE,S2 current offset +0.1 A,ML only,3.733914990669217,1.0815948199763201,3
+LOCO-strictE,S3 combined + noise,CC+ML KF (conformal),2.2581738663480153,0.1964202293517453,3
+LOCO-strictE,S3 combined + noise,Coulomb counting,13.835078293925784,0.0,3
+LOCO-strictE,S3 combined + noise,ECM-EKF,2.389937797240328,0.0,3
+LOCO-strictE,S3 combined + noise,ECM-EKF + bias state,1.2356121574234629,0.0,3
+LOCO-strictE,S3 combined + noise,"Hybrid EKF, adaptive conformal",0.9880781614765771,0.02299101699471777,3
+LOCO-strictE,S3 combined + noise,"Hybrid EKF, conformal weight",1.0175556387694142,0.022349462083560104,3
+LOCO-strictE,S3 combined + noise,"Hybrid EKF, constant weight",1.049615980132542,0.008470098579217334,3
+LOCO-strictE,S3 combined + noise,Inflation-gated switch,1.2431104475285886,0.058702497874518235,3
+LOCO-strictE,S3 combined + noise,ML only,3.1961272643577003,0.27584306049130497,3
+TRISE,S0 nominal,CC+ML KF (conformal),4.628425000567174,,1
+TRISE,S0 nominal,Coulomb counting,0.03605437786262331,,1
+TRISE,S0 nominal,ECM-EKF,4.487710598051671,,1
+TRISE,S0 nominal,ECM-EKF + bias state,4.178519079579603,,1
+TRISE,S0 nominal,"Hybrid EKF, adaptive conformal",4.53020333918652,,1
+TRISE,S0 nominal,"Hybrid EKF, conformal weight",4.581679805449714,,1
+TRISE,S0 nominal,"Hybrid EKF, constant weight",4.453282574021573,,1
+TRISE,S0 nominal,Inflation-gated switch,4.445984356976354,,1
+TRISE,S0 nominal,ML only,4.954495782071453,,1
+TRISE,S1 init. error -20%,CC+ML KF (conformal),4.628381942704754,,1
+TRISE,S1 init. error -20%,Coulomb counting,19.999624866561142,,1
+TRISE,S1 init. error -20%,ECM-EKF,4.743971168201817,,1
+TRISE,S1 init. error -20%,ECM-EKF + bias state,4.557471178856707,,1
+TRISE,S1 init. error -20%,"Hybrid EKF, adaptive conformal",4.576966547813555,,1
+TRISE,S1 init. error -20%,"Hybrid EKF, conformal weight",4.605924126041051,,1
+TRISE,S1 init. error -20%,"Hybrid EKF, constant weight",4.46198564372249,,1
+TRISE,S1 init. error -20%,Inflation-gated switch,4.499082295523111,,1
+TRISE,S1 init. error -20%,ML only,4.954495782071453,,1
+TRISE,S2 current offset +0.1 A,CC+ML KF (conformal),5.601936769407128,,1
+TRISE,S2 current offset +0.1 A,Coulomb counting,4.720377887881646,,1
+TRISE,S2 current offset +0.1 A,ECM-EKF,4.553718114434072,,1
+TRISE,S2 current offset +0.1 A,ECM-EKF + bias state,4.184262582464418,,1
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, adaptive conformal",5.212663343129287,,1
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, conformal weight",5.303717935603173,,1
+TRISE,S2 current offset +0.1 A,"Hybrid EKF, constant weight",5.08291985447402,,1
+TRISE,S2 current offset +0.1 A,Inflation-gated switch,5.153098858220173,,1
+TRISE,S2 current offset +0.1 A,ML only,5.873240605846477,,1
+TRISE,S3 combined + noise,CC+ML KF (conformal),5.855860255506138,,1
+TRISE,S3 combined + noise,Coulomb counting,16.190311580356795,,1
+TRISE,S3 combined + noise,ECM-EKF,4.628566425829872,,1
+TRISE,S3 combined + noise,ECM-EKF + bias state,4.403269863094289,,1
+TRISE,S3 combined + noise,"Hybrid EKF, adaptive conformal",5.452517863810975,,1
+TRISE,S3 combined + noise,"Hybrid EKF, conformal weight",5.500756918391975,,1
+TRISE,S3 combined + noise,"Hybrid EKF, constant weight",5.269794853564842,,1
+TRISE,S3 combined + noise,Inflation-gated switch,5.431700965692126,,1
+TRISE,S3 combined + noise,ML only,6.07263033167739,,1
