@@ -2,7 +2,7 @@
 
 Code and derived tables for *Leakage-free benchmarking of physics–machine learning fusion for lithium-ion battery state-of-charge estimation under sensor faults, temperature shift and ageing: evidence from two cells* (S. Tanala, submitted to *Journal of Energy Storage*).
 
-Repository: https://github.com/subrahmanyamtanala-rgb/soc-fusion-benchmark · Archive: Zenodo, doi:10.5281/zenodo.XXXXXXX (assigned at release v1.0.0) · License: MIT (code). Cite via `CITATION.cff`.
+Repository: https://github.com/subrahmanyamtanala-rgb/soc-fusion-benchmark · Archive: Zenodo, doi:10.5281/zenodo.25017374 · License: MIT (code). Cite via `CITATION.cff`.
 
 Revision state: round 5 (two cells, inflation-gated switch).
 

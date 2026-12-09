@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the article and the archived software."
 title: "soc-fusion-benchmark: leakage-free benchmark of physics-machine learning fusion for Li-ion SoC estimation"
 version: 1.0.0
-doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25017374
 repository-code: "https://github.com/subrahmanyamtanala-rgb/soc-fusion-benchmark"
 license: MIT
 authors:
